@@ -7,14 +7,32 @@
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
 
     <title>@ViewData["Title"] - KiloWatch</title>
 
     <script type="importmap"></script>
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("kilowatch-theme") || "system";
+
+            const validThemes = ["light", "dark", "system"];
+
+            const theme = validThemes.includes (savedTheme) ? savedTheme : "system";
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            const isDark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+            document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+
+        })();
+    </script>
 
     <!-- Bootstrap -->
     <link rel="stylesheet"
@@ -26,6 +44,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
           rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/themes.css" asp-append-version="true" />
 
     <!-- KiloWatch Styles -->
     <link rel="stylesheet"
@@ -169,6 +189,8 @@
                 </div>
 
                 <div class="kt-topbar-right">
+
+                    @await Html.PartialAsync("_ThemeSwitcher")
 
                     <button type="button"
                             class="kt-icon-button"
