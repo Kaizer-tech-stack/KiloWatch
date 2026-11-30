@@ -94,6 +94,137 @@ namespace KiloWatch.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccountNumber")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Label")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("RatePerKwh")
+                        .HasColumnType("decimal(10,4)");
+
+                    b.Property<string>("RegisteredName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ServiceArea")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "AccountNumber")
+                        .IsUnique();
+
+                    b.ToTable("MeralcoAccounts", t =>
+                        {
+                            t.HasCheckConstraint("CK_MeralcoAccounts_AccountNumber", "[AccountNumber] LIKE '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'");
+
+                            t.HasCheckConstraint("CK_MeralcoAccounts_Rate", "[RatePerKwh] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.MeterReading", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("CumulativeKwh")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<decimal>("DailyKwh")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal>("EstimatedCost")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<int>("MeralcoAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("RateApplied")
+                        .HasColumnType("decimal(10,4)");
+
+                    b.Property<DateOnly>("ReadingDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("SyncedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeralcoAccountId", "ReadingDate")
+                        .IsUnique();
+
+                    b.ToTable("MeterReadings", t =>
+                        {
+                            t.HasCheckConstraint("CK_MeterReadings_Cumulative", "[CumulativeKwh] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.MonthlySummary", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AverageDailyKwh")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateOnly>("BillingMonth")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("EstimatedTotalCost")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<DateTime>("GeneratedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MeralcoAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("PeriodEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("PeriodStart")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("TotalKwh")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeralcoAccountId", "BillingMonth")
+                        .IsUnique();
+
+                    b.ToTable("MonthlySummaries");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -227,6 +358,39 @@ namespace KiloWatch.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>
+                {
+                    b.HasOne("KiloWatch.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.MeterReading", b =>
+                {
+                    b.HasOne("KiloWatch.Models.MeralcoAccount", "MeralcoAccount")
+                        .WithMany("MeterReadings")
+                        .HasForeignKey("MeralcoAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MeralcoAccount");
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.MonthlySummary", b =>
+                {
+                    b.HasOne("KiloWatch.Models.MeralcoAccount", "MeralcoAccount")
+                        .WithMany("MonthlySummaries")
+                        .HasForeignKey("MeralcoAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MeralcoAccount");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -276,6 +440,13 @@ namespace KiloWatch.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>
+                {
+                    b.Navigation("MeterReadings");
+
+                    b.Navigation("MonthlySummaries");
                 });
 #pragma warning restore 612, 618
         }

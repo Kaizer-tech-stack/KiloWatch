@@ -1,5 +1,6 @@
 using KiloWatch.Data;
 using KiloWatch.Models;
+using KiloWatch.Services;   // KiloWatch data
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,6 +30,12 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+// KiloWatch data: services for accounts, readings and summaries
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IMeralcoAccountService, MeralcoAccountService>();
+builder.Services.AddScoped<IMeterReadingService, MeterReadingService>();
+builder.Services.AddScoped<IMonthlySummaryService, MonthlySummaryService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -52,5 +59,11 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// KiloWatch data: demo data, development only (skipped unless Seed:DemoPassword is set in user secrets)
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    await DbSeeder.SeedAsync(scope.ServiceProvider);
+}
 
 app.Run();
