@@ -1,0 +1,597 @@
+/* =========================================================
+   KILOWATCH — NOTIFICATION CENTER
+   Phase 1E — Step 2
+========================================================= */
+
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+  --notification-panel-bg: #ffffff;
+  --notification-border: #e5e9f0;
+  --notification-text: #172438;
+  --notification-muted: #8995a5;
+  --notification-hover: #f5f7fa;
+  --notification-unread-bg: #fff8f1;
+  --notification-divider: #edf0f4;
+  --notification-shadow: 0 20px 55px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] {
+  --notification-panel-bg: #141e2e;
+  --notification-border: #263449;
+  --notification-text: #edf2f8;
+  --notification-muted: #7d8ba0;
+  --notification-hover: #202d40;
+  --notification-unread-bg: rgba(255, 155, 69, 0.055);
+  --notification-divider: #263449;
+  --notification-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+}
+
+/* SYSTEM DARK */
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --notification-panel-bg: #141e2e;
+    --notification-border: #263449;
+    --notification-text: #edf2f8;
+    --notification-muted: #7d8ba0;
+    --notification-hover: #202d40;
+    --notification-unread-bg: rgba(255, 155, 69, 0.055);
+    --notification-divider: #263449;
+    --notification-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* =========================
+   WRAPPER
+========================= */
+
+.kt-notification-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================
+   NOTIFICATION BUTTON
+========================= */
+
+.kt-notification-button {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  border: 1px solid var(--topbar-button-border);
+  border-radius: 11px;
+
+  background: var(--topbar-button-bg);
+  color: var(--topbar-text);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kt-notification-button:hover {
+  background: var(--topbar-hover);
+  border-color: var(--topbar-accent);
+  color: var(--topbar-accent);
+}
+
+.kt-notification-button:focus-visible {
+  outline: 3px solid var(--topbar-accent-soft);
+  outline-offset: 2px;
+}
+
+/* =========================
+   NOTIFICATION BADGE
+========================= */
+
+.kt-notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  min-width: 19px;
+  height: 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 5px;
+
+  border: 2px solid var(--topbar-bg);
+  border-radius: 999px;
+
+  background: #ef4444;
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kt-notification-badge.is-hidden {
+  display: none;
+}
+
+/* =========================
+   NOTIFICATION PANEL
+========================= */
+
+.kt-notification-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: 580px;
+
+  display: none;
+  flex-direction: column;
+
+  background: var(--notification-panel-bg);
+  border: 1px solid var(--notification-border);
+  border-radius: 18px;
+
+  box-shadow: var(--notification-shadow);
+
+  overflow: hidden;
+
+  z-index: 200;
+
+  transform-origin: top right;
+}
+
+.kt-notification-panel.is-open {
+  display: flex;
+  animation: notificationPanelEnter 0.2s ease forwards;
+}
+
+@keyframes notificationPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   PANEL HEADER
+========================= */
+
+.kt-notification-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 20px 20px 16px;
+
+  border-bottom: 1px solid var(--notification-divider);
+}
+
+.kt-notification-header h3 {
+  margin: 0 0 5px;
+
+  color: var(--notification-text);
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.kt-notification-header p {
+  margin: 0;
+
+  color: var(--notification-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.kt-notification-header p span {
+  color: var(--topbar-accent);
+  font-weight: 700;
+}
+
+.kt-notification-mark-all {
+  padding: 5px 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--topbar-accent);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.kt-notification-mark-all:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.kt-notification-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 12px 20px;
+
+  border-bottom: 1px solid var(--notification-divider);
+}
+
+.kt-notification-filter {
+  padding: 6px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--notification-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kt-notification-filter:hover {
+  background: var(--notification-hover);
+  color: var(--notification-text);
+}
+
+.kt-notification-filter.active {
+  background: var(--topbar-accent-soft);
+  color: var(--topbar-accent);
+  border-color: rgba(242, 140, 40, 0.15);
+}
+
+/* =========================
+   NOTIFICATION LIST
+========================= */
+
+.kt-notification-list {
+  flex: 1;
+
+  max-height: 390px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--notification-border) transparent;
+}
+
+/* =========================
+   NOTIFICATION ITEM
+========================= */
+
+.kt-notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  position: relative;
+
+  padding: 17px 20px;
+
+  border-bottom: 1px solid var(--notification-divider);
+
+  background: var(--notification-panel-bg);
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.kt-notification-item:hover {
+  background: var(--notification-hover);
+}
+
+.kt-notification-item.unread {
+  background: var(--notification-unread-bg);
+}
+
+.kt-notification-item.unread:hover {
+  background: var(--notification-hover);
+}
+
+/* =========================
+   CATEGORY ICON
+========================= */
+
+.kt-notification-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.kt-notification-icon.energy {
+  background: rgba(242, 140, 40, 0.12);
+  color: #f28c28;
+}
+
+.kt-notification-icon.billing {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+}
+
+.kt-notification-icon.appliance {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8b5cf6;
+}
+
+.kt-notification-icon.outage {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+/* =========================
+   NOTIFICATION CONTENT
+========================= */
+
+.kt-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.kt-notification-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 6px;
+}
+
+.kt-notification-category {
+  color: var(--notification-muted);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.kt-notification-time {
+  color: var(--notification-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.kt-notification-content h4 {
+  margin: 0 0 5px;
+
+  color: var(--notification-text);
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.kt-notification-content p {
+  margin: 0;
+
+  color: var(--notification-muted);
+
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================
+   UNREAD INDICATOR
+========================= */
+
+.kt-notification-unread-dot {
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+
+  margin-top: 5px;
+
+  border-radius: 50%;
+
+  background: var(--topbar-accent);
+}
+
+.kt-notification-item:not(.unread) .kt-notification-unread-dot {
+  display: none;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.kt-notification-empty {
+  padding: 40px 20px;
+
+  text-align: center;
+}
+
+.kt-notification-empty-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 14px;
+
+  border-radius: 50%;
+
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+
+  font-size: 20px;
+}
+
+.kt-notification-empty h4 {
+  margin: 0 0 7px;
+
+  color: var(--notification-text);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kt-notification-empty p {
+  margin: 0;
+
+  color: var(--notification-muted);
+
+  font-size: 11px;
+}
+
+/* =========================
+   PANEL FOOTER
+========================= */
+
+.kt-notification-footer {
+  padding: 14px 20px;
+
+  border-top: 1px solid var(--notification-divider);
+
+  background: var(--notification-panel-bg);
+}
+
+.kt-notification-footer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  color: var(--topbar-accent);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: gap 0.2s ease;
+}
+
+.kt-notification-footer a:hover {
+  gap: 12px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .kt-notification-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .kt-notification-panel {
+    position: fixed;
+
+    top: 72px;
+    right: 12px;
+    left: 12px;
+
+    width: auto;
+    max-width: none;
+
+    max-height: calc(100dvh - 100px);
+
+    border-radius: 16px;
+
+    transform-origin: top center;
+  }
+
+  .kt-notification-list {
+    max-height: min(420px, calc(100dvh - 300px));
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .kt-notification-header {
+    padding: 17px 16px 14px;
+  }
+
+  .kt-notification-filters {
+    padding: 10px 16px;
+  }
+
+  .kt-notification-item {
+    padding: 15px 16px;
+    gap: 10px;
+  }
+
+  .kt-notification-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+  }
+
+  .kt-notification-content h4 {
+    font-size: 11px;
+  }
+
+  .kt-notification-content p {
+    font-size: 10px;
+  }
+
+  .kt-notification-footer {
+    padding: 13px 16px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-notification-panel.is-open {
+    animation: none;
+  }
+}
