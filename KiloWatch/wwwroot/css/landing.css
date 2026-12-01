@@ -1,0 +1,3477 @@
+/* =========================================================
+   KILOWATCH — PREMIUM ENERGY-TECH LANDING PAGE
+   Complete redesigned stylesheet
+========================================================= */
+
+/* =========================================================
+   1. DESIGN TOKENS
+========================================================= */
+
+:root {
+  --kw-navy: #172b46;
+  --kw-navy-light: #223d5d;
+  --kw-navy-deep: #102239;
+
+  --kw-orange: #ef7e2b;
+  --kw-orange-dark: #d9681b;
+  --kw-orange-soft: #fff0e4;
+
+  --kw-green: #39856b;
+  --kw-green-soft: #e8f4ed;
+
+  --kw-white: #ffffff;
+  --kw-background: #ffffff;
+  --kw-ivory: #f7f6f1;
+
+  --kw-text: #26374b;
+  --kw-muted: #69788a;
+  --kw-light-muted: #a1adba;
+
+  --kw-border: #e5e9ee;
+
+  --kw-font: "DM Sans", Arial, sans-serif;
+  --kw-heading-font: "Manrope", Arial, sans-serif;
+
+  --kw-radius-sm: 10px;
+  --kw-radius-md: 16px;
+  --kw-radius-lg: 24px;
+
+  --kw-shadow-sm: 0 8px 24px rgba(23, 43, 70, 0.05);
+  --kw-shadow-md: 0 18px 45px rgba(23, 43, 70, 0.08);
+  --kw-shadow-lg: 0 28px 70px rgba(23, 43, 70, 0.13);
+
+  --kw-transition: 0.3s ease;
+}
+
+/* =========================================================
+   2. GLOBAL
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+.landing-body {
+  margin: 0;
+  overflow-x: hidden;
+
+  background: var(--kw-background);
+  color: var(--kw-text);
+
+  font-family: var(--kw-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.landing-body *,
+.landing-body *::before,
+.landing-body *::after {
+  box-sizing: border-box;
+}
+
+.landing-body img {
+  display: block;
+  max-width: 100%;
+}
+
+.landing-body a {
+  text-decoration: none;
+}
+
+.landing-body section {
+  position: relative;
+}
+
+.kw-container {
+  width: min(1400px, calc(100% - 120px));
+  margin: 0 auto;
+}
+
+#home,
+#about,
+#features,
+#benefits,
+#solar,
+#how-it-works,
+#contact {
+  scroll-margin-top: 100px;
+}
+
+/* =========================================================
+   3. NAVIGATION
+========================================================= */
+
+.kw-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(229, 233, 238, 0.8);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.kw-nav-inner {
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+}
+
+.kw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.kw-brand:hover {
+  color: var(--kw-navy);
+}
+
+.kw-brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+
+  border-radius: 12px;
+
+  background: var(--kw-orange);
+  color: white;
+
+  font-size: 1.15rem;
+
+  transition:
+    transform var(--kw-transition),
+    box-shadow var(--kw-transition);
+}
+
+.kw-brand:hover .kw-brand-icon {
+  transform: rotate(-6deg) scale(1.05);
+  box-shadow: 0 8px 20px rgba(239, 126, 43, 0.25);
+}
+
+.kw-brand-highlight {
+  color: var(--kw-orange);
+}
+
+.kw-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  gap: 25px;
+}
+
+.kw-nav-links a {
+  position: relative;
+
+  padding: 10px 0;
+
+  color: var(--kw-muted);
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition: color var(--kw-transition);
+}
+
+.kw-nav-links a::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+
+  height: 2px;
+
+  background: var(--kw-orange);
+
+  content: "";
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform var(--kw-transition);
+}
+
+.kw-nav-links a:hover {
+  color: var(--kw-orange);
+}
+
+.kw-nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.kw-nav-actions {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+  gap: 20px;
+}
+
+.kw-login-link {
+  color: var(--kw-navy);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  transition: color var(--kw-transition);
+}
+
+.kw-login-link:hover {
+  color: var(--kw-orange);
+}
+
+/* =========================================================
+   4. BUTTON SYSTEM
+========================================================= */
+
+.kw-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 12px 23px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-family: var(--kw-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background var(--kw-transition),
+    color var(--kw-transition),
+    border-color var(--kw-transition),
+    transform var(--kw-transition),
+    box-shadow var(--kw-transition);
+}
+
+.kw-button i {
+  transition: transform var(--kw-transition);
+}
+
+.kw-button:hover i {
+  transform: translateX(3px);
+}
+
+.kw-button:hover {
+  transform: translateY(-2px);
+}
+
+.kw-button-primary {
+  background: var(--kw-orange);
+  color: var(--kw-white);
+
+  box-shadow: 0 7px 18px rgba(239, 126, 43, 0.16);
+}
+
+.kw-button-primary:hover {
+  background: var(--kw-orange-dark);
+  color: var(--kw-white);
+
+  box-shadow: 0 10px 24px rgba(239, 126, 43, 0.25);
+}
+
+.kw-button-outline {
+  border-color: var(--kw-border);
+
+  background: var(--kw-white);
+  color: var(--kw-navy);
+}
+
+.kw-button-outline:hover {
+  border-color: var(--kw-orange);
+  background: var(--kw-orange-soft);
+  color: var(--kw-orange-dark);
+}
+
+.kw-button-light {
+  background: var(--kw-white);
+  color: var(--kw-navy);
+}
+
+.kw-button-light:hover {
+  background: var(--kw-orange-soft);
+  color: var(--kw-orange-dark);
+}
+
+/* =========================================================
+   5. SHARED SECTION HEADINGS
+========================================================= */
+
+.kw-section-heading {
+  max-width: 760px;
+  margin: 0 auto 60px;
+
+  text-align: center;
+}
+
+.kw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--kw-orange);
+
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.kw-section-heading h2 {
+  margin: 18px 0;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+.kw-section-heading h2 span {
+  color: var(--kw-orange);
+}
+
+.kw-section-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+
+  color: var(--kw-muted);
+
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+/* =========================================================
+   6. CINEMATIC HERO
+========================================================= */
+
+.kw-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 720px;
+  height: min(850px, 90vh);
+
+  overflow: hidden;
+
+  background: var(--kw-navy);
+}
+
+/* Hero image layer */
+
+.kw-hero-background {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+}
+
+.kw-hero-background img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  animation: kwHeroZoom 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Image readability */
+
+.kw-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 29, 48, 0.96) 0%,
+      rgba(15, 29, 48, 0.85) 32%,
+      rgba(15, 29, 48, 0.55) 62%,
+      rgba(15, 29, 48, 0.18) 100%
+    ),
+    linear-gradient(0deg, rgba(15, 29, 48, 0.58) 0%, transparent 45%);
+}
+
+/* Hero content */
+
+.kw-hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(1400px, 100%);
+  min-height: inherit;
+  height: 100%;
+
+  margin: 0 auto;
+  padding: 100px 60px 35px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Hero copy */
+
+.kw-hero-copy {
+  width: 100%;
+  max-width: 760px;
+
+  margin: auto 0;
+}
+
+.kw-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 26px;
+
+  color: #ffb77e;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.kw-hero-eyebrow i {
+  color: var(--kw-orange);
+}
+
+.kw-hero-copy h1 {
+  margin: 0 0 28px;
+
+  color: var(--kw-white);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(3.6rem, 7vw, 6.2rem);
+  font-weight: 800;
+
+  line-height: 1.02;
+  letter-spacing: -4px;
+}
+
+.kw-hero-copy h1 span {
+  color: var(--kw-orange);
+}
+
+.kw-hero-copy p {
+  max-width: 540px;
+  margin: 0 0 32px;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* Hero actions */
+
+.kw-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.kw-hero-actions .kw-button {
+  min-height: 54px;
+  padding: 0 26px;
+}
+
+.kw-button-hero-outline {
+  border-color: rgba(255, 255, 255, 0.4);
+
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--kw-white);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.kw-button-hero-outline:hover {
+  border-color: white;
+
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* Hero bottom bar */
+
+.kw-hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding-top: 24px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.kw-hero-bottom-label,
+.kw-hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+}
+
+.kw-hero-line {
+  width: 35px;
+  height: 1px;
+
+  background: var(--kw-orange);
+}
+
+.kw-hero-scroll {
+  cursor: pointer;
+
+  transition: color var(--kw-transition);
+}
+
+.kw-hero-scroll:hover {
+  color: white;
+}
+
+.kw-hero-scroll i {
+  display: inline-block;
+  animation: kwScrollBounce 1.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   7. HERO ANIMATIONS
+========================================================= */
+
+@keyframes kwFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kwHeroZoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes kwScrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.kw-hero-eyebrow {
+  animation: kwFadeUp 0.8s ease both;
+}
+
+.kw-hero-copy h1 {
+  animation: kwFadeUp 0.9s ease 0.12s both;
+}
+
+.kw-hero-copy p {
+  animation: kwFadeUp 0.9s ease 0.25s both;
+}
+
+.kw-hero-actions {
+  animation: kwFadeUp 0.9s ease 0.4s both;
+}
+
+.kw-hero-bottom {
+  animation: kwFadeUp 0.8s ease 0.6s both;
+}
+
+/* =========================================================
+   ABOUT SECTION — DARK CINEMATIC GLASS BACKGROUND
+========================================================= */
+
+.kw-introduction {
+  position: relative;
+  isolation: isolate;
+  padding: 120px 0;
+  overflow: hidden;
+
+  background: #102239;
+}
+
+/* Background image + dark overlay */
+.kw-introduction::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(12, 27, 46, 0.9) 0%,
+      rgba(16, 34, 57, 0.82) 45%,
+      rgba(16, 34, 57, 0.72) 100%
+    ),
+    url("/images/about-solar-background.png");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Subtle glass / cinematic atmosphere */
+.kw-introduction::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    circle at 80% 20%,
+    rgba(239, 126, 43, 0.1),
+    transparent 40%
+  );
+
+  pointer-events: none;
+}
+/* =========================================================
+   LEFT — IMAGE / VISUAL
+========================================================= */
+
+.kw-about-visual {
+  position: relative;
+  min-width: 0;
+  padding: 0 25px 50px 0;
+}
+
+/* Image card */
+.kw-about-image-card {
+  position: relative;
+  width: 100%;
+  height: 500px;
+
+  overflow: hidden;
+  border-radius: 24px;
+
+  background: var(--kw-navy);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Image */
+.kw-about-image-card img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.8s ease;
+}
+
+.kw-about-image-card:hover img {
+  transform: scale(1.045);
+}
+
+/* Image overlay */
+.kw-about-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(16, 34, 57, 0.08) 0%,
+    rgba(16, 34, 57, 0.15) 45%,
+    rgba(16, 34, 57, 0.78) 100%
+  );
+
+  backdrop-filter: saturate(85%);
+  -webkit-backdrop-filter: saturate(85%);
+}
+
+/* Image label */
+.kw-about-image-label {
+  position: absolute;
+  right: 25px;
+  bottom: 25px;
+  left: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: white;
+}
+
+.kw-about-image-label-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  font-size: 1.15rem;
+}
+
+.kw-about-image-label div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kw-about-image-label div span {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.kw-about-image-label strong {
+  color: white;
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* =========================================================
+   FLOATING ENERGY CARD
+========================================================= */
+
+.kw-about-floating-card {
+  position: absolute;
+  right: -15px;
+  bottom: 0;
+
+  width: min(340px, 85%);
+
+  padding: 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 25px 60px rgba(23, 43, 70, 0.16);
+
+  transition:
+    transform var(--kw-transition),
+    box-shadow var(--kw-transition);
+}
+
+.kw-about-floating-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 70px rgba(23, 43, 70, 0.2);
+}
+
+/* Floating card header */
+.kw-about-floating-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 20px;
+}
+
+.kw-about-floating-icon {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: var(--kw-orange-soft);
+  color: var(--kw-orange);
+
+  font-size: 1.1rem;
+}
+
+.kw-about-floating-top > span {
+  color: var(--kw-muted);
+
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+/* Floating card heading */
+.kw-about-floating-card h3 {
+  margin: 0 0 10px;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.35rem;
+  font-weight: 800;
+
+  line-height: 1.3;
+}
+
+.kw-about-floating-card p {
+  margin: 0;
+
+  color: var(--kw-muted);
+
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+/* Card footer */
+.kw-about-floating-bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 20px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--kw-border);
+
+  color: var(--kw-text);
+
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Status dot */
+.kw-about-status-dot {
+  position: relative;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--kw-green);
+}
+
+.kw-about-status-dot::after {
+  content: "";
+
+  position: absolute;
+  inset: -3px;
+
+  border: 1px solid rgba(57, 133, 107, 0.35);
+  border-radius: 50%;
+}
+
+/* =========================================================
+   RIGHT — ABOUT CONTENT
+========================================================= */
+
+.kw-about-content {
+  min-width: 0;
+  max-width: 620px;
+}
+
+/* Eyebrow */
+/* ABOUT TEXT ON DARK BACKGROUND */
+
+.kw-about-content .kw-eyebrow {
+  color: #ffb77e;
+}
+
+.kw-about-content h2 {
+  color: #ffffff;
+}
+
+.kw-about-content h2 span {
+  color: var(--kw-orange);
+}
+
+.kw-about-lead {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.kw-about-content > p:not(.kw-about-lead) {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.kw-about-link {
+  color: #ffb77e;
+}
+
+.kw-about-link:hover {
+  color: #ffffff;
+}
+
+.kw-about-benefit {
+  color: #ffffff;
+}
+
+.kw-about-benefit i {
+  background: rgba(239, 126, 43, 0.16);
+  color: #ffb77e;
+}
+
+.kw-about-floating-card {
+  background: rgba(255, 255, 255, 0.82);
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+/* =========================================================
+   QUICK BENEFITS
+========================================================= */
+
+.kw-about-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.kw-about-benefit {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: var(--kw-text);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.kw-about-benefit i {
+  display: grid;
+  place-items: center;
+
+  width: 37px;
+  height: 37px;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: rgba(239, 126, 43, 0.1);
+  color: var(--kw-orange);
+
+  font-size: 1rem;
+}
+
+/* =========================================================
+   ABOUT RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .kw-about-layout {
+    gap: 45px;
+  }
+
+  .kw-about-image-card {
+    height: 440px;
+  }
+
+  .kw-about-floating-card {
+    right: -5px;
+    width: min(310px, 88%);
+  }
+
+  .kw-about-content h2 {
+    font-size: clamp(2.3rem, 5vw, 3.3rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .kw-introduction {
+    padding: 85px 0;
+  }
+
+  .kw-about-layout {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  /* Image appears first */
+  .kw-about-visual {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+    padding: 0 15px 40px 0;
+  }
+
+  /* About text appears below image */
+  .kw-about-content {
+    grid-column: 1;
+    grid-row: 2;
+
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .kw-about-image-card {
+    height: 430px;
+  }
+
+  .kw-about-floating-card {
+    right: 0;
+    bottom: 0;
+
+    width: min(340px, 88%);
+  }
+
+  .kw-about-content h2 {
+    font-size: clamp(2.3rem, 8vw, 3.2rem);
+  }
+
+  .kw-about-lead {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kw-introduction {
+    padding: 70px 0;
+  }
+
+  .kw-about-layout {
+    gap: 45px;
+  }
+
+  .kw-about-visual {
+    padding-right: 5px;
+    padding-bottom: 35px;
+  }
+
+  .kw-about-image-card {
+    height: 350px;
+    border-radius: 18px;
+  }
+
+  .kw-about-image-label {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    gap: 10px;
+  }
+
+  .kw-about-image-label-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .kw-about-image-label strong {
+    font-size: 0.92rem;
+  }
+
+  .kw-about-image-label div span {
+    font-size: 0.58rem;
+  }
+
+  .kw-about-floating-card {
+    width: 90%;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .kw-about-floating-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .kw-about-floating-card p {
+    font-size: 0.82rem;
+  }
+
+  .kw-about-floating-bottom {
+    font-size: 0.68rem;
+  }
+
+  .kw-about-content h2 {
+    font-size: 2.4rem;
+    letter-spacing: -1.3px;
+  }
+
+  .kw-about-lead {
+    font-size: 0.95rem;
+  }
+
+  .kw-about-content > p:not(.kw-about-lead) {
+    font-size: 0.9rem;
+  }
+
+  .kw-about-benefits {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .kw-about-benefit {
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================================================
+   9. FEATURES
+========================================================= */
+
+.kw-platform {
+  padding: 110px 0;
+  background: var(--kw-white);
+}
+
+.kw-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.kw-feature-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 330px;
+  padding: 30px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--kw-border);
+  border-radius: var(--kw-radius-md);
+
+  background: var(--kw-white);
+
+  transition:
+    transform var(--kw-transition),
+    box-shadow var(--kw-transition),
+    border-color var(--kw-transition);
+}
+
+.kw-feature-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: var(--kw-orange);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform var(--kw-transition);
+}
+
+.kw-feature-card:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(239, 126, 43, 0.35);
+
+  box-shadow: var(--kw-shadow-md);
+}
+
+.kw-feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.kw-feature-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 22px;
+
+  border-radius: 13px;
+
+  background: var(--kw-orange-soft);
+  color: var(--kw-orange);
+
+  font-size: 1.4rem;
+
+  transition: transform var(--kw-transition);
+}
+
+.kw-feature-card:hover .kw-feature-icon {
+  transform: scale(1.06);
+}
+
+.kw-feature-number {
+  position: absolute;
+  top: 33px;
+  right: 30px;
+
+  color: #dce2e9;
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.kw-feature-card h3 {
+  margin: 0 0 12px;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.kw-feature-card p {
+  margin: 0 0 24px;
+
+  color: var(--kw-muted);
+
+  font-size: 0.91rem;
+  line-height: 1.8;
+}
+
+.kw-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: auto;
+
+  color: var(--kw-orange);
+
+  font-size: 0.87rem;
+  font-weight: 800;
+
+  transition:
+    gap var(--kw-transition),
+    color var(--kw-transition);
+}
+
+.kw-feature-link:hover {
+  gap: 14px;
+  color: var(--kw-orange-dark);
+}
+
+/* =========================================================
+   10. BENEFITS
+========================================================= */
+
+.kw-advantages {
+  padding: 110px 0;
+  background: var(--kw-ivory);
+}
+
+.kw-advantages-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+
+  align-items: center;
+
+  gap: 85px;
+}
+
+.kw-advantages-heading {
+  max-width: 600px;
+}
+
+.kw-advantages-heading h2 {
+  margin: 18px 0;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.kw-advantages-heading h2 span {
+  display: block;
+  color: var(--kw-orange);
+}
+
+.kw-advantages-heading p {
+  margin-bottom: 28px;
+
+  color: var(--kw-muted);
+
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+.kw-advantages-list {
+  display: grid;
+  gap: 15px;
+}
+
+.kw-advantage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  padding: 24px;
+
+  border: 1px solid var(--kw-border);
+  border-radius: 14px;
+
+  background: var(--kw-white);
+
+  transition:
+    transform var(--kw-transition),
+    box-shadow var(--kw-transition);
+}
+
+.kw-advantage-item:hover {
+  transform: translateX(5px);
+  box-shadow: var(--kw-shadow-sm);
+}
+
+.kw-advantage-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: var(--kw-green-soft);
+  color: var(--kw-green);
+
+  font-size: 1.3rem;
+}
+
+.kw-advantage-item h3 {
+  margin: 2px 0 7px;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.kw-advantage-item p {
+  margin: 0;
+
+  color: var(--kw-muted);
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   11. SOLAR
+========================================================= */
+
+.kw-solar-section {
+  padding: 115px 0;
+  background: var(--kw-white);
+}
+
+.kw-solar-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  align-items: center;
+
+  gap: 75px;
+}
+
+.kw-solar-content h2 {
+  margin: 18px 0;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.kw-solar-content h2 span {
+  display: block;
+  color: var(--kw-orange);
+}
+
+.kw-solar-content > p {
+  color: var(--kw-muted);
+
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+.kw-solar-points {
+  display: grid;
+  gap: 15px;
+
+  margin: 27px 0 32px;
+}
+
+.kw-solar-points div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--kw-text);
+
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.kw-solar-points i {
+  color: var(--kw-green);
+  font-size: 1.05rem;
+}
+
+.kw-solar-visual {
+  min-width: 0;
+}
+
+.kw-solar-image {
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+
+  border-radius: var(--kw-radius-lg);
+
+  background: var(--kw-ivory);
+
+  box-shadow: var(--kw-shadow-lg);
+}
+
+.kw-solar-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.8s ease;
+}
+
+.kw-solar-image:hover img {
+  transform: scale(1.04);
+}
+
+.kw-solar-image-caption {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-top: 17px;
+
+  color: var(--kw-muted);
+
+  font-size: 0.88rem;
+}
+
+.kw-solar-image-caption i {
+  color: var(--kw-orange);
+  font-size: 1.2rem;
+}
+
+/* =========================================================
+   12. HOW IT WORKS
+========================================================= */
+
+.kw-how {
+  padding: 110px 0;
+  background: var(--kw-ivory);
+}
+
+.kw-how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kw-how-card {
+  position: relative;
+
+  padding: 30px 25px;
+
+  border: 1px solid var(--kw-border);
+  border-radius: var(--kw-radius-md);
+
+  background: var(--kw-white);
+
+  transition:
+    transform var(--kw-transition),
+    box-shadow var(--kw-transition);
+}
+
+.kw-how-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--kw-shadow-md);
+}
+
+.kw-how-number {
+  position: absolute;
+  top: 23px;
+  right: 24px;
+
+  color: #dce2e9;
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.kw-how-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 23px;
+
+  border-radius: 13px;
+
+  background: var(--kw-orange-soft);
+  color: var(--kw-orange);
+
+  font-size: 1.35rem;
+}
+
+.kw-how-card h3 {
+  margin: 0 0 12px;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.kw-how-card p {
+  margin: 0;
+
+  color: var(--kw-muted);
+
+  font-size: 0.89rem;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   13. CONTACT
+========================================================= */
+
+.kw-contact {
+  padding: 115px 0;
+  background: var(--kw-white);
+}
+
+.kw-contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+
+  align-items: center;
+
+  gap: 75px;
+}
+
+.kw-contact-content h2 {
+  margin: 18px 0;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.kw-contact-content h2 span {
+  display: block;
+  color: var(--kw-orange);
+}
+
+.kw-contact-content > p {
+  max-width: 490px;
+
+  color: var(--kw-muted);
+
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+.kw-contact-details {
+  display: grid;
+  gap: 24px;
+
+  margin-top: 38px;
+}
+
+.kw-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.kw-contact-icon {
+  display: grid;
+  place-items: center;
+
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  background: var(--kw-orange-soft);
+  color: var(--kw-orange);
+
+  font-size: 1.25rem;
+}
+
+.kw-contact-item strong,
+.kw-contact-item span {
+  display: block;
+}
+
+.kw-contact-item strong {
+  margin-bottom: 4px;
+
+  color: var(--kw-navy);
+  font-weight: 700;
+}
+
+.kw-contact-item span {
+  color: var(--kw-muted);
+  font-size: 0.92rem;
+}
+
+/* Contact form card */
+
+.kw-contact-form-card {
+  padding: 38px;
+
+  border: 1px solid var(--kw-border);
+  border-radius: 20px;
+
+  background: var(--kw-white);
+
+  box-shadow: var(--kw-shadow-md);
+}
+
+.kw-contact-form-card h3 {
+  margin: 0 0 8px;
+
+  color: var(--kw-navy);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.kw-contact-form-card > p {
+  margin-bottom: 28px;
+  color: var(--kw-muted);
+}
+
+.kw-form-group {
+  display: grid;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.kw-form-group label {
+  color: var(--kw-navy);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.kw-form-group input,
+.kw-form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+
+  border: 1px solid var(--kw-border);
+  border-radius: 10px;
+
+  outline: none;
+
+  background: var(--kw-white);
+  color: var(--kw-text);
+
+  font-family: var(--kw-font);
+  font-size: 0.92rem;
+
+  transition:
+    border-color var(--kw-transition),
+    box-shadow var(--kw-transition);
+}
+
+.kw-form-group input::placeholder,
+.kw-form-group textarea::placeholder {
+  color: var(--kw-light-muted);
+}
+
+.kw-form-group input:focus,
+.kw-form-group textarea:focus {
+  border-color: var(--kw-orange);
+
+  box-shadow: 0 0 0 3px rgba(239, 126, 43, 0.12);
+}
+
+.kw-form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.kw-contact-form-card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+.kw-contact-feedback {
+  margin: 14px 0 0;
+
+  color: var(--kw-green);
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   14. FINAL CALL TO ACTION
+========================================================= */
+
+.kw-final-cta {
+  padding: 90px 0;
+
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(239, 126, 43, 0.2),
+      transparent 32%
+    ),
+    var(--kw-navy);
+}
+
+.kw-cta-content {
+  max-width: 760px;
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.kw-final-cta .kw-eyebrow {
+  color: #ffc08e;
+}
+
+.kw-cta-content h2 {
+  margin: 20px 0;
+
+  color: var(--kw-white);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.kw-cta-content p {
+  max-width: 610px;
+  margin: 0 auto 30px;
+
+  color: #c5d0dc;
+
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   15. FOOTER
+========================================================= */
+
+.kw-footer {
+  padding: 65px 0 25px;
+
+  background: var(--kw-navy-deep);
+  color: #c4d0dc;
+}
+
+.kw-footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+
+  gap: 70px;
+
+  padding-bottom: 45px;
+}
+
+.kw-footer-brand .kw-brand {
+  margin-bottom: 20px;
+  color: var(--kw-white);
+}
+
+.kw-footer-brand .kw-brand:hover {
+  color: var(--kw-white);
+}
+
+.kw-footer-brand p {
+  max-width: 340px;
+
+  color: #aebdca;
+
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.kw-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 13px;
+}
+
+.kw-footer-column h4 {
+  margin: 0 0 8px;
+
+  color: var(--kw-white);
+
+  font-family: var(--kw-heading-font);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.kw-footer-column a {
+  color: #aebdca;
+
+  font-size: 0.88rem;
+
+  transition: color var(--kw-transition);
+}
+
+.kw-footer-column a:hover {
+  color: #ffb47a;
+}
+
+.kw-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.kw-footer-bottom p {
+  margin: 0;
+
+  color: #91a4b7;
+
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.kw-footer-bottom p:last-child {
+  max-width: 480px;
+  text-align: right;
+}
+
+/* =========================================================
+   16. RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 1100px) {
+  .kw-nav-inner {
+    gap: 16px;
+  }
+
+  .kw-nav-links {
+    gap: 15px;
+  }
+
+  .kw-nav-links a {
+    font-size: 0.78rem;
+  }
+
+  .kw-nav-actions {
+    gap: 12px;
+  }
+
+  .kw-brand {
+    font-size: 1.3rem;
+  }
+
+  .kw-advantages-layout {
+    gap: 45px;
+  }
+
+  .kw-solar-layout {
+    gap: 40px;
+  }
+
+  .kw-how-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   17. RESPONSIVE — SMALL LAPTOPS
+========================================================= */
+
+@media (max-width: 900px) {
+  .kw-nav-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .kw-nav-links {
+    order: 3;
+
+    flex-basis: 100%;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px 22px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--kw-border);
+  }
+
+  .kw-advantages-layout,
+  .kw-solar-layout,
+  .kw-contact-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+
+/* =========================================================
+   18. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .kw-container {
+    width: calc(100% - 36px);
+  }
+
+  /* Navigation */
+
+  .kw-nav-inner {
+    gap: 12px;
+  }
+
+  .kw-brand {
+    font-size: 1.2rem;
+  }
+
+  .kw-brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .kw-nav-actions {
+    gap: 12px;
+  }
+
+  .kw-login-link {
+    font-size: 0.82rem;
+  }
+
+  .kw-nav-actions .kw-button {
+    min-height: 40px;
+    padding: 9px 12px;
+
+    font-size: 0.78rem;
+  }
+
+  .kw-nav-links {
+    justify-content: flex-start;
+    gap: 7px 18px;
+  }
+
+  .kw-nav-links a {
+    font-size: 0.77rem;
+  }
+
+  /* Hero */
+
+  .kw-hero {
+    min-height: 720px;
+    height: auto;
+  }
+
+  .kw-hero-content {
+    min-height: 720px;
+    padding: 120px 25px 30px;
+  }
+
+  .kw-hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(15, 29, 48, 0.93), rgba(15, 29, 48, 0.66)),
+      linear-gradient(0deg, rgba(15, 29, 48, 0.72), transparent);
+  }
+
+  .kw-hero-copy h1 {
+    font-size: clamp(3rem, 10vw, 4.5rem);
+    letter-spacing: -2.5px;
+  }
+
+  .kw-hero-copy p {
+    font-size: 0.95rem;
+  }
+
+  .kw-hero-bottom {
+    gap: 20px;
+  }
+
+  /* Section spacing */
+
+  .kw-introduction,
+  .kw-platform,
+  .kw-advantages,
+  .kw-solar-section,
+  .kw-how,
+  .kw-contact {
+    padding: 78px 0;
+  }
+
+  .kw-section-heading {
+    margin-bottom: 40px;
+  }
+
+  .kw-section-heading h2,
+  .kw-solar-content h2,
+  .kw-advantages-heading h2,
+  .kw-contact-content h2 {
+    font-size: 2rem;
+    letter-spacing: -0.8px;
+  }
+
+  /* About */
+
+  .kw-introduction .kw-section-heading {
+    margin-bottom: 40px;
+  }
+
+  .kw-introduction .kw-section-heading h2 {
+    font-size: 2rem;
+    letter-spacing: -0.8px;
+  }
+
+  /* Features */
+
+  .kw-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kw-feature-card {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  /* Benefits */
+
+  .kw-advantage-item {
+    gap: 14px;
+    padding: 20px;
+  }
+
+  /* How it works */
+
+  .kw-how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kw-how-card {
+    padding: 25px;
+  }
+
+  /* Contact */
+
+  .kw-contact-form-card {
+    padding: 25px 20px;
+  }
+
+  /* Footer */
+
+  .kw-footer {
+    padding-top: 50px;
+  }
+
+  .kw-footer-main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .kw-footer-brand {
+    grid-column: auto;
+  }
+
+  .kw-footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .kw-footer-bottom p:last-child {
+    text-align: left;
+  }
+
+  /* CTA */
+
+  .kw-cta-content h2 {
+    font-size: 2rem;
+  }
+}
+
+/* =========================================================
+   19. RESPONSIVE — SMALL PHONES
+========================================================= */
+
+@media (max-width: 480px) {
+  .kw-container {
+    width: calc(100% - 32px);
+  }
+
+  /* Hero */
+
+  .kw-hero-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .kw-hero-copy h1 {
+    font-size: 2.85rem;
+    letter-spacing: -2px;
+  }
+
+  .kw-hero-copy p {
+    font-size: 0.9rem;
+  }
+
+  .kw-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kw-hero-actions .kw-button {
+    width: 100%;
+  }
+
+  .kw-hero-bottom-label,
+  .kw-hero-scroll {
+    font-size: 0.58rem;
+    letter-spacing: 0.8px;
+  }
+
+  /* About */
+
+  .kw-introduction {
+    padding: 70px 0;
+  }
+
+  /* ABOUT BACKGROUND — DARK GLASS EFFECT */
+  .kw-introduction::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+      linear-gradient(
+        110deg,
+        rgba(16, 34, 57, 0.78) 0%,
+        rgba(16, 34, 57, 0.65) 45%,
+        rgba(16, 34, 57, 0.48) 100%
+      ),
+      url("/images/about-solar-background.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    filter: saturate(0.85);
+  }
+
+  /* Cards */
+
+  .kw-feature-card,
+  .kw-how-card {
+    padding: 23px;
+  }
+
+  .kw-advantage-item {
+    padding: 18px;
+  }
+
+  /* Contact */
+
+  .kw-contact-form-card {
+    padding: 22px 18px;
+  }
+
+  /* Footer */
+
+  .kw-footer-bottom p {
+    font-size: 0.73rem;
+  }
+}
+
+/* =========================================================
+   20. ACCESSIBILITY
+========================================================= */
+
+/* Keyboard focus */
+
+.landing-body a:focus-visible,
+.landing-body button:focus-visible,
+.landing-body input:focus-visible,
+.landing-body textarea:focus-visible {
+  outline: 3px solid rgba(239, 126, 43, 0.55);
+  outline-offset: 4px;
+}
+
+/* Respect system motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .landing-body *,
+  .landing-body *::before,
+  .landing-body *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================================
+   KILOWATCH — ABOUT SECTION LAYOUT FIX
+   Fix oversized image + alignment
+========================================================= */
+
+/* Main 2-column layout */
+.kw-introduction .kw-about-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) !important;
+  align-items: center !important;
+  gap: 70px !important;
+
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Text column */
+.kw-introduction .kw-about-content {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+}
+
+/* Image column */
+.kw-introduction .kw-about-visual {
+  grid-column: 2;
+  grid-row: 1;
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 600px;
+
+  margin: 0;
+  padding: 0 0 45px 0;
+}
+
+/* Image card */
+.kw-introduction .kw-about-image-card {
+  width: 100%;
+  height: 440px;
+  max-height: 440px;
+
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+/* Image itself */
+.kw-introduction .kw-about-image-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+}
+
+/* Floating card */
+.kw-introduction .kw-about-floating-card {
+  position: absolute;
+
+  right: -20px;
+  bottom: 0;
+
+  width: 330px;
+  max-width: calc(100% - 20px);
+
+  z-index: 5;
+}
+
+/* Prevent content overflow */
+.kw-introduction .kw-about-content,
+.kw-introduction .kw-about-visual {
+  overflow: visible;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .kw-introduction .kw-about-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 40px !important;
+  }
+
+  .kw-introduction .kw-about-image-card {
+    height: 380px;
+    max-height: 380px;
+  }
+
+  .kw-introduction .kw-about-floating-card {
+    right: -5px;
+    width: 300px;
+  }
+}
+
+/* =========================================================
+   MOBILE — STACK THE CONTENT
+========================================================= */
+
+@media (max-width: 768px) {
+  .kw-introduction .kw-about-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 45px !important;
+  }
+
+  .kw-introduction .kw-about-content {
+    order: 1;
+
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .kw-introduction .kw-about-visual {
+    order: 2;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+    padding: 0 10px 40px 0;
+  }
+
+  .kw-introduction .kw-about-image-card {
+    width: 100%;
+    height: 400px;
+    max-height: none;
+  }
+
+  .kw-introduction .kw-about-floating-card {
+    right: 0;
+    bottom: 0;
+
+    width: min(340px, 90%);
+    max-width: 90%;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .kw-introduction .kw-about-layout {
+    gap: 35px !important;
+  }
+
+  .kw-introduction .kw-about-visual {
+    padding-right: 5px;
+    padding-bottom: 35px;
+  }
+
+  .kw-introduction .kw-about-image-card {
+    height: 300px;
+    border-radius: 18px;
+  }
+
+  .kw-introduction .kw-about-floating-card {
+    width: 90%;
+    max-width: 90%;
+    padding: 18px;
+  }
+}
+/* ABOUT SECTION TEXT COLORS */
+
+.kw-about-content .kw-eyebrow {
+  color: #ffb77e !important;
+}
+
+.kw-about-content h2 {
+  color: #ffffff !important;
+}
+
+.kw-about-content h2 span {
+  color: #ef7e2b !important;
+}
+
+.kw-about-lead {
+  color: #f1f4f8 !important;
+}
+
+.kw-about-content > p:not(.kw-about-lead) {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* DISCOVER LINK */
+.kw-about-link {
+  color: #ffb77e !important;
+}
+
+.kw-about-link:hover {
+  color: #ffffff !important;
+}
+
+/* BENEFITS — FIX DARK TEXT */
+.kw-about-benefit {
+  color: #ffffff !important;
+}
+
+.kw-about-benefit span {
+  color: #ffffff !important;
+}
+
+.kw-about-benefit i {
+  background: rgba(239, 126, 43, 0.18) !important;
+  color: #ffb77e !important;
+}
+
+/* FLOATING CARD TEXT SHOULD REMAIN DARK */
+.kw-about-floating-card h3 {
+  color: #172b46 !important;
+}
+
+.kw-about-floating-card p {
+  color: #69788a !important;
+}
+
+.kw-about-floating-bottom {
+  color: #26374b !important;
+}
+/* =========================================================
+   KILOWATCH — CINEMATIC FEATURES SHOWCASE
+========================================================= */
+
+/* =========================================================
+   1. SECTION
+========================================================= */
+
+.kw-features-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0;
+  background:
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(239, 126, 43, 0.07),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #101722 0%, #10141d 55%, #080c12 100%);
+  color: #ffffff;
+}
+
+/* Ambient lighting */
+
+.kw-features-showcase::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  right: -180px;
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(
+    circle,
+    rgba(239, 126, 43, 0.08),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.kw-features-showcase::after {
+  content: "";
+  position: absolute;
+  bottom: -250px;
+  left: -180px;
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(
+    circle,
+    rgba(54, 100, 157, 0.08),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  filter: blur(50px);
+}
+
+/* =========================================================
+   2. SECTION HEADING
+========================================================= */
+
+.kw-showcase-heading {
+  position: relative;
+  z-index: 2;
+
+  max-width: 850px;
+  margin: 0 auto 75px;
+
+  text-align: center;
+}
+
+.kw-showcase-heading .kw-eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+
+  color: #ffb77e;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kw-showcase-heading h2 {
+  margin-bottom: 22px;
+
+  color: #ffffff;
+
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.kw-showcase-heading h2 span {
+  display: block;
+
+  color: #ef7e2b;
+}
+
+.kw-showcase-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   3. MAIN LAYOUT
+========================================================= */
+
+.kw-showcase-layout {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns:
+    minmax(320px, 0.8fr)
+    minmax(0, 1.5fr);
+
+  gap: 55px;
+
+  align-items: center;
+}
+
+/* =========================================================
+   4. FEATURE SIDEBAR
+========================================================= */
+
+.kw-showcase-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.kw-showcase-sidebar-label {
+  margin-bottom: 25px;
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+/* Feature item */
+
+.kw-showcase-item {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 24px;
+
+  gap: 15px;
+
+  align-items: center;
+
+  width: 100%;
+
+  padding: 23px 18px;
+
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+
+  background: transparent;
+
+  color: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.kw-showcase-item:first-of-type {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.kw-showcase-item:hover {
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateX(5px);
+}
+
+.kw-showcase-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 126, 43, 0.1),
+    rgba(239, 126, 43, 0.015)
+  );
+
+  border-left: 2px solid #ef7e2b;
+}
+
+/* Feature number */
+
+.kw-showcase-item-number {
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 0.88rem;
+  font-weight: 700;
+
+  transition: color 0.3s ease;
+}
+
+.kw-showcase-item.active .kw-showcase-item-number {
+  color: #ef7e2b;
+}
+
+/* Feature text */
+
+.kw-showcase-item-content h3 {
+  margin: 0 0 7px;
+
+  color: #ffffff;
+
+  font-size: 1.05rem;
+  font-weight: 650;
+
+  letter-spacing: -0.025em;
+
+  transition: color 0.3s ease;
+}
+
+.kw-showcase-item.active .kw-showcase-item-content h3 {
+  color: #ffb77e;
+}
+
+.kw-showcase-item-content p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  font-size: 0.82rem;
+  line-height: 1.6;
+
+  transition: color 0.3s ease;
+}
+
+.kw-showcase-item.active .kw-showcase-item-content p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Arrow */
+
+.kw-showcase-arrow {
+  color: rgba(255, 255, 255, 0.25);
+
+  font-size: 1.15rem;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.kw-showcase-item:hover .kw-showcase-arrow {
+  color: #ef7e2b;
+  transform: translateX(3px);
+}
+
+.kw-showcase-item.active .kw-showcase-arrow {
+  color: #ef7e2b;
+}
+
+/* =========================================================
+   5. PREVIEW WINDOW
+========================================================= */
+
+.kw-showcase-preview {
+  min-width: 0;
+}
+
+.kw-showcase-window {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 18px;
+
+  background: #151c27;
+
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.kw-showcase-window:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 45px 100px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(239, 126, 43, 0.05);
+}
+
+/* =========================================================
+   6. WINDOW HEADER
+========================================================= */
+
+.kw-showcase-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 17px 22px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.kw-showcase-window-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #ffffff;
+
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.kw-showcase-brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 9px;
+
+  background: rgba(239, 126, 43, 0.14);
+
+  color: #ef7e2b;
+
+  font-size: 0.9rem;
+}
+
+/* Window controls */
+
+.kw-showcase-window-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.kw-showcase-window-controls span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.kw-showcase-window-controls span:first-child {
+  background: #ff6259;
+}
+
+.kw-showcase-window-controls span:nth-child(2) {
+  background: #ffbd44;
+}
+
+.kw-showcase-window-controls span:nth-child(3) {
+  background: #00ca4e;
+}
+
+/* =========================================================
+   7. SCREEN CONTENT
+========================================================= */
+
+.kw-showcase-screen {
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 420px;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(239, 126, 43, 0.06),
+      transparent 65%
+    ),
+    #111822;
+}
+
+/* Preview panels */
+
+.kw-showcase-preview-content {
+  display: none;
+
+  width: 100%;
+  min-height: 420px;
+}
+
+.kw-showcase-preview-content.active {
+  display: block;
+}
+
+/* Placeholder */
+
+.kw-showcase-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 420px;
+
+  padding: 45px;
+
+  text-align: center;
+}
+
+.kw-showcase-placeholder-icon {
+  display: grid;
+  place-items: center;
+
+  width: 75px;
+  height: 75px;
+
+  margin-bottom: 28px;
+
+  border: 1px solid rgba(239, 126, 43, 0.25);
+
+  border-radius: 22px;
+
+  background: rgba(239, 126, 43, 0.08);
+
+  color: #ef7e2b;
+
+  font-size: 1.8rem;
+
+  box-shadow: 0 0 35px rgba(239, 126, 43, 0.08);
+}
+
+.kw-showcase-placeholder-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #ef7e2b;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+.kw-showcase-preview-placeholder h3 {
+  max-width: 500px;
+
+  margin: 0 0 15px;
+
+  color: #ffffff;
+
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 750;
+
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.kw-showcase-preview-placeholder p {
+  max-width: 420px;
+
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   8. WINDOW FOOTER
+========================================================= */
+
+.kw-showcase-window-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.kw-showcase-preview-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 0.67rem;
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+}
+
+.kw-showcase-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ef7e2b;
+
+  box-shadow: 0 0 10px rgba(239, 126, 43, 0.5);
+}
+
+.kw-showcase-preview-footer-text {
+  color: rgba(255, 255, 255, 0.25);
+
+  font-size: 0.65rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+/* =========================================================
+   9. PREVIEW CAPTION
+========================================================= */
+
+.kw-showcase-preview-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 17px 5px 0;
+
+  color: rgba(255, 255, 255, 0.38);
+
+  font-size: 0.76rem;
+}
+
+.kw-showcase-preview-caption span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kw-showcase-preview-caption i {
+  color: #ef7e2b;
+}
+
+/* =========================================================
+   10. BOTTOM CTA
+========================================================= */
+
+.kw-showcase-bottom {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  margin-top: 100px;
+  padding: 42px 48px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 18px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(239, 126, 43, 0.07),
+    rgba(255, 255, 255, 0.025)
+  );
+}
+
+.kw-showcase-bottom-content {
+  max-width: 650px;
+}
+
+.kw-showcase-bottom-content .kw-eyebrow {
+  display: block;
+
+  margin-bottom: 13px;
+
+  color: #ffb77e;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+.kw-showcase-bottom-content h3 {
+  margin-bottom: 12px;
+
+  color: #ffffff;
+
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 750;
+
+  letter-spacing: -0.04em;
+}
+
+.kw-showcase-bottom-content p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.56);
+
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* CTA */
+
+.kw-showcase-bottom-action {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   11. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .kw-showcase-layout {
+    grid-template-columns:
+      minmax(280px, 0.85fr)
+      minmax(0, 1.3fr);
+
+    gap: 35px;
+  }
+
+  .kw-showcase-item {
+    padding: 19px 14px;
+
+    grid-template-columns: 35px minmax(0, 1fr) 20px;
+
+    gap: 12px;
+  }
+
+  .kw-showcase-item-content h3 {
+    font-size: 0.98rem;
+  }
+
+  .kw-showcase-item-content p {
+    font-size: 0.76rem;
+  }
+
+  .kw-showcase-screen,
+  .kw-showcase-preview-content,
+  .kw-showcase-preview-placeholder {
+    min-height: 360px;
+  }
+
+  .kw-showcase-bottom {
+    padding: 35px;
+  }
+}
+
+/* =========================================================
+   12. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .kw-features-showcase {
+    padding: 85px 0;
+  }
+
+  .kw-showcase-heading {
+    margin-bottom: 45px;
+  }
+
+  .kw-showcase-heading h2 {
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+  }
+
+  .kw-showcase-heading p {
+    font-size: 0.92rem;
+  }
+
+  .kw-showcase-layout {
+    display: flex;
+    flex-direction: column;
+
+    gap: 35px;
+  }
+
+  .kw-showcase-sidebar {
+    width: 100%;
+  }
+
+  .kw-showcase-sidebar-label {
+    margin-bottom: 15px;
+  }
+
+  .kw-showcase-item {
+    padding: 18px 12px;
+  }
+
+  .kw-showcase-item-content h3 {
+    font-size: 0.94rem;
+  }
+
+  .kw-showcase-item-content p {
+    font-size: 0.76rem;
+  }
+
+  .kw-showcase-preview {
+    width: 100%;
+  }
+
+  .kw-showcase-window {
+    border-radius: 14px;
+  }
+
+  .kw-showcase-window-header {
+    padding: 14px 16px;
+  }
+
+  .kw-showcase-screen,
+  .kw-showcase-preview-content,
+  .kw-showcase-preview-placeholder {
+    min-height: 300px;
+  }
+
+  .kw-showcase-preview-placeholder {
+    padding: 30px 20px;
+  }
+
+  .kw-showcase-placeholder-icon {
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 22px;
+
+    border-radius: 18px;
+
+    font-size: 1.5rem;
+  }
+
+  .kw-showcase-preview-placeholder h3 {
+    font-size: 1.55rem;
+  }
+
+  .kw-showcase-preview-placeholder p {
+    font-size: 0.82rem;
+  }
+
+  .kw-showcase-window-footer {
+    padding: 12px 16px;
+  }
+
+  .kw-showcase-preview-caption {
+    font-size: 0.7rem;
+  }
+
+  .kw-showcase-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 25px;
+
+    margin-top: 65px;
+
+    padding: 28px 24px;
+  }
+
+  .kw-showcase-bottom-action {
+    width: 100%;
+  }
+
+  .kw-showcase-bottom-action .kw-btn {
+    width: 100%;
+
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   13. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .kw-features-showcase {
+    padding: 70px 0;
+  }
+
+  .kw-showcase-heading h2 {
+    font-size: 2.1rem;
+  }
+
+  .kw-showcase-item {
+    grid-template-columns: 30px minmax(0, 1fr) 18px;
+
+    gap: 10px;
+
+    padding: 16px 10px;
+  }
+
+  .kw-showcase-item-number {
+    font-size: 0.78rem;
+  }
+
+  .kw-showcase-item-content h3 {
+    font-size: 0.88rem;
+  }
+
+  .kw-showcase-item-content p {
+    font-size: 0.71rem;
+  }
+
+  .kw-showcase-screen,
+  .kw-showcase-preview-content,
+  .kw-showcase-preview-placeholder {
+    min-height: 270px;
+  }
+
+  .kw-showcase-preview-placeholder h3 {
+    font-size: 1.35rem;
+  }
+
+  .kw-showcase-window-brand {
+    font-size: 0.8rem;
+  }
+
+  .kw-showcase-preview-footer-text {
+    font-size: 0.58rem;
+  }
+
+  .kw-showcase-bottom-content h3 {
+    font-size: 1.55rem;
+  }
+}
+
+/* =========================================================
+   14. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-showcase-item,
+  .kw-showcase-arrow,
+  .kw-showcase-window {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   KILOWATCH FEATURE SHOWCASE SWITCHING
+========================================== */
+
+.kw-showcase-preview-content {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.kw-showcase-preview-content.active {
+  display: block !important;
+  opacity: 1;
+  transform: translateY(0);
+  animation: kwPreviewFadeIn 0.35s ease forwards;
+}
+
+@keyframes kwPreviewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-showcase-preview-content.active {
+    animation: none;
+  }
+}

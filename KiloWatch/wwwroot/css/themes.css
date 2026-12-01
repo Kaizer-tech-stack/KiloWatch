@@ -1,0 +1,404 @@
+/* =========================================================
+   KILOWATCH — THEME & DESIGN TOKENS
+   Version 2.0
+========================================================= */
+
+/* ---------------------------------------------------------
+   LIGHT THEME (DEFAULT)
+--------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Brand */
+  --color-primary: #f28c28;
+  --color-primary-hover: #e47716;
+  --color-primary-dark: #c65a00;
+  --color-primary-soft: #fff1e6;
+  --color-primary-glow: rgba(242, 140, 40, 0.16);
+
+  /* Semantic colors */
+  --color-success: #16a34a;
+  --color-success-soft: #eaf7ef;
+
+  --color-warning: #d99018;
+  --color-warning-soft: #fff7e6;
+
+  --color-danger: #dc4545;
+  --color-danger-soft: #fff0f0;
+
+  --color-info: #3b82f6;
+  --color-info-soft: #edf4ff;
+
+  /* Text */
+  --color-text-primary: #172438;
+  --color-text-secondary: #58677a;
+  --color-text-muted: #8995a5;
+  --color-text-inverse: #ffffff;
+
+  /* Backgrounds */
+  --color-background: #f4f6f9;
+  --color-background-secondary: #edf1f6;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+
+  /* Sidebar */
+  --color-sidebar: #ffffff;
+  --color-sidebar-hover: #f4f6f9;
+  --color-sidebar-active: #fff1e6;
+
+  /* Borders */
+  --color-border: #e5e9f0;
+  --color-border-strong: #d5dce6;
+
+  /* Charts */
+  --chart-current: #f28c28;
+  --chart-comparison: #5689d8;
+  --chart-positive: #16a34a;
+  --chart-critical: #dc4545;
+  --chart-grid: #e8edf3;
+
+  /* Shadows */
+  --shadow-card:
+    0 2px 8px rgba(23, 36, 56, 0.035), 0 8px 24px rgba(23, 36, 56, 0.025);
+
+  --shadow-card-hover: 0 8px 28px rgba(23, 36, 56, 0.075);
+
+  --shadow-dropdown: 0 12px 32px rgba(23, 36, 56, 0.12);
+
+  --shadow-modal: 0 24px 80px rgba(23, 36, 56, 0.2);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #f28c28, #ffad55);
+
+  --gradient-background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+
+  /* Overlay */
+  --color-overlay: rgba(15, 23, 42, 0.45);
+}
+
+/* ---------------------------------------------------------
+   DARK THEME
+--------------------------------------------------------- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-primary: #ff9b45;
+  --color-primary-hover: #ffad61;
+  --color-primary-dark: #e47716;
+  --color-primary-soft: rgba(255, 155, 69, 0.12);
+  --color-primary-glow: rgba(255, 155, 69, 0.18);
+
+  /* Semantic colors */
+  --color-success: #4ade80;
+  --color-success-soft: rgba(74, 222, 128, 0.12);
+
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.12);
+
+  --color-danger: #fb7373;
+  --color-danger-soft: rgba(251, 115, 115, 0.12);
+
+  --color-info: #70a7ff;
+  --color-info-soft: rgba(112, 167, 255, 0.12);
+
+  /* Text */
+  --color-text-primary: #edf2f8;
+  --color-text-secondary: #a6b3c5;
+  --color-text-muted: #7d8ba0;
+  --color-text-inverse: #172438;
+
+  /* Backgrounds */
+  --color-background: #0b1120;
+  --color-background-secondary: #101827;
+
+  /* Surfaces */
+  --color-surface: #141e2e;
+  --color-surface-raised: #192538;
+  --color-surface-soft: #101a29;
+  --color-surface-hover: #202d40;
+
+  /* Sidebar */
+  --color-sidebar: #0e1726;
+  --color-sidebar-hover: #1a2638;
+  --color-sidebar-active: rgba(255, 155, 69, 0.12);
+
+  /* Borders */
+  --color-border: #263449;
+  --color-border-strong: #34445a;
+
+  /* Charts */
+  --chart-current: #ff9b45;
+  --chart-comparison: #70a7ff;
+  --chart-positive: #4ade80;
+  --chart-critical: #fb7373;
+  --chart-grid: #263449;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.18), 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.28);
+
+  --shadow-dropdown: 0 14px 36px rgba(0, 0, 0, 0.35);
+
+  --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.55);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #ff9b45, #ffbd70);
+
+  --gradient-background: linear-gradient(135deg, #0b1120, #101827);
+
+  /* Overlay */
+  --color-overlay: rgba(0, 0, 0, 0.65);
+}
+
+/* ---------------------------------------------------------
+   SYSTEM THEME
+   Follows the user's operating system preference
+--------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+
+    --color-primary: #ff9b45;
+    --color-primary-hover: #ffad61;
+    --color-primary-dark: #e47716;
+    --color-primary-soft: rgba(255, 155, 69, 0.12);
+    --color-primary-glow: rgba(255, 155, 69, 0.18);
+
+    --color-success: #4ade80;
+    --color-success-soft: rgba(74, 222, 128, 0.12);
+
+    --color-warning: #fbbf24;
+    --color-warning-soft: rgba(251, 191, 36, 0.12);
+
+    --color-danger: #fb7373;
+    --color-danger-soft: rgba(251, 115, 115, 0.12);
+
+    --color-info: #70a7ff;
+    --color-info-soft: rgba(112, 167, 255, 0.12);
+
+    --color-text-primary: #edf2f8;
+    --color-text-secondary: #a6b3c5;
+    --color-text-muted: #7d8ba0;
+    --color-text-inverse: #172438;
+
+    --color-background: #0b1120;
+    --color-background-secondary: #101827;
+
+    --color-surface: #141e2e;
+    --color-surface-raised: #192538;
+    --color-surface-soft: #101a29;
+    --color-surface-hover: #202d40;
+
+    --color-sidebar: #0e1726;
+    --color-sidebar-hover: #1a2638;
+    --color-sidebar-active: rgba(255, 155, 69, 0.12);
+
+    --color-border: #263449;
+    --color-border-strong: #34445a;
+
+    --chart-current: #ff9b45;
+    --chart-comparison: #70a7ff;
+    --chart-positive: #4ade80;
+    --chart-critical: #fb7373;
+    --chart-grid: #263449;
+
+    --shadow-card:
+      0 2px 8px rgba(0, 0, 0, 0.18), 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.28);
+
+    --shadow-dropdown: 0 14px 36px rgba(0, 0, 0, 0.35);
+
+    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.55);
+
+    --gradient-primary: linear-gradient(135deg, #ff9b45, #ffbd70);
+
+    --gradient-background: linear-gradient(135deg, #0b1120, #101827);
+
+    --color-overlay: rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* ---------------------------------------------------------
+   TYPOGRAPHY
+--------------------------------------------------------- */
+
+:root {
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --font-display: "Manrope", sans-serif;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 46px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+}
+
+/* ---------------------------------------------------------
+   SPACING
+--------------------------------------------------------- */
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+/* ---------------------------------------------------------
+   RADII
+--------------------------------------------------------- */
+
+:root {
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+}
+
+/* ---------------------------------------------------------
+   MOTION
+--------------------------------------------------------- */
+
+:root {
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 350ms ease;
+}
+
+/* ---------------------------------------------------------
+   GLOBAL FOUNDATION
+--------------------------------------------------------- */
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+}
+
+p {
+  color: var(--color-text-secondary);
+}
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-text-primary);
+}
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY — REDUCED MOTION
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================================
+   KILOWATCH THEME SWITCHER
+========================================================= */
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-switcher-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.theme-switcher-select {
+  appearance: none;
+  -webkit-appearance: none;
+
+  padding: 9px 32px 9px 12px;
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23888888' stroke-width='1.5'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+
+.theme-switcher-select:hover {
+  border-color: var(--primary-color);
+}
+
+.theme-switcher-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+
+  box-shadow: 0 0 0 3px var(--primary-color-alpha);
+}
