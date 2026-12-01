@@ -1,0 +1,233 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<aside class="kt-sidebar" id="ktSidebar">
+
+    <!-- BRAND -->
+    <a class="kt-brand"
+       asp-controller="Dashboard"
+       asp-action="Index">
+
+        <span class="kt-brand-icon">ϟ</span>
+
+        <span class="kt-brand-name">
+            Kilo<span>Watch</span>
+        </span>
+
+    </a>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="kt-sidebar-navigation">
+
+        <!-- OVERVIEW -->
+        <div class="kt-nav-group">
+
+            <span class="kt-sidebar-label">OVERVIEW</span>
+
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Dashboard" ? "active" : "")">
+
+                <span class="kt-nav-icon">▦</span>
+                <span class="kt-nav-text">Dashboard</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- ENERGY MANAGEMENT -->
+        <div class="kt-nav-group">
+
+            <span class="kt-sidebar-label">ENERGY MANAGEMENT</span>
+
+            <a asp-controller="Usage"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Usage" ? "active" : "")">
+
+                <span class="kt-nav-icon">ϟ</span>
+                <span class="kt-nav-text">Consumption</span>
+
+            </a>
+
+            <a asp-controller="Appliance"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Appliance" ? "active" : "")">
+
+                <span class="kt-nav-icon">⌂</span>
+                <span class="kt-nav-text">Appliance Audit</span>
+
+            </a>
+
+            <a asp-controller="Solar"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Solar" ? "active" : "")">
+
+                <span class="kt-nav-icon">☀</span>
+                <span class="kt-nav-text">Solar & Net Metering</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- FINANCIAL -->
+        <div class="kt-nav-group">
+
+            <span class="kt-sidebar-label">FINANCIAL</span>
+
+            <a asp-controller="Billing"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Billing" ? "active" : "")">
+
+                <span class="kt-nav-icon">₱</span>
+                <span class="kt-nav-text">Billing & Rates</span>
+
+            </a>
+
+            <!-- Future module -->
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">◉</span>
+                <span class="kt-nav-text">Budgets</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVICES -->
+        <div class="kt-nav-group">
+
+            <span class="kt-sidebar-label">SERVICES</span>
+
+            <a asp-controller="Outage"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Outage" ? "active" : "")">
+
+                <span class="kt-nav-icon">⚡</span>
+                <span class="kt-nav-text">Outage Advisories</span>
+
+            </a>
+
+            <!-- Future module -->
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">▧</span>
+                <span class="kt-nav-text">Reports</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- INTELLIGENCE -->
+        <div class="kt-nav-group">
+
+            <span class="kt-sidebar-label">INTELLIGENCE</span>
+
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">✦</span>
+                <span class="kt-nav-text">Energy Advisor</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">◈</span>
+                <span class="kt-nav-text">Energy Health</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">♧</span>
+                <span class="kt-nav-text">Notifications</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">◷</span>
+                <span class="kt-nav-text">Activity Timeline</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT -->
+        <div class="kt-nav-group">
+
+            <span class="kt-sidebar-label">ACCOUNT</span>
+
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">⚙</span>
+                <span class="kt-nav-text">Settings</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+            <div class="kt-nav-link kt-nav-disabled"
+                 aria-disabled="true"
+                 title="Coming soon">
+
+                <span class="kt-nav-icon">♙</span>
+                <span class="kt-nav-text">My Profile</span>
+                <span class="kt-nav-badge">Soon</span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+    <div class="kt-sidebar-bottom">
+
+        <div class="kt-sidebar-help">
+
+            <span class="kt-help-icon">?</span>
+
+            <div class="kt-help-content">
+                <strong>Need assistance?</strong>
+                <small>We're here to help.</small>
+            </div>
+
+        </div>
+
+        <div class="kt-sidebar-footer">
+
+            <span class="kt-sidebar-footer-status"></span>
+
+            <span>Energy monitoring workspace</span>
+
+        </div>
+
+    </div>
+
+</aside>
