@@ -1,0 +1,55 @@
+<article class="kt-card bill-card kw-bill-overview" aria-labelledby="kw-bill-title">
+    <div class="kt-card-header">
+        <div>
+            <h2 class="kt-card-title" id="kw-bill-title">Bill Overview</h2>
+            <p class="dashboard-card-subtitle">Current billing period</p>
+        </div>
+        <span class="kw-bill-status">Estimated</span>
+    </div>
+
+    <!-- Demonstration values match the Dashboard KPI cards. -->
+    <div class="kw-bill-total">
+        <div class="kw-bill-total-copy">
+            <span class="kw-bill-label">Estimated total bill</span>
+            <strong class="kw-bill-value">₱4,110.00</strong>
+            <span class="kw-bill-formula">342.5 kWh × ₱12.00/kWh</span>
+        </div>
+        <span class="kw-bill-icon"><i data-lucide="receipt" aria-hidden="true"></i></span>
+    </div>
+
+    <section class="kw-bill-budget" aria-label="Monthly budget">
+        <div class="kw-bill-row">
+            <h3>Monthly budget</h3>
+            <strong>₱6,000.00</strong>
+        </div>
+        <div class="kw-bill-track" role="progressbar" aria-label="Estimated bill as a percentage of monthly budget" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68.5" aria-valuetext="68.5 percent used; projected total 75.3 percent">
+            <span class="kw-bill-track-current"></span>
+            <span class="kw-bill-track-forecast"></span>
+        </div>
+        <div class="kw-bill-legend">
+            <span><i class="kw-bill-dot-current" aria-hidden="true"></i>68.5% used</span>
+            <span><i class="kw-bill-dot-forecast" aria-hidden="true"></i>75.3% projected</span>
+        </div>
+        <p class="kw-bill-headroom">₱1,890.00 remaining in budget</p>
+    </section>
+
+    <div class="kw-bill-forecast">
+        <div class="kw-bill-row">
+            <span class="kw-bill-forecast-label"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>Projected monthly bill</span>
+            <strong>₱4,520.00</strong>
+        </div>
+        <p>₱1,480.00 below budget if the forecast holds.</p>
+    </div>
+
+    <dl class="kw-bill-details">
+        <div><dt>Billing period</dt><dd>Nov 01 – Nov 30</dd></div>
+        <div><dt>Energy consumption</dt><dd>342.5 kWh</dd></div>
+        <div><dt>Average rate</dt><dd>₱12.00 / kWh</dd></div>
+    </dl>
+
+    <p class="kw-bill-note"><i data-lucide="info" aria-hidden="true"></i><span>Sample estimate only. Actual utility charges may vary.</span></p>
+
+    <a class="kw-bill-link" asp-controller="Billing" asp-action="Index">
+        View Billing &amp; Rates <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </a>
+</article>
