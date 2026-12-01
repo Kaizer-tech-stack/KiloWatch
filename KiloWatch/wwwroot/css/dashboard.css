@@ -1,0 +1,2199 @@
+/* =========================================
+   KILOWATCH DASHBOARD
+   Website Dashboard Styling
+========================================= */
+
+/* Main dashboard */
+.dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Welcome section */
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.dashboard-eyebrow {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+}
+
+.dashboard-welcome h1 {
+  color: var(--color-navy);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.dashboard-welcome p {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.dashboard-date {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 17px 22px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dashboard-date span {
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dashboard-date strong {
+  color: var(--color-navy);
+  font-size: 14px;
+}
+
+.dashboard-date small {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* Sample data notice */
+.dashboard-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius-md);
+  color: #9a3412;
+}
+
+.dashboard-notice > span {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashboard-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Statistics */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  min-width: 0;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-card-top > span {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  color: var(--color-navy);
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 800;
+  margin: 22px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.stat-card h2 small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stat-icon,
+.insight-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.orange {
+  background: #fff0e5;
+  color: #ea580c;
+}
+
+.blue {
+  background: #eaf2ff;
+  color: #2563eb;
+}
+
+.green {
+  background: #e8f8ef;
+  color: #16a34a;
+}
+
+.stat-description {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.stat-neutral {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Main content grid */
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.consumption-card,
+.bill-card {
+  min-width: 0;
+  padding: 22px;
+}
+
+.kt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kt-card-title {
+  color: var(--color-navy);
+  font-size: 16px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.dashboard .dashboard-card-subtitle {
+  color: var(--color-muted);
+  font-size: 12px;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+/* Consumption chart */
+.consumption-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 26px 0 22px;
+}
+
+.consumption-summary strong {
+  color: var(--color-navy);
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.consumption-summary span {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.chart-bars {
+  height: 190px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 24%,
+    var(--color-border) 25%,
+    transparent 25.5%,
+    transparent 49%,
+    var(--color-border) 50%,
+    transparent 50.5%,
+    transparent 74%,
+    var(--color-border) 75%,
+    transparent 75.5%
+  );
+}
+
+.chart-column {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.chart-value {
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chart-bar {
+  width: min(100%, 34px);
+  min-height: 8px;
+  background: #fdba74;
+  border-radius: 7px 7px 0 0;
+  transition: background 0.2s ease;
+}
+
+.chart-column:nth-child(4) .chart-bar,
+.chart-bar:hover {
+  background: var(--color-primary);
+}
+
+.chart-day {
+  color: var(--color-muted);
+  font-size: 11px;
+  padding-bottom: 10px;
+}
+
+/* Bill overview */
+.bill-amount {
+  background: #fff7ed;
+  border: 1px solid #ffedd5;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 25px 0 20px;
+}
+
+.bill-amount span {
+  color: #9a3412;
+  font-size: 12px;
+}
+
+.bill-amount h2 {
+  color: #c2410c;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 8px 0 0;
+}
+
+.bill-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.bill-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bill-details span {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.bill-details strong {
+  color: var(--color-navy);
+  font-size: 12px;
+  text-align: right;
+}
+
+.bill-disclaimer {
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 16px 0 0;
+}
+
+/* Energy insights */
+.dashboard-insights {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-section-heading h2 {
+  color: var(--color-navy);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 5px;
+}
+
+.dashboard-section-heading p {
+  color: var(--color-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.dashboard-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.insight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+}
+
+.insight-card h3 {
+  color: var(--color-navy);
+  font-size: 14px;
+  font-weight: 750;
+  margin: 2px 0 7px;
+}
+
+.insight-card p {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE WEBSITE LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    gap: 20px;
+  }
+
+  .dashboard-welcome {
+    align-items: flex-start;
+  }
+
+  .dashboard-date {
+    width: 100%;
+  }
+
+  .dashboard-stats {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .consumption-card,
+  .bill-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-date {
+    min-width: 0;
+  }
+
+  .chart-bars {
+    gap: 5px;
+    height: 165px;
+  }
+
+  .chart-value {
+    font-size: 9px;
+  }
+
+  .chart-day {
+    font-size: 10px;
+  }
+
+  .bill-amount h2 {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   KILOWATCH â€” PREMIUM DASHBOARD WELCOME
+========================================= */
+
+.kw-dashboard-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  padding: 32px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Decorative glow */
+.kw-welcome-decoration {
+  position: absolute;
+  z-index: -1;
+
+  width: 350px;
+  height: 350px;
+
+  top: -180px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(239, 122, 37, 0.13) 0%,
+    rgba(239, 122, 37, 0.04) 45%,
+    transparent 72%
+  );
+
+  pointer-events: none;
+}
+
+/* Main layout */
+.kw-welcome-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 32px;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* Left content */
+.kw-welcome-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Eyebrow */
+.kw-welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 16px;
+
+  color: var(--color-primary);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Status dot */
+.kw-welcome-dot {
+  width: 7px;
+  height: 7px;
+
+  background: var(--color-primary);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 4px rgba(239, 122, 37, 0.12);
+}
+
+/* Heading */
+.kw-dashboard-welcome h1 {
+  margin: 0 0 12px;
+
+  color: var(--color-text-primary, var(--color-navy));
+
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+}
+
+.kw-dashboard-welcome h1 span {
+  color: var(--color-primary);
+}
+
+/* Description */
+.kw-welcome-text > p {
+  max-width: 580px;
+
+  margin: 0;
+
+  color: var(--color-text-secondary, var(--color-muted));
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Date */
+.kw-welcome-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 22px;
+
+  color: var(--color-text-secondary, var(--color-muted));
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kw-welcome-date i {
+  width: 16px;
+  height: 16px;
+
+  color: var(--color-primary);
+}
+
+/* Action buttons */
+.kw-welcome-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 190px;
+  flex-shrink: 0;
+}
+
+.kw-welcome-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+  min-height: 43px;
+
+  padding: 11px 15px;
+
+  color: var(--color-text-primary, var(--color-navy));
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.kw-welcome-action i {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+.kw-welcome-action:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--color-primary);
+
+  color: var(--color-primary);
+
+  box-shadow: 0 4px 14px rgba(239, 122, 37, 0.08);
+}
+
+/* Primary action */
+.kw-welcome-action-primary {
+  color: #ffffff !important;
+
+  background: #ef7a25 !important;
+
+  border-color: #ef7a25 !important;
+}
+
+.kw-welcome-action-primary:hover {
+  color: #ffffff !important;
+
+  background: #dc6817 !important;
+
+  border-color: #dc6817 !important;
+
+  box-shadow: 0 5px 16px rgba(239, 122, 37, 0.25);
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .kw-welcome-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .kw-welcome-actions {
+    width: 100%;
+
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .kw-welcome-action {
+    flex: 1 1 150px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .kw-dashboard-welcome {
+    padding: 22px 18px;
+
+    border-radius: 17px;
+  }
+
+  .kw-welcome-content {
+    gap: 24px;
+  }
+
+  .kw-welcome-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  .kw-dashboard-welcome h1 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+  }
+
+  .kw-welcome-text > p {
+    font-size: 12px;
+  }
+
+  .kw-welcome-date {
+    margin-top: 17px;
+    font-size: 11px;
+  }
+
+  .kw-welcome-actions {
+    flex-direction: column;
+  }
+
+  .kw-welcome-action {
+    flex: initial;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .kw-welcome-decoration {
+    width: 240px;
+    height: 240px;
+
+    top: -120px;
+    right: -100px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kw-dashboard-welcome,
+  .kw-welcome-action {
+    transition: none;
+  }
+
+  .kw-welcome-action:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   FIX â€” DASHBOARD WELCOME TEXT CONTRAST
+========================================= */
+
+/* LIGHT THEME */
+.kw-dashboard-welcome h1 {
+  color: #172b46 !important;
+}
+
+.kw-dashboard-welcome h1 span {
+  color: #ef7a25 !important;
+}
+
+.kw-welcome-text > p {
+  color: #64748b !important;
+}
+
+.kw-welcome-date {
+  color: #64748b !important;
+}
+
+.kw-welcome-date i {
+  color: #ef7a25 !important;
+}
+
+.kw-welcome-action:not(.kw-welcome-action-primary) {
+  color: #172b46 !important;
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.kw-welcome-action:not(.kw-welcome-action-primary):hover {
+  color: #ef7a25 !important;
+  border-color: #ef7a25 !important;
+}
+
+/* DARK THEME */
+[data-theme="dark"] .kw-dashboard-welcome h1 {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .kw-welcome-text > p {
+  color: #a1aab8 !important;
+}
+
+[data-theme="dark"] .kw-welcome-date {
+  color: #a1aab8 !important;
+}
+
+[data-theme="dark"] .kw-welcome-action:not(.kw-welcome-action-primary) {
+  color: #f1f5f9 !important;
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* SYSTEM THEME â€” DARK OS */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .kw-dashboard-welcome h1 {
+    color: #f1f5f9 !important;
+  }
+
+  [data-theme="system"] .kw-welcome-text > p {
+    color: #a1aab8 !important;
+  }
+
+  [data-theme="system"] .kw-welcome-date {
+    color: #a1aab8 !important;
+  }
+
+  [data-theme="system"] .kw-welcome-action:not(.kw-welcome-action-primary) {
+    color: #f1f5f9 !important;
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+}
+
+/* =========================================
+   KILOWATCH â€” DASHBOARD KPI CARDS
+========================================= */
+
+.kw-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.kw-stat-card {
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.kw-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(239, 122, 37, 0.35);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+/* Header */
+.kw-stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kw-stat-label {
+  color: var(--color-text-secondary, var(--color-muted));
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* =========================================
+   KILOWATCH â€” KPI ICON DESIGN
+========================================= */
+
+.kw-stat-icon {
+  position: relative;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  border: 1px solid transparent;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Lucide icon */
+.kw-stat-icon svg {
+  width: 20px;
+  height: 20px;
+
+  stroke-width: 2.2;
+}
+
+/* Orange â€” Daily Consumption */
+.kw-stat-icon.orange {
+  color: #ea7a25;
+  background: rgba(239, 122, 37, 0.1);
+  border-color: rgba(239, 122, 37, 0.15);
+}
+
+/* Blue â€” Monthly Consumption */
+.kw-stat-icon.blue {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.15);
+}
+
+/* Green â€” Estimated Bill */
+.kw-stat-icon.green {
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.15);
+}
+
+/* Purple â€” Projected Bill */
+.kw-stat-icon.purple {
+  color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.15);
+}
+
+/* Icon hover */
+.kw-stat-card:hover .kw-stat-icon {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   DARK THEME ICONS
+========================================= */
+
+[data-theme="dark"] .kw-stat-icon.orange {
+  color: #fb923c;
+  background: rgba(251, 146, 60, 0.13);
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+[data-theme="dark"] .kw-stat-icon.blue {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.13);
+  border-color: rgba(96, 165, 250, 0.2);
+}
+
+[data-theme="dark"] .kw-stat-icon.green {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.13);
+  border-color: rgba(74, 222, 128, 0.2);
+}
+
+[data-theme="dark"] .kw-stat-icon.purple {
+  color: #c4b5fd;
+  background: rgba(196, 181, 253, 0.13);
+  border-color: rgba(196, 181, 253, 0.2);
+}
+
+/* SYSTEM â€” DARK OS */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .kw-stat-icon.orange {
+    color: #fb923c;
+    background: rgba(251, 146, 60, 0.13);
+    border-color: rgba(251, 146, 60, 0.2);
+  }
+
+  [data-theme="system"] .kw-stat-icon.blue {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.13);
+    border-color: rgba(96, 165, 250, 0.2);
+  }
+
+  [data-theme="system"] .kw-stat-icon.green {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.13);
+    border-color: rgba(74, 222, 128, 0.2);
+  }
+
+  [data-theme="system"] .kw-stat-icon.purple {
+    color: #c4b5fd;
+    background: rgba(196, 181, 253, 0.13);
+    border-color: rgba(196, 181, 253, 0.2);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kw-stat-icon {
+    transition: none;
+  }
+
+  .kw-stat-card:hover .kw-stat-icon {
+    transform: none;
+  }
+}
+
+/* =========================================
+   KILOWATCH â€” KPI TYPOGRAPHY & TRENDS
+========================================= */
+
+/* Keep all KPI card footers aligned */
+.kw-dashboard-stats .kw-stat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.kw-stat-header {
+  min-height: 44px;
+}
+
+.kw-stat-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(27px, 2.3vw, 34px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.9px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.kw-stat-value > span {
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Currency and consumption share the same type scale */
+.kw-stat-currency {
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-stat-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  min-height: 26px;
+}
+
+.kw-stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Lucide replaces <i> elements with SVGs */
+.kw-stat-trend svg,
+.kw-stat-trend i {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.kw-stat-trend.trend-down {
+  color: #13713b;
+  background: var(--color-success-soft);
+}
+
+.kw-stat-trend.trend-up {
+  color: #a6530a;
+  background: var(--color-warning-soft);
+}
+
+.kw-stat-trend.trend-neutral {
+  color: var(--color-text-secondary);
+  background: var(--color-surface-hover);
+}
+
+[data-theme="dark"] .kw-stat-trend.trend-down {
+  color: var(--color-success);
+}
+
+[data-theme="dark"] .kw-stat-trend.trend-up {
+  color: var(--color-warning);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .kw-stat-trend.trend-down {
+    color: var(--color-success);
+  }
+
+  [data-theme="system"] .kw-stat-trend.trend-up {
+    color: var(--color-warning);
+  }
+}
+
+.kw-stat-caption {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Target and budget progress */
+.kw-stat-usage {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.kw-stat-progress-label,
+.kw-stat-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.kw-stat-progress-label strong,
+.kw-stat-bottom strong {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kw-stat-progress {
+  width: 100%;
+  height: 7px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--color-border);
+  border-radius: 20px;
+}
+
+.kw-stat-progress-fill {
+  height: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.orange-fill {
+  background: #ef7a25;
+}
+.blue-fill {
+  background: #3b82f6;
+}
+.green-fill {
+  background: #22c55e;
+}
+.purple-fill {
+  background: #8b5cf6;
+}
+
+.kw-stat-bottom {
+  margin-top: 10px;
+}
+
+/* Responsive KPI cards */
+@media (max-width: 1200px) {
+  .kw-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .kw-dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .kw-stat-card {
+    padding: 19px;
+  }
+
+  .kw-stat-value {
+    margin-top: 18px;
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-stat-card,
+  .kw-stat-progress-fill {
+    transition: none;
+  }
+
+  .kw-stat-card:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   DASHBOARD WELCOME â€” PREMIUM SURFACE
+========================================= */
+
+/* LIGHT THEME */
+[data-theme="light"] .kw-dashboard-welcome {
+  background:
+    radial-gradient(circle at 95% 5%, rgba(239, 122, 37, 0.1), transparent 38%),
+    linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+
+  border-color: #e9e5df;
+
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.025),
+    0 10px 28px rgba(15, 23, 42, 0.035);
+}
+
+/* DARK THEME */
+[data-theme="dark"] .kw-dashboard-welcome {
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(239, 122, 37, 0.12),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #1c2737 0%, #172232 100%);
+
+  border-color: #2b394b;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.15),
+    0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* SYSTEM THEME â€” DARK OS */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .kw-dashboard-welcome {
+    background:
+      radial-gradient(
+        circle at 95% 5%,
+        rgba(239, 122, 37, 0.12),
+        transparent 38%
+      ),
+      linear-gradient(135deg, #1c2737 0%, #172232 100%);
+
+    border-color: #2b394b;
+  }
+}
+
+/* SYSTEM THEME â€” LIGHT OS */
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .kw-dashboard-welcome {
+    background:
+      radial-gradient(
+        circle at 95% 5%,
+        rgba(239, 122, 37, 0.1),
+        transparent 38%
+      ),
+      linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+
+    border-color: #e9e5df;
+  }
+}
+
+/* =========================================
+   KPI CARDS â€” PREMIUM SURFACE CONTRAST
+========================================= */
+
+/* LIGHT THEME */
+[data-theme="light"] .kw-stat-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+
+  border-color: #e7edf3;
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.025),
+    0 8px 24px rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="light"] .kw-stat-card:hover {
+  border-color: rgba(239, 122, 37, 0.35);
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.04),
+    0 12px 30px rgba(239, 122, 37, 0.06);
+}
+
+/* DARK THEME */
+[data-theme="dark"] .kw-stat-card {
+  background: linear-gradient(145deg, #1c2737 0%, #172232 100%);
+
+  border-color: #2b394b;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .kw-stat-card:hover {
+  border-color: rgba(239, 122, 37, 0.4);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 12px 30px rgba(239, 122, 37, 0.05);
+}
+
+/* SYSTEM THEME â€” DARK OS */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .kw-stat-card {
+    background: linear-gradient(145deg, #1c2737 0%, #172232 100%);
+
+    border-color: #2b394b;
+  }
+}
+
+/* SYSTEM THEME â€” LIGHT OS */
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .kw-stat-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+
+    border-color: #e7edf3;
+  }
+}
+
+/* =========================================
+   KILOWATCH â€” INTERACTIVE CONSUMPTION CHART
+========================================= */
+.kw-consumption {
+  min-width: 0;
+}
+.kw-consumption-header {
+  flex-wrap: wrap;
+}
+.kw-chart-period {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-soft);
+}
+.kw-chart-period button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kw-chart-period button[aria-pressed="true"] {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+.kw-chart-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0 20px;
+}
+.kw-chart-label,
+.kw-chart-change {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.kw-chart-total {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--color-text-primary);
+}
+.kw-chart-total strong {
+  font-family: var(--font-heading, Manrope, sans-serif);
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.kw-chart-total span {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.kw-chart-change.is-lower {
+  color: var(--color-success);
+}
+.kw-chart-change.is-higher {
+  color: var(--color-warning);
+}
+.kw-chart-average {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+}
+.kw-chart-average span {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.kw-chart-average strong {
+  font-size: 15px;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.kw-chart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.kw-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.kw-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.kw-chart-legend span[hidden] {
+  display: none;
+}
+.kw-chart-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--chart-current);
+}
+.kw-chart-legend [data-comparison-legend] i {
+  background: var(--chart-comparison);
+}
+.kw-chart-compare {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+.kw-chart-compare input {
+  accent-color: var(--color-primary);
+}
+.kw-chart-area {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.kw-chart-axis {
+  height: 180px;
+  position: relative;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.kw-chart-axis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+.kw-chart-plot {
+  display: grid;
+  grid-template-columns: repeat(var(--kw-chart-count, 7), minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 12px);
+  min-width: 0;
+}
+.kw-chart-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.kw-chart-bars {
+  height: 180px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--chart-grid);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    var(--chart-grid) calc(25% - 1px),
+    var(--chart-grid) 25%
+  );
+}
+.kw-chart-bar {
+  appearance: none;
+  border: 0;
+  border-radius: 5px 5px 0 0;
+  width: min(42%, 27px);
+  height: var(--kw-bar-height);
+  min-width: 0;
+  padding: 0;
+  background: var(--chart-current);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.kw-chart-bar.is-previous {
+  background: var(--chart-comparison);
+  opacity: 0.7;
+}
+.kw-chart-bar:hover,
+.kw-chart-bar:focus-visible {
+  opacity: 0.95;
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+.kw-chart-period button:focus-visible,
+.kw-chart-compare input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.kw-chart-day {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+.kw-chart-detail {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-soft);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  min-height: 40px;
+}
+@media (max-width: 576px) {
+  .kw-chart-area {
+    grid-template-columns: 27px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .kw-chart-axis,
+  .kw-chart-bars {
+    height: 145px;
+  }
+  .kw-chart-bars {
+    gap: 2px;
+  }
+  .kw-chart-day {
+    font-size: 9px;
+  }
+  .kw-chart-average {
+    padding: 8px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-chart-bar {
+    transition: none;
+  }
+}
+
+/* =========================================
+   KILOWATCH â€” DASHBOARD CHART THEME FIX
+   Use shared theme tokens and a single plot grid.
+========================================= */
+.dashboard .kw-consumption,
+.dashboard .bill-card {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.dashboard .kw-consumption .kt-card-title,
+.dashboard .bill-card .kt-card-title,
+.dashboard .bill-card .bill-details strong,
+.kw-consumption .kw-chart-total strong,
+.kw-consumption .kw-chart-average strong {
+  color: var(--color-text-primary);
+}
+
+.dashboard .kw-consumption .dashboard-card-subtitle,
+.dashboard .bill-card .dashboard-card-subtitle,
+.dashboard .bill-card .bill-details span,
+.dashboard .bill-card .bill-disclaimer {
+  color: var(--color-text-secondary);
+}
+
+.kw-consumption {
+  --kw-chart-grid: #bfcbd9;
+  --kw-chart-height: 180px;
+  --kw-chart-positive-text: #167044;
+  --kw-chart-warning-text: #925008;
+}
+
+.dashboard .bill-card {
+  --kw-bill-amount-text: #9a3412;
+}
+
+[data-theme="dark"] .kw-consumption {
+  --kw-chart-grid: #52647c;
+  --kw-chart-positive-text: #4ade80;
+  --kw-chart-warning-text: #fbbf24;
+}
+
+[data-theme="dark"] .dashboard .bill-card {
+  --kw-bill-amount-text: #ffb575;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .kw-consumption {
+    --kw-chart-grid: #52647c;
+    --kw-chart-positive-text: #4ade80;
+    --kw-chart-warning-text: #fbbf24;
+  }
+  [data-theme="system"] .dashboard .bill-card {
+    --kw-bill-amount-text: #ffb575;
+  }
+}
+
+.kw-consumption .kw-chart-period,
+.kw-consumption .kw-chart-average,
+.kw-consumption .kw-chart-detail {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+.kw-consumption .kw-chart-period button[aria-pressed="true"] {
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.kw-consumption .kw-chart-change.is-lower {
+  color: var(--kw-chart-positive-text);
+}
+
+.kw-consumption .kw-chart-change.is-higher {
+  color: var(--kw-chart-warning-text);
+}
+
+.kw-consumption .kw-chart-axis,
+.kw-consumption .kw-chart-bars {
+  height: var(--kw-chart-height);
+}
+
+/* A continuous grid behind all bar groups, not one grid per group. */
+.kw-consumption .kw-chart-plot {
+  position: relative;
+  isolation: isolate;
+}
+
+.kw-consumption .kw-chart-plot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--kw-chart-height);
+  pointer-events: none;
+  z-index: -1;
+  background-image: linear-gradient(
+    to bottom,
+    var(--kw-chart-grid) 1px,
+    transparent 1px
+  );
+  background-size: 100% 25%;
+  border-bottom: 1px solid var(--kw-chart-grid);
+}
+
+.kw-consumption .kw-chart-bars {
+  background: none;
+  border-bottom: 0;
+}
+
+.dashboard .bill-card .bill-amount {
+  background: var(--color-primary-soft);
+  border-color: var(--color-border);
+}
+
+.dashboard .bill-card .bill-amount span,
+.dashboard .bill-card .bill-amount h2 {
+  color: var(--kw-bill-amount-text);
+}
+
+@media (max-width: 576px) {
+  .kw-consumption {
+    --kw-chart-height: 145px;
+  }
+}
+
+/* =========================================================
+   KILOWATCH â€” BILL OVERVIEW V2
+   Scoped to this card; preserve existing theme/chart fixes.
+========================================================= */
+.dashboard .kw-bill-overview {
+  --kw-bill-positive: #167044;
+  --kw-bill-accent: #9a3412;
+  --kw-bill-forecast-fill: #f5c28e;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .dashboard .kw-bill-overview {
+  --kw-bill-positive: #4ade80;
+  --kw-bill-accent: #ffb575;
+  --kw-bill-forecast-fill: #ac794f;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .dashboard .kw-bill-overview {
+    --kw-bill-positive: #4ade80;
+    --kw-bill-accent: #ffb575;
+    --kw-bill-forecast-fill: #ac794f;
+  }
+}
+.dashboard .kw-bill-overview .kt-card-header {
+  align-items: flex-start;
+}
+.kw-bill-overview .kw-bill-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--kw-bill-accent);
+  background: var(--color-primary-soft);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.kw-bill-overview .kw-bill-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.kw-bill-overview .kw-bill-total-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.kw-bill-overview .kw-bill-label,
+.kw-bill-overview .kw-bill-formula {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.kw-bill-overview .kw-bill-value {
+  color: var(--kw-bill-accent);
+  font-family: Manrope, Inter, sans-serif;
+  font-size: clamp(25px, 2.3vw, 32px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+}
+.kw-bill-overview .kw-bill-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  color: var(--kw-bill-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.kw-bill-overview svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 1.9;
+}
+.kw-bill-overview .kw-bill-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.kw-bill-overview .kw-bill-budget {
+  display: grid;
+  gap: 8px;
+}
+.kw-bill-overview .kw-bill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.kw-bill-overview .kw-bill-row h3,
+.kw-bill-overview .kw-bill-row strong {
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+.kw-bill-overview .kw-bill-track {
+  display: flex;
+  height: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--color-border-strong);
+}
+.kw-bill-overview .kw-bill-track-current {
+  width: 68.5%;
+  background: var(--color-primary);
+}
+.kw-bill-overview .kw-bill-track-forecast {
+  width: 6.833333%;
+  background: var(--kw-bill-forecast-fill);
+}
+.kw-bill-overview .kw-bill-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.kw-bill-overview .kw-bill-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.kw-bill-overview .kw-bill-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.kw-bill-overview .kw-bill-dot-current {
+  background: var(--color-primary);
+}
+.kw-bill-overview .kw-bill-dot-forecast {
+  background: var(--kw-bill-forecast-fill);
+}
+.kw-bill-overview .kw-bill-headroom {
+  color: var(--kw-bill-positive);
+  font-size: 12px;
+  font-weight: 650;
+  margin: 0;
+}
+.kw-bill-overview .kw-bill-forecast {
+  padding: 12px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.kw-bill-overview .kw-bill-forecast-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.kw-bill-overview .kw-bill-forecast p {
+  color: var(--kw-bill-positive);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+.kw-bill-overview .kw-bill-details {
+  display: grid;
+  margin: 0;
+}
+.kw-bill-overview .kw-bill-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  border-bottom: 1px solid var(--color-border);
+  padding: 9px 0;
+}
+.kw-bill-overview .kw-bill-details dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.kw-bill-overview .kw-bill-details dd {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+.kw-bill-overview .kw-bill-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+}
+.kw-bill-overview .kw-bill-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--kw-bill-accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.kw-bill-overview .kw-bill-link:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--kw-bill-accent);
+}
+.kw-bill-overview .kw-bill-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-bill-overview .kw-bill-link {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   KILOWATCH â€” ENERGY INSIGHTS V2 (dashboard only)
+========================================================= */
+.dashboard .kw-insights {
+  --kw-insight-orange: #9a3412;
+  --kw-insight-green: #167044;
+  --kw-insight-blue: #2455a5;
+  --kw-insight-purple: #6d28d9;
+  --kw-insight-purple-bg: #f3edff;
+  --kw-insight-warning: #925008;
+  color: var(--color-text-primary);
+}
+[data-theme="dark"] .dashboard .kw-insights {
+  --kw-insight-orange: #ffb575;
+  --kw-insight-green: #4ade80;
+  --kw-insight-blue: #93bdff;
+  --kw-insight-purple: #c4b5fd;
+  --kw-insight-purple-bg: rgba(196, 181, 253, 0.12);
+  --kw-insight-warning: #fbbf24;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .dashboard .kw-insights {
+    --kw-insight-orange: #ffb575;
+    --kw-insight-green: #4ade80;
+    --kw-insight-blue: #93bdff;
+    --kw-insight-purple: #c4b5fd;
+    --kw-insight-purple-bg: rgba(196, 181, 253, 0.12);
+    --kw-insight-warning: #fbbf24;
+  }
+}
+.kw-insights .kw-insights-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.kw-insights .kw-insights-heading h2 {
+  color: var(--color-text-primary);
+}
+.kw-insights .kw-insights-heading p {
+  color: var(--color-text-secondary);
+}
+.kw-insights .kw-insights-source {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+  color: var(--color-text-secondary);
+}
+.kw-insights .kw-insights-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.dashboard .kw-insights .kw-insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+.kw-insights .kw-insight-card h3 {
+  font-size: 13px;
+  font-weight: 650;
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+}
+.kw-insights .kw-insight-card p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.kw-insights .kw-insight-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--kw-insight-bg);
+  color: var(--kw-insight-accent);
+  border: 1px solid var(--color-border);
+}
+.kw-insights svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 1.9;
+}
+.kw-insights .kw-insight-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.kw-insights .kw-insight-peak {
+  --kw-insight-accent: var(--kw-insight-orange);
+  --kw-insight-bg: var(--color-primary-soft);
+}
+.kw-insights .kw-insight-trend {
+  --kw-insight-accent: var(--kw-insight-green);
+  --kw-insight-bg: var(--color-success-soft);
+}
+.kw-insights .kw-insight-budget {
+  --kw-insight-accent: var(--kw-insight-blue);
+  --kw-insight-bg: var(--color-info-soft);
+}
+.kw-insights .kw-insight-savings {
+  --kw-insight-accent: var(--kw-insight-purple);
+  --kw-insight-bg: var(--kw-insight-purple-bg);
+}
+.kw-insights .kw-insight-trend.is-higher,
+.kw-insights .kw-insight-budget.is-over {
+  --kw-insight-accent: var(--kw-insight-warning);
+  --kw-insight-bg: var(--color-warning-soft);
+}
+.kw-insights .kw-insight-trend.is-steady {
+  --kw-insight-accent: var(--color-text-secondary);
+  --kw-insight-bg: var(--color-surface-soft);
+}
+.kw-insights .kw-insight-value {
+  font-family: Manrope, Inter, sans-serif;
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.kw-insights .kw-insight-trend .kw-insight-value,
+.kw-insights .kw-insight-budget.is-over .kw-insight-value {
+  color: var(--kw-insight-accent);
+}
+.kw-insights .kw-insight-card .kw-insight-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.kw-insights .kw-insight-track {
+  height: 7px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--color-border-strong);
+}
+.kw-insights .kw-insight-track[hidden] {
+  display: none;
+}
+.kw-insights .kw-insight-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--kw-insight-accent);
+  border-radius: 99px;
+}
+.kw-insights .kw-insight-card select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+.kw-insights .kw-insight-card option {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+.kw-insights .kw-insight-action {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+.kw-insights .kw-insight-action a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: start;
+  color: var(--kw-insight-accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.kw-insights .kw-insight-action a:hover {
+  text-decoration: underline;
+}
+.kw-insights :is(a, select):focus-visible {
+  outline: 2px solid var(--kw-insight-accent);
+  outline-offset: 3px;
+}
+.kw-insights .kw-insights-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+@media (max-width: 1200px) {
+  .kw-insights .kw-insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 576px) {
+  .kw-insights .kw-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}

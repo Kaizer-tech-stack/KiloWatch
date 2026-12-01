@@ -5,41 +5,40 @@
 
 <section class="dashboard">
 
-    <div class="dashboard-welcome">
+    <!-- Dashboard Welcome -->
+@await Html.PartialAsync("_DashboardWelcome")
 
-        <div>
-            <span class="dashboard-eyebrow">
-                YOUR ENERGY AT A GLANCE
-            </span>
-
-            <h1>Welcome back, Juan!</h1>
-
-            <p>
-                Here's your household energy overview
-                and consumption forecast.
-            </p>
-        </div>
-
-        <div class="dashboard-date">
-            <span>ACCOUNT OVERVIEW</span>
-            <strong>Household Account</strong>
-            <small>Electricity Monitoring</small>
-        </div>
-
-    </div>
-
-    <div class="dashboard-placeholder">
-
-        <div class="placeholder-icon">⚡</div>
-
-        <h2>Your energy dashboard starts here.</h2>
-
+    <!-- Sample Data Notice -->
+    <div class="dashboard-notice">
+        <span>ⓘ</span>
         <p>
-            Monitor your electricity consumption,
-            track your estimated bills, and understand
-            your household energy usage.
+            You're viewing sample data for demonstration.
+            Actual consumption will appear once your account is connected.
         </p>
+    </div>
+
+    <!-- Dashboard KPI Statistics -->
+@await Html.PartialAsync("_DashboardStats")
+
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-main-grid">
+
+        <!-- Electricity Consumption -->
+        @await Html.PartialAsync("_ConsumptionChart")
+
+        <!-- Bill Overview -->
+        @await Html.PartialAsync("_BillOverview")
 
     </div>
+
+    <!-- Energy Insights -->
+    @await Html.PartialAsync("_EnergyInsight")
+    
 
 </section>
+
+@section Scripts {
+    <script src="~/js/dashboard-data.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-chart.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-insights.js" asp-append-version="true"></script>
+}

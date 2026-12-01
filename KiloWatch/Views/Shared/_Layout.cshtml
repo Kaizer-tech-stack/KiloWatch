@@ -1,13 +1,38 @@
 ﻿
+
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
 
     <title>@ViewData["Title"] - KiloWatch</title>
 
     <script type="importmap"></script>
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("kilowatch-theme") || "system";
+
+            const validThemes = ["light", "dark", "system"];
+
+            const theme = validThemes.includes (savedTheme) ? savedTheme : "system";
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            const isDark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+            document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+
+        })();
+    </script>
 
     <!-- Bootstrap -->
     <link rel="stylesheet"
@@ -20,6 +45,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
           rel="stylesheet" />
 
+    <link rel="stylesheet" href="~/css/themes.css" asp-append-version="true" />
+
     <!-- KiloWatch Styles -->
     <link rel="stylesheet"
           href="~/css/site.css"
@@ -28,10 +55,34 @@
     <link rel="stylesheet"
           href="~/css/components.css"
           asp-append-version="true" />
+    
+    <link rel="stylesheet" href="~/css/billing.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+      href="~/css/dashboard.css"
+      asp-append-version="true" />
+    
+    <link rel="stylesheet" href="~/css/usage.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/appliance.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+      href="~/css/outage.css"
+      asp-append-version="true" />
+
+      <link rel="stylesheet" href="~/css/solar.css" asp-append-version="true" />
 
     <link rel="stylesheet"
           href="~/KiloWatch.styles.css"
           asp-append-version="true" />
+
+    <link rel="stylesheet"
+      href="~/css/sidebar.css"
+      asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/topbar.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/notification.css" asp-append-version="true"/>
 </head>
 
 <body>
@@ -39,112 +90,205 @@
     <div class="kt-app">
 
         <!-- SIDEBAR -->
-        <aside class="kt-sidebar">
+@await Html.PartialAsync("_Sidebar")
 
-            <a class="kt-brand"
-               asp-controller="Home"
-               asp-action="Index">
-
-                <span class="kt-brand-icon">ϟ</span>
-
-                <span class="kt-brand-name">
-                    Kilo<span>Watch</span>
-                </span>
-            </a>
-
-            <div class="kt-sidebar-section">
-
-                <span class="kt-sidebar-label">WORKSPACE</span>
-
-                <nav class="kt-navigation">
-
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="kt-nav-link active">
-                        <span class="kt-nav-icon">▦</span>
-                        <span>Overview</span>
-                    </a>
-
-                    <a href="#" class="kt-nav-link">
-                        <span class="kt-nav-icon">ϟ</span>
-                        <span>Real-Time Usage</span>
-                    </a>
-
-                    <a href="#" class="kt-nav-link">
-                        <span class="kt-nav-icon">▤</span>
-                        <span>Billing & Rates</span>
-                    </a>
-
-                    <a href="#" class="kt-nav-link">
-                        <span class="kt-nav-icon">⌂</span>
-                        <span>Appliance Audit</span>
-                    </a>
-
-                    <a href="#" class="kt-nav-link">
-                        <span class="kt-nav-icon">⚡</span>
-                        <span>Outage Advisories</span>
-                    </a>
-
-                    <a href="#" class="kt-nav-link">
-                        <span class="kt-nav-icon">☀</span>
-                        <span>Solar & Net Metering</span>
-                    </a>
-
-                </nav>
-            </div>
-
-            <!-- SIDEBAR HELP -->
-            <div class="kt-sidebar-bottom">
-
-                <div class="kt-sidebar-help">
-
-                    <span class="kt-help-icon">?</span>
-
-                    <div>
-                        <strong>Need assistance?</strong>
-                        <small>We're here to help.</small>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </aside>
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="kt-sidebar-overlay" id="sidebarOverlay"></div>
 
         <!-- MAIN APPLICATION -->
         <div class="kt-main">
 
             <!-- TOP NAVBAR -->
-            <header class="kt-topbar">
+            
+<!-- TOP NAVBAR -->
+<header class="kt-topbar">
 
-                <div class="kt-topbar-left">
-                    <span class="kt-page-context">
-                        Energy Management
-                    </span>
-                </div>
+    <!-- LEFT SECTION -->
+    <div class="kt-topbar-left">
 
-                <div class="kt-topbar-right">
+        <!-- SIDEBAR TOGGLE -->
+        <button type="button"
+                class="kt-sidebar-toggle"
+                id="sidebarToggle"
+                aria-label="Toggle sidebar"
+                aria-controls="ktSidebar"
+                aria-expanded="true">
+            ☰
+        </button>
 
-                    <button type="button"
-                            class="kt-icon-button"
-                            aria-label="Notifications">
-                        ♧
-                    </button>
+        <!-- PAGE TITLE -->
+        <div class="kt-topbar-heading">
 
-                    <div class="kt-user-profile">
+            <div class="kt-breadcrumb">
+                <span>KiloWatch</span>
+                <span class="kt-breadcrumb-separator">/</span>
+                <span class="kt-breadcrumb-current">
+                    @(ViewData["Title"] ?? "Dashboard")
+                </span>
+            </div>
 
-                        <div class="kt-avatar">U</div>
+            <h1 class="kt-topbar-title">
+                @(ViewData["Title"] ?? "Dashboard")
+            </h1>
 
-                        <div class="kt-user-info">
-                            <strong>My Account</strong>
-                            <small>Household User</small>
-                        </div>
+        </div>
 
-                    </div>
+    </div>
 
-                </div>
+    <!-- RIGHT SECTION -->
+    <div class="kt-topbar-right">
 
-            </header>
+        <!-- SEARCH -->
+        <button type="button"
+                class="kt-topbar-search"
+                aria-label="Search KiloWatch">
+
+            <svg viewBox="0 0 24 24"
+                 width="18"
+                 height="18"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+
+            </svg>
+
+            <span>Search</span>
+            <kbd>⌘ K</kbd>
+
+        </button>
+
+        <!-- THEME SWITCHER -->
+        @await Html.PartialAsync("_ThemeSwitcher")
+
+        <!-- NOTIFICATIONS -->
+        @await Html.PartialAsync(partialViewName:"_NotificationCenter")
+
+        <!-- USER PROFILE -->
+<div class="kt-profile-wrapper" id="profileWrapper">
+
+    <button type="button"
+            class="kt-profile-button"
+            id="profileToggle"
+            aria-label="User profile"
+            aria-expanded="false"
+            aria-controls="profileDropdown">
+
+        <div class="kt-avatar">
+            U
+        </div>
+
+        <div class="kt-user-info">
+
+            <strong>My Account</strong>
+            <small>Household User</small>
+
+        </div>
+
+        <span class="kt-profile-chevron">⌄</span>
+
+    </button>
+
+    <!-- PROFILE DROPDOWN -->
+    <div class="kt-profile-dropdown" id="profileDropdown">
+
+        <!-- ACCOUNT INFORMATION -->
+        <div class="kt-profile-dropdown-header">
+
+            <div class="kt-profile-dropdown-avatar">
+                U
+            </div>
+
+            <div class="kt-profile-dropdown-user">
+
+                <strong>My Account</strong>
+
+                <span>Household User</span>
+
+                <span class="kt-profile-status">
+                    <span class="kt-profile-status-dot"></span>
+                    Active account
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- PROFILE OPTIONS -->
+        <div class="kt-profile-menu">
+
+            <a href="#" class="kt-profile-menu-item">
+                <span class="kt-profile-menu-icon">
+                    <i data-lucide="user-round"></i>
+                </span>
+                <span>Profile & Personal Information</span>
+            </a>
+
+            <a href="#" class="kt-profile-menu-item">
+                <span class="kt-profile-menu-icon">
+                    <i data-lucide="house"></i>
+                </span>
+                <span>Household Settings</span>
+            </a>
+
+            <a href="#" class="kt-profile-menu-item">
+                <span class="kt-profile-menu-icon">
+                    <i data-lucide="settings"></i>
+                </span>
+                <span>Account Settings</span>
+            </a>
+
+            <a href="#" class="kt-profile-menu-item">
+                <span class="kt-profile-menu-icon">
+                    <i data-lucide="shield-check"></i>
+                </span>
+                <span>Privacy & Security</span>
+            </a>
+
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="kt-profile-menu kt-profile-support">
+
+            <a href="#" class="kt-profile-menu-item">
+
+                <span class="kt-profile-menu-icon">
+                    <i data-lucide="circle-help"></i>
+                </span>
+
+                <span>Help & Support</span>
+
+            </a>
+
+        </div>
+
+        <!-- SIGN OUT -->
+        <div class="kt-profile-menu kt-profile-logout">
+
+            <a href="#" class="kt-profile-menu-item">
+
+                <span class="kt-profile-menu-icon">
+                    <i data-lucide="log-out"></i>
+                </span>
+
+                <span>Sign Out</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</header>
+
 
             <!-- PAGE CONTENT -->
             <main class="kt-content" role="main">
@@ -162,11 +306,17 @@
     </div>
 
     <!-- SCRIPTS -->
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+   
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+        <!-- Lucide Icons -->
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+        <!-- KiloWatch JavaScript -->
+        <script src="~/js/site.js" asp-append-version="true"></script>
+
+        @await RenderSectionAsync("Scripts", required: false)
 
 </body>
 </html>
