@@ -1,19 +1,101 @@
 
+using KiloWatch.Data;
+using KiloWatch.Models;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 
 namespace KiloWatch.Controllers;
 
 public class AccountController : Controller
 {
-    [HttpGet]
-    public IActionResult Login()
+    private readonly ApplicationDbContext _context;
+    private readonly PasswordHasher<User> _passwordHasher = new();
+
+    public AccountController(ApplicationDbContext context)
     {
-        return View();
+        _context = context;
     }
 
+    // --- REGISTER ---
     [HttpGet]
-    public IActionResult Register()
+    public IActionResult Register() => View();
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Register(string fullName, string email, string password)
     {
-        return View();
+        if (await _context.Users.AnyAsync(u => u.Email == email))
+        {
+            ViewBag.Error = "An account with this email already exists.";
+            return View();
+        }
+
+        var user = new User
+        {
+            FullName = fullName,
+            Email = email,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        user.PasswordHash = _passwordHasher.HashPassword(user, password);
+
+        _context.Users.Add(user);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction("Login");
+    }
+
+    // --- LOGIN ---
+    [HttpGet]
+    public IActionResult Login() => View();
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Login(string email, string password)
+    {
+        // 1. Look up the user by Email
+        var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+        if (user == null)
+        {
+            ViewBag.Error = "Invalid email or password.";
+            return View();
+        }
+
+        // 2. Verify password against PasswordHash
+        var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+        if (result == PasswordVerificationResult.Failed)
+        {
+            ViewBag.Error = "Invalid email or password.";
+            return View();
+        }
+
+        // 3. Store UserId, FullName, and Email in the session cookie
+        var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+                new Claim(ClaimTypes.Name, user.FullName),
+                new Claim(ClaimTypes.Email, user.Email)
+            };
+
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var principal = new ClaimsPrincipal(identity);
+
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+        return RedirectToAction("Index", "Home");
+    }
+
+    // --- LOGOUT ---
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return RedirectToAction("Login");
     }
 }
+
