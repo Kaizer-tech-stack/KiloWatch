@@ -179,7 +179,9 @@
             aria-controls="profileDropdown">
 
         <div class="kt-avatar">
-           @(User.Identity?.Name.Trim()[0].ToString().ToUpper() ?? "M")
+           @(!string.IsNullOrWhiteSpace(User.Identity?.Name) 
+        ? User.Identity.Name.Trim()[0].ToString().ToUpper() 
+        : "U")
         </div>
 
         <div class="kt-user-info">
