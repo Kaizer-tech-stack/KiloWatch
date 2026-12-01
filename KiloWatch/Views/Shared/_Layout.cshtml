@@ -179,12 +179,12 @@
             aria-controls="profileDropdown">
 
         <div class="kt-avatar">
-            U
+           @(User.Identity?.Name.Trim()[0].ToString().ToUpper() ?? "M")
         </div>
 
         <div class="kt-user-info">
 
-            <strong>My Account</strong>
+            <strong>@(User.Identity?.Name ?? "My Account")</strong>
             <small>Household User</small>
 
         </div>
@@ -205,7 +205,7 @@
 
             <div class="kt-profile-dropdown-user">
 
-                <strong>My Account</strong>
+                <strong>@(User.Identity?.Name ?? "My Account")</strong>
 
                 <span>Household User</span>
 
@@ -268,17 +268,14 @@
 
         <!-- SIGN OUT -->
         <div class="kt-profile-menu kt-profile-logout">
-
-            <a href="#" class="kt-profile-menu-item">
-
-                <span class="kt-profile-menu-icon">
-                    <i data-lucide="log-out"></i>
-                </span>
-
-                <span>Sign Out</span>
-
-            </a>
-
+            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                <button type="submit" class="kt-profile-menu-item w-100 border-0 bg-transparent text-start">
+                    <span class="kt-profile-menu-icon">
+                        <i data-lucide="log-out"></i>
+                    </span>
+                    <span>Sign Out</span>
+                </button>
+            </form>
         </div>
 
     </div>
