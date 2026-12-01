@@ -1,5 +1,5 @@
 /* =========================================================
-   KILOWATCH — THEME & DESIGN TOKENS
+   KILOWATCH â€” THEME & DESIGN TOKENS
    Version 2.0
 ========================================================= */
 
@@ -8,7 +8,8 @@
 --------------------------------------------------------- */
 
 :root,
-[data-theme="light"] {
+html[data-theme="light"],
+html[data-theme="system"] {
   color-scheme: light;
 
   /* Brand */
@@ -86,7 +87,7 @@
    DARK THEME
 --------------------------------------------------------- */
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
 
   /* Brand */
@@ -165,7 +166,7 @@
 --------------------------------------------------------- */
 
 @media (prefers-color-scheme: dark) {
-  [data-theme="system"] {
+  html[data-theme="system"] {
     color-scheme: dark;
 
     --color-primary: #ff9b45;
@@ -334,7 +335,7 @@ p {
 }
 
 /* ---------------------------------------------------------
-   ACCESSIBILITY — REDUCED MOTION
+   ACCESSIBILITY â€” REDUCED MOTION
 --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -348,7 +349,8 @@ p {
   }
 }
 /* =========================================================
-   KILOWATCH THEME SWITCHER
+   KILOWATCH â€” THEME SWITCHER
+   Correct Design Token Integration
 ========================================================= */
 
 .theme-switcher {
@@ -360,7 +362,7 @@ p {
 .theme-switcher-label {
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 }
 
 .theme-switcher-select {
@@ -369,13 +371,13 @@ p {
 
   padding: 9px 32px 9px 12px;
 
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 
-  background-color: var(--surface-color);
-  color: var(--text-primary);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
 
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 500;
 
@@ -384,7 +386,8 @@ p {
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
-    color var(--transition-fast);
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23888888' stroke-width='1.5'/%3E%3C/svg%3E");
 
@@ -392,13 +395,2401 @@ p {
   background-position: right 11px center;
 }
 
+/* Hover */
+
 .theme-switcher-select:hover {
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
 }
+
+/* Focus */
 
 .theme-switcher-select:focus {
   outline: none;
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
 
-  box-shadow: 0 0 0 3px var(--primary-color-alpha);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+/* Native dropdown options */
+
+.theme-switcher-select option {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+[data-theme="dark"] .theme-switcher-label {
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .theme-switcher-select {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .theme-switcher-select option {
+  background-color: #141e2e;
+  color: #edf2f8;
+}
+
+/* =========================================================
+   SYSTEM MODE â€” DARK OS
+========================================================= */
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .theme-switcher-label {
+    color: var(--color-text-secondary);
+  }
+
+  [data-theme="system"] .theme-switcher-select {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+  }
+
+  [data-theme="system"] .theme-switcher-select option {
+    background-color: #141e2e;
+    color: #edf2f8;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .theme-switcher {
+    gap: 6px;
+  }
+
+  .theme-switcher-label {
+    display: none;
+  }
+
+  .theme-switcher-select {
+    font-size: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* =========================================================
+   KILOWATCH â€” MODULE THEME COMPATIBILITY (v1.2)
+   Keep dashboard, public landing and authentication unchanged.
+   All tokens follow explicit Light/Dark and OS System mode.
+========================================================= */
+html[data-theme] {
+  --kw-module-muted: #58677a;
+  --kw-module-accent: #9a4c0a;
+  --kw-module-green: #166534;
+  --kw-module-blue: #245da6;
+  --kw-module-purple: #6941a5;
+  --kw-module-red: #b42318;
+  --kw-module-purple-soft: #f1edff;
+  --kw-module-accent-border: #e6c7ac;
+  --kw-module-highlight: #192a40;
+  --kw-module-button-text: #172438;
+  --kw-module-button-danger: #b42318;
+}
+html[data-theme="dark"] {
+  --kw-module-muted: #a6b3c5;
+  --kw-module-accent: #ffb575;
+  --kw-module-green: #4ade80;
+  --kw-module-blue: #9ac2ff;
+  --kw-module-purple: #c4b5fd;
+  --kw-module-red: #fca5a5;
+  --kw-module-purple-soft: rgba(196, 181, 253, 0.12);
+  --kw-module-accent-border: #624631;
+  --kw-module-highlight: #192538;
+  --kw-module-button-text: #172438;
+  --kw-module-button-danger: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    --kw-module-muted: #a6b3c5;
+    --kw-module-accent: #ffb575;
+    --kw-module-green: #4ade80;
+    --kw-module-blue: #9ac2ff;
+    --kw-module-purple: #c4b5fd;
+    --kw-module-red: #fca5a5;
+    --kw-module-purple-soft: rgba(196, 181, 253, 0.12);
+    --kw-module-accent-border: #624631;
+    --kw-module-highlight: #192538;
+    --kw-module-button-text: #172438;
+    --kw-module-button-danger: #b42318;
+  }
+}
+
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  ) {
+  --color-navy: var(--color-text-primary);
+  --color-slate: var(--color-text-secondary);
+  --color-muted: var(--kw-module-muted);
+  --color-primary-dark: var(--kw-module-accent);
+  --color-success: var(--kw-module-green);
+  --color-danger: var(--kw-module-red);
+  color: var(--color-text-primary);
+}
+
+/* Usage â€” surface, border and text compatibility */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-demo-notice {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-demo-notice
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-demo-notice
+  strong {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-icon-orange {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-icon-blue {
+  background: var(--color-info-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-icon-purple {
+  background: var(--kw-module-purple-soft);
+  color: var(--kw-module-purple);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-icon-green {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .usage-progress-track {
+  background: var(--color-border-strong);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kw-symbol-orange {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kw-symbol-blue {
+  background: var(--color-info-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kw-symbol-purple {
+  background: var(--kw-module-purple-soft);
+  color: var(--kw-module-purple);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kw-symbol-green {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kw-symbol-gray {
+  background: var(--color-surface-soft);
+  color: var(--color-text-secondary);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kw-appliance-progress {
+  background: var(--color-border-strong);
+}
+
+/* Billing â€” surface, border and text compatibility */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-notice {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-notice-icon {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-notice
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-notice
+  strong {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-total-card {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-total-card
+  .billing-summary-bottom {
+  border-color: var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-payment-status {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-rate-total {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-info-highlight {
+  background: var(--kw-module-highlight);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-status-upcoming {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-input-wrapper {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-calculate-button {
+  color: var(--kw-module-button-text);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-calculator-result {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-calculator-result
+  > small {
+  border-top: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-history-table
+  tbody
+  tr:hover {
+  background: var(--color-surface-soft);
+}
+
+/* Appliance â€” surface, border and text compatibility */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-header-badge {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-notice {
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-notice
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-notice
+  strong {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-stat-highlight {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-stat-highlight
+  .appliance-stat-icon {
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-add-button,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-save-button {
+  color: var(--kw-module-button-text);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-form-card {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-close-button {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-field
+  input,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-field
+  select {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-cancel-button {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-cancel-button:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-search {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-table
+  thead {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-table
+  td {
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-table
+  tbody
+  tr:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-delete-button {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-delete-button:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-progress-track {
+  background: var(--color-border-strong);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-top-content {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-top-icon {
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-modal {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-modal-close:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-modal-icon {
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-border);
+  color: var(--kw-module-red);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-modal-cancel {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-modal-cancel:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-edit-button {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-edit-button:hover {
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-update-button {
+  color: var(--kw-module-button-text);
+}
+
+/* Outage â€” surface, border and text compatibility */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-refresh-button {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-report-button {
+  color: var(--kw-module-button-text);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-demo-notice {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-notice-icon {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-demo-notice
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-demo-notice
+  strong {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-status-card {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-status-footer {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-overview-card {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-icon-green {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-icon-orange {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-icon-blue {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-section-card {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-maintenance-item {
+  border-top: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-maintenance-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-search {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-toolbar
+  select {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-table
+  thead {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-table
+  td {
+  border-bottom: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-table
+  tbody
+  tr:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-type-scheduled {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-type-unscheduled {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-type-reported {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-purple);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-history-status {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-table-footer {
+  border-top: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-safety-card {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-safety-icon {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-safety-card
+  h3 {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-safety-card
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-modal {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-modal-close {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-form-field
+  input,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-form-field
+  select,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-form-field
+  textarea {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-cancel-button {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .outage-submit-button {
+  color: var(--kw-module-button-text);
+}
+
+/* Solar â€” surface, border and text compatibility */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-header-status {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-demo-notice {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-notice-icon {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-demo-notice
+  strong {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-demo-notice
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-orange {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-green {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-blue {
+  background: var(--color-info-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-purple {
+  background: var(--kw-module-purple-soft);
+  color: var(--kw-module-purple);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-green-text {
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-period-badge {
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-chart-grid-lines
+  span {
+  border-top: 1px dashed var(--color-border-strong);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-chart-note {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-flow-diagram {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-flow-node {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .flow-sun {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .flow-home {
+  background: var(--color-info-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-flow-connector {
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-flow-divider {
+  border-top: 1px dashed var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-flow-mini {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .flow-import-icon {
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .flow-export-icon {
+  color: var(--kw-module-purple);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-credit-icon,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-savings-icon,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-calculator-icon {
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-credit-summary,
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-savings-main {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-credit-summary
+  h3 {
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-form-group
+  input {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-calculate-button {
+  color: var(--kw-module-button-text);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-calculator-result {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-calculator-result
+  > span {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-calculator-result
+  h3 {
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-calculator-result
+  p {
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-summary-card {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .history-orange {
+  color: var(--kw-module-accent);
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .history-green {
+  color: var(--kw-module-green);
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .history-blue {
+  color: var(--kw-module-blue);
+  background: var(--color-info-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .history-purple {
+  color: var(--kw-module-purple);
+  background: var(--kw-module-purple-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .history-grid-lines
+  span {
+  border-top: 1px dashed var(--color-border-strong);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-table
+  th {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-table
+  tbody
+  tr:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .history-green-text {
+  color: var(--kw-module-green) !important;
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-note {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-selected-month {
+  border: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-table
+  th {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-table
+  tbody
+  tr.selected-month-row {
+  background: var(--color-primary-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-history-note {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-chart-track {
+  background: var(--color-border-strong);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-orange {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-green {
+  background: var(--color-surface-soft);
+  color: var(--kw-module-green);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-icon-blue {
+  background: var(--color-info-soft);
+  color: var(--kw-module-blue);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-performance-tag {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-performance-progress {
+  background: var(--color-border-strong);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-performance-insight {
+  border: 1px solid var(--color-border);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .solar-insight-icon {
+  background: var(--color-surface);
+}
+
+/* Components â€” surface, border and text compatibility */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kt-icon-button {
+  background: var(--color-surface);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kt-badge-warning {
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kt-badge-danger {
+  background: var(--color-danger-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kt-badge-neutral {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kt-table
+  th {
+  background: var(--color-surface-soft);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .kt-table
+  tbody
+  tr:hover {
+  background: var(--color-surface-soft);
+}
+
+/* Native controls and shared status text */
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  color: var(--color-text-primary);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  :is(input, textarea)::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  select
+  option {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  :is(
+    .billing-calculate-button,
+    .appliance-add-button,
+    .appliance-save-button,
+    .appliance-update-button,
+    .solar-calculate-button,
+    .outage-submit-button
+  ) {
+  color: var(--kw-module-button-text);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-info-highlight {
+  background: var(--kw-module-highlight);
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .billing-info-highlight
+  strong {
+  color: #ffffff;
+}
+html[data-theme]
+  .kt-content
+  > :is(
+    .usage-page,
+    .kw-appliance-card,
+    .billing-page,
+    .appliance-page,
+    .outage-page,
+    .solar-page
+  )
+  .appliance-modal-confirm:not(.appliance-update-button) {
+  background: var(--kw-module-button-danger);
+  color: #fff;
 }
