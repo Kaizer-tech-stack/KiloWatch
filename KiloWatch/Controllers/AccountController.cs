@@ -86,7 +86,7 @@ public class AccountController : Controller
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index","Dashboard");
     }
 
     // --- LOGOUT ---
