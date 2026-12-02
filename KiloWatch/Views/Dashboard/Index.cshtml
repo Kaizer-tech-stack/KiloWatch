@@ -1,44 +1,30 @@
-
 @{
     ViewData["Title"] = "Overview";
 }
 
-<section class="dashboard">
+<section class="dashboard" data-dashboard-root>
+    @await Html.PartialAsync("_DashboardWelcome")
+    @await Html.PartialAsync("_DashboardStates")
 
-    <!-- Dashboard Welcome -->
-@await Html.PartialAsync("_DashboardWelcome")
+    <div class="kw-dashboard-content" data-dashboard-content tabindex="-1">
+        <div class="dashboard-notice">
+            <span aria-hidden="true"><i data-lucide="info"></i></span>
+            <p>You're viewing sample data for demonstration.
+                Actual consumption will appear once your account is connected.</p>
+        </div>
 
-    <!-- Sample Data Notice -->
-    <div class="dashboard-notice">
-        <span>ⓘ</span>
-        <p>
-            You're viewing sample data for demonstration.
-            Actual consumption will appear once your account is connected.
-        </p>
+        @await Html.PartialAsync("_DashboardStats")
+        <div class="dashboard-main-grid">
+            @await Html.PartialAsync("_ConsumptionChart")
+            @await Html.PartialAsync("_BillOverview")
+        </div>
+        @await Html.PartialAsync("_EnergyInsight")
     </div>
-
-    <!-- Dashboard KPI Statistics -->
-@await Html.PartialAsync("_DashboardStats")
-
-    <!-- Main Dashboard Content -->
-    <div class="dashboard-main-grid">
-
-        <!-- Electricity Consumption -->
-        @await Html.PartialAsync("_ConsumptionChart")
-
-        <!-- Bill Overview -->
-        @await Html.PartialAsync("_BillOverview")
-
-    </div>
-
-    <!-- Energy Insights -->
-    @await Html.PartialAsync("_EnergyInsight")
-    
-
 </section>
 
 @section Scripts {
     <script src="~/js/dashboard-data.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-chart.js" asp-append-version="true"></script>
-    <script src="~/js/dashboard-insights.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-insight.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-states.js" asp-append-version="true"></script>
 }

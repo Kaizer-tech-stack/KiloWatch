@@ -1,0 +1,112 @@
+<!-- Explicit development preview; hidden during normal dashboard use. -->
+<div class="kw-state-preview" data-dashboard-preview hidden>
+    <div>
+        <strong>Dashboard state preview</strong>
+        <p>Development only — these scenarios do not change your account.</p>
+    </div>
+    <div class="kw-state-controls">
+        <label for="kw-state-select" class="visually-hidden">Preview a dashboard state</label>
+        <select id="kw-state-select" data-dashboard-state-select>
+            <option value="success">Success</option>
+            <option value="loading">Loading</option>
+            <option value="empty">Empty</option>
+            <option value="disconnected">Disconnected</option>
+            <option value="error">Error</option>
+            <option value="offline">Offline</option>
+        </select>
+        <button type="button" class="kw-state-button" data-state-exit>Exit preview</button>
+    </div>
+</div>
+<p class="visually-hidden" role="status" data-dashboard-announcement></p>
+<div class="kw-state-offline" data-dashboard-offline hidden>
+    <span class="kw-state-icon"><i data-lucide="wifi-off" aria-hidden="true"></i></span>
+    <div>
+        <h2 data-offline-title>You're currently offline</h2>
+        <p data-offline-message>Available sample data remains visible. Live readings are not connected.</p>
+    </div>
+</div>
+
+<section class="kw-state-loading" data-dashboard-panel="loading" aria-label="Loading dashboard" aria-busy="true" hidden>
+    <div class="kw-state-loading-heading">
+        <div class="kw-energy-loader" aria-hidden="true">
+            <span class="kw-energy-ring kw-energy-ring-outer"></span>
+            <span class="kw-energy-ring kw-energy-ring-inner"></span>
+            <span class="kw-energy-orbit"><span></span></span>
+            <span class="kw-energy-core">
+                <!-- Inline Lucide-style lightning icon; no external script required. -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+                </svg>
+            </span>
+        </div>
+        <div class="kw-energy-copy">
+            <span class="kw-energy-brand">KILOWATCH</span>
+            <h2>Powering up your dashboard</h2>
+            <p>Preparing your electricity usage, billing estimates, and energy insights.</p>
+        </div>
+        <div class="kw-energy-status" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="kw-state-skeleton-kpis" aria-hidden="true">
+        @for (var i = 0; i < 4; i++)
+        {
+            <div class="kw-state-skeleton-card">
+                <div class="kw-state-skeleton-head"><span class="kw-skeleton kw-skeleton-label"></span><span class="kw-skeleton kw-skeleton-icon"></span></div>
+                <span class="kw-skeleton kw-skeleton-value"></span>
+                <span class="kw-skeleton kw-skeleton-line"></span>
+            </div>
+        }
+    </div>
+    <div class="kw-state-skeleton-main" aria-hidden="true">
+        <div class="kw-state-skeleton-card">
+            <span class="kw-skeleton kw-skeleton-label"></span>
+            <span class="kw-skeleton kw-skeleton-value"></span>
+            <div class="kw-state-skeleton-chart">
+                @foreach (var height in new[] { 57, 78, 66, 94, 74, 82, 63 })
+                {
+                    <span class="kw-skeleton" style="height: @(height)%"></span>
+                }
+            </div>
+            <span class="kw-skeleton kw-skeleton-line"></span>
+        </div>
+        <div class="kw-state-skeleton-card">
+            <span class="kw-skeleton kw-skeleton-label"></span>
+            <span class="kw-skeleton kw-skeleton-value"></span>
+            <span class="kw-skeleton kw-skeleton-block"></span>
+            <span class="kw-skeleton kw-skeleton-line"></span>
+            <span class="kw-skeleton kw-skeleton-block"></span>
+        </div>
+    </div>
+    <div class="kw-state-loading-actions" data-loading-actions hidden>
+        <button type="button" class="kw-state-button" data-state-show-sample>Finish loading preview</button>
+    </div>
+</section>
+
+<section class="kw-state-panel" data-dashboard-panel="empty" aria-labelledby="kw-state-empty-heading" hidden>
+    <span class="kw-state-icon kw-state-hero-icon"><i data-lucide="chart-no-axes-column" aria-hidden="true"></i></span>
+    <h2 id="kw-state-empty-heading">Your energy journey starts here</h2>
+    <p>There are no consumption records yet. Explore your household appliances and energy usage to learn how KiloWatch works.</p>
+    <div class="kw-state-actions">
+        <a asp-controller="Appliance" asp-action="Index" class="kw-state-button kw-state-primary">Explore Appliance Audit <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <button type="button" class="kw-state-button" data-state-show-sample>View sample dashboard</button>
+    </div>
+</section>
+<section class="kw-state-panel" data-dashboard-panel="disconnected" aria-labelledby="kw-state-disconnected-heading" hidden>
+    <span class="kw-state-icon kw-state-hero-icon"><i data-lucide="plug-zap" aria-hidden="true"></i></span>
+    <h2 id="kw-state-disconnected-heading">Connect your electricity account</h2>
+    <p>Actual household electricity readings will appear here once an electricity account can be connected.</p>
+    <div class="kw-state-note"><i data-lucide="info" aria-hidden="true"></i><span>Electricity account integration is not yet available in this prototype.</span></div>
+    <div class="kw-state-actions">
+        <button type="button" class="kw-state-button kw-state-primary" data-state-show-sample>View sample dashboard <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <a asp-controller="Billing" asp-action="Index" class="kw-state-button">Explore Billing &amp; Rates</a>
+    </div>
+</section>
+<section class="kw-state-panel kw-state-error" data-dashboard-panel="error" aria-labelledby="kw-state-error-heading" hidden>
+    <span class="kw-state-icon kw-state-hero-icon"><i data-lucide="circle-alert" aria-hidden="true"></i></span>
+    <h2 id="kw-state-error-heading">Unable to load your dashboard</h2>
+    <p>Something went wrong while preparing the energy overview. Try again to reload the available data.</p>
+    <div class="kw-state-actions">
+        <button type="button" class="kw-state-button kw-state-primary" data-state-retry><i data-lucide="refresh-cw" aria-hidden="true"></i> Try again</button>
+    </div>
+</section>
