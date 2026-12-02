@@ -58,6 +58,7 @@ public class DashboardController : Controller
         var totalKwh = monthReadings.Sum(r => r.DailyKwh);
 
         model.HasData = true;
+        model.MonthlyKwh = totalKwh;
         model.LatestReadingKwh = latest.CumulativeKwh;
         model.AverageDailyKwh = monthReadings.Average(r => r.DailyKwh);
         model.EstimatedTotalCost = totalKwh * account.RatePerKwh;

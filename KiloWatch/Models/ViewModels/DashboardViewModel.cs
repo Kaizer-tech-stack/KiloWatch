@@ -8,5 +8,6 @@ namespace KiloWatch.Models.ViewModels
         public decimal AverageDailyKwh { get; set; }
         public decimal EstimatedTotalCost { get; set; }
         public decimal RatePerKwh { get; set; }
+        public decimal MonthlyKwh { get; set; }
     }
 }

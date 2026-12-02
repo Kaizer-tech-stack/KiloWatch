@@ -1,6 +1,8 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
+
 <section class="kw-dashboard-stats" aria-label="Household energy overview">
 
-    <!-- Daily Consumption -->
+    <!-- Average Daily Use -->
     <article class="kw-stat-card">
         <div class="kw-stat-header">
             <span class="kw-stat-label">Daily Consumption</span>
@@ -9,14 +11,14 @@
             </div>
         </div>
 
-        <div class="kw-stat-value">11.4 <span>kWh</span></div>
+        <div class="kw-stat-value">@Model.AverageDailyKwh.ToString("N1")<span>kWh</span></div>
 
         <div class="kw-stat-footer">
-            <span class="kw-stat-trend trend-down">
-                <i data-lucide="trending-down" aria-hidden="true"></i>
-                −8.2%
+            <span class="kw-stat-trend trend-neutral">
+                <i data-lucide="gauge" aria-hidden="true"></i>
+                Latest reading
             </span>
-            <span class="kw-stat-caption">vs. yesterday</span>
+            <span class="kw-stat-caption">@Model.LatestReadingKwh.ToString("N2") kWh</span>
         </div>
 
         <div class="kw-stat-usage">
@@ -45,7 +47,7 @@
             </div>
         </div>
 
-        <div class="kw-stat-value">342.5 <span>kWh</span></div>
+        <div class="kw-stat-value">@Model.MonthlyKwh.ToString("N1") <span>kWh</span></div>
 
         <div class="kw-stat-footer">
             <span class="kw-stat-trend trend-up">
@@ -81,7 +83,7 @@
             </div>
         </div>
 
-        <div class="kw-stat-value kw-stat-currency">₱4,110</div>
+        <div class="kw-stat-value kw-stat-currency">₱@Model.EstimatedTotalCost.ToString("N0")</div>
 
         <div class="kw-stat-footer">
             <span class="kw-stat-trend trend-neutral">

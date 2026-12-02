@@ -1,3 +1,4 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
 
 @{
     ViewData["Title"] = "Overview";
@@ -18,7 +19,7 @@
     </div>
 
     <!-- Dashboard KPI Statistics -->
-@await Html.PartialAsync("_DashboardStats")
+@await Html.PartialAsync("_DashboardStats", Model)
 
     <!-- Main Dashboard Content -->
     <div class="dashboard-main-grid">
@@ -27,7 +28,7 @@
         @await Html.PartialAsync("_ConsumptionChart")
 
         <!-- Bill Overview -->
-        @await Html.PartialAsync("_BillOverview")
+        @await Html.PartialAsync("_BillOverview", Model)
 
     </div>
 
