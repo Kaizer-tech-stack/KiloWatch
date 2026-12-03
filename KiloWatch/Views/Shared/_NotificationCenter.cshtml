@@ -1,0 +1,222 @@
+
+<div class="kt-notification-wrapper" id="notificationWrapper">
+
+    <!-- NOTIFICATION TRIGGER -->
+    <button type="button"
+            class="kt-notification-button"
+            id="notificationToggle"
+            aria-label="Open notifications"
+            aria-expanded="false"
+            aria-controls="notificationPanel">
+
+        <svg viewBox="0 0 24 24"
+             width="20"
+             height="20"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+
+        </svg>
+
+        <span class="kt-notification-badge" id="notificationBadge">
+            3
+        </span>
+
+    </button>
+
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="kt-notification-panel"
+         id="notificationPanel"
+         aria-labelledby="notificationHeading"
+         aria-hidden="true">
+
+        <!-- PANEL HEADER -->
+        <div class="kt-notification-header">
+
+            <div>
+                <h3 id="notificationHeading">Notifications</h3>
+
+                <p>
+                    You have <span id="notificationCount">3</span> unread notifications
+                </p>
+            </div>
+
+            <button type="button"
+                    class="kt-notification-mark-all"
+                    id="markAllNotificationsRead">
+                Mark all read
+            </button>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="kt-notification-filters">
+
+            <button type="button"
+                    class="kt-notification-filter active"
+                    data-notification-filter="all">
+                All
+            </button>
+
+            <button type="button"
+                    class="kt-notification-filter"
+                    data-notification-filter="unread">
+                Unread
+            </button>
+
+        </div>
+
+
+        <!-- NOTIFICATION LIST -->
+        <div class="kt-notification-list"
+             id="notificationList">
+
+
+            <!-- NOTIFICATION 1 -->
+            <article class="kt-notification-item unread"
+                     data-notification-id="1"
+                     data-notification-category="energy">
+
+                <div class="kt-notification-icon energy">
+                    ⚡
+                </div>
+
+                <div class="kt-notification-content">
+
+                    <div class="kt-notification-item-top">
+
+                        <span class="kt-notification-category">
+                            ENERGY
+                        </span>
+
+                        <span class="kt-notification-time">
+                            5 min ago
+                        </span>
+
+                    </div>
+
+                    <h4>High energy consumption detected</h4>
+
+                    <p>
+                        Your household is consuming 24% more electricity
+                        than your usual average.
+                    </p>
+
+                </div>
+
+                <span class="kt-notification-unread-dot"></span>
+
+            </article>
+
+
+            <!-- NOTIFICATION 2 -->
+            <article class="kt-notification-item unread"
+                     data-notification-id="2"
+                     data-notification-category="billing">
+
+                <div class="kt-notification-icon billing">
+                    ₱
+                </div>
+
+                <div class="kt-notification-content">
+
+                    <div class="kt-notification-item-top">
+
+                        <span class="kt-notification-category">
+                            BILLING
+                        </span>
+
+                        <span class="kt-notification-time">
+                            1 hour ago
+                        </span>
+
+                    </div>
+
+                    <h4>Monthly budget warning</h4>
+
+                    <p>
+                        You have used 85% of your monthly electricity budget.
+                    </p>
+
+                </div>
+
+                <span class="kt-notification-unread-dot"></span>
+
+            </article>
+
+
+            <!-- NOTIFICATION 3 -->
+            <article class="kt-notification-item unread"
+                     data-notification-id="3"
+                     data-notification-category="appliance">
+
+                <div class="kt-notification-icon appliance">
+                    🔌
+                </div>
+
+                <div class="kt-notification-content">
+
+                    <div class="kt-notification-item-top">
+
+                        <span class="kt-notification-category">
+                            APPLIANCE
+                        </span>
+
+                        <span class="kt-notification-time">
+                            3 hours ago
+                        </span>
+
+                    </div>
+
+                    <h4>Appliance usage reminder</h4>
+
+                    <p>
+                        Your air conditioner has been running longer
+                        than your usual daily usage.
+                    </p>
+
+                </div>
+
+                <span class="kt-notification-unread-dot"></span>
+
+            </article>
+
+
+            <!-- EMPTY STATE -->
+            <div class="kt-notification-empty"
+                 id="notificationEmpty"
+                 style="display: none;">
+
+                <div class="kt-notification-empty-icon">
+                    ✓
+                </div>
+
+                <h4>You're all caught up!</h4>
+
+                <p>No notifications to display.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PANEL FOOTER -->
+        <div class="kt-notification-footer">
+
+            <a href="/Notification/Index">
+                View all notifications
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,77 @@
+
+@{
+    var currentHour = DateTime.Now.Hour;
+
+    var greeting = currentHour < 12
+        ? "Good morning"
+        : currentHour < 18
+            ? "Good afternoon"
+            : "Good evening";
+
+    var currentDate = DateTime.Now.ToString("dddd, MMMM dd, yyyy");
+}
+
+<section class="kw-dashboard-welcome">
+
+    <div class="kw-welcome-content">
+
+        <div class="kw-welcome-text">
+
+            <span class="kw-welcome-eyebrow">
+                <span class="kw-welcome-dot"></span>
+                HOUSEHOLD ENERGY OVERVIEW
+            </span>
+
+            <h1>
+                @greeting,
+                <span>Welcome Home.</span>
+            </h1>
+
+            <p>
+                Monitor your electricity consumption, manage your energy costs,
+                and make smarter decisions for your household.
+            </p>
+
+            <div class="kw-welcome-date">
+                <i data-lucide="calendar-days"></i>
+                <span>@currentDate</span>
+            </div>
+
+        </div>
+
+        <div class="kw-welcome-actions">
+
+            <a asp-controller="Appliance"
+               asp-action="Index"
+               class="kw-welcome-action kw-welcome-action-primary">
+
+                <i data-lucide="plus"></i>
+                <span>Add Appliance</span>
+
+            </a>
+
+            <a asp-controller="Usage"
+               asp-action="Index"
+               class="kw-welcome-action">
+
+                <i data-lucide="gauge"></i>
+                <span>Record Reading</span>
+
+            </a>
+
+            <a asp-controller="Outage"
+               asp-action="Index"
+               class="kw-welcome-action">
+
+                <i data-lucide="alert-triangle"></i>
+                <span>Report Outage</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="kw-welcome-decoration"></div>
+
+</section>

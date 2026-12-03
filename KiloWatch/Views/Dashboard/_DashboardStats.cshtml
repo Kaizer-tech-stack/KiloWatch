@@ -1,0 +1,148 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
+
+<section class="kw-dashboard-stats" aria-label="Household energy overview">
+
+    <!-- Average Daily Use -->
+    <article class="kw-stat-card">
+        <div class="kw-stat-header">
+            <span class="kw-stat-label">Daily Consumption</span>
+            <div class="kw-stat-icon orange">
+                <i data-lucide="zap" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="kw-stat-value">@Model.AverageDailyKwh.ToString("N1")<span>kWh</span></div>
+
+        <div class="kw-stat-footer">
+            <span class="kw-stat-trend trend-neutral">
+                <i data-lucide="gauge" aria-hidden="true"></i>
+                Latest reading
+            </span>
+            <span class="kw-stat-caption">@Model.LatestReadingKwh.ToString("N2") kWh</span>
+        </div>
+
+        <div class="kw-stat-usage">
+            <div class="kw-stat-progress-label">
+                <span>Target used</span>
+                <strong>57%</strong>
+            </div>
+            <div class="kw-stat-progress" role="progressbar"
+                 aria-label="Percentage of daily consumption target used"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="57">
+                <div class="kw-stat-progress-fill orange-fill" style="width: 57%;"></div>
+            </div>
+            <div class="kw-stat-bottom">
+                <span>Daily target</span>
+                <strong>20 kWh</strong>
+            </div>
+        </div>
+    </article>
+
+    <!-- Monthly Consumption -->
+    <article class="kw-stat-card">
+        <div class="kw-stat-header">
+            <span class="kw-stat-label">Monthly Consumption</span>
+            <div class="kw-stat-icon blue">
+                <i data-lucide="activity" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="kw-stat-value">@Model.MonthlyKwh.ToString("N1") <span>kWh</span></div>
+
+        <div class="kw-stat-footer">
+            <span class="kw-stat-trend trend-up">
+                <i data-lucide="trending-up" aria-hidden="true"></i>
+                +4.6%
+            </span>
+            <span class="kw-stat-caption">vs. last month</span>
+        </div>
+
+        <div class="kw-stat-usage">
+            <div class="kw-stat-progress-label">
+                <span>Target used</span>
+                <strong>68.5%</strong>
+            </div>
+            <div class="kw-stat-progress" role="progressbar"
+                 aria-label="Percentage of monthly consumption target used"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="68.5">
+                <div class="kw-stat-progress-fill blue-fill" style="width: 68.5%;"></div>
+            </div>
+            <div class="kw-stat-bottom">
+                <span>Monthly target</span>
+                <strong>500 kWh</strong>
+            </div>
+        </div>
+    </article>
+
+    <!-- Estimated Bill -->
+    <article class="kw-stat-card">
+        <div class="kw-stat-header">
+            <span class="kw-stat-label">Estimated Bill</span>
+            <div class="kw-stat-icon green">
+                <i data-lucide="wallet" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="kw-stat-value kw-stat-currency">₱@Model.EstimatedTotalCost.ToString("N0")</div>
+
+        <div class="kw-stat-footer">
+            <span class="kw-stat-trend trend-neutral">
+                <i data-lucide="calendar-days" aria-hidden="true"></i>
+                Current period
+            </span>
+        </div>
+
+        <div class="kw-stat-usage">
+            <div class="kw-stat-progress-label">
+                <span>Budget used</span>
+                <strong>68.5%</strong>
+            </div>
+            <div class="kw-stat-progress" role="progressbar"
+                 aria-label="Percentage of estimated bill budget used"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="68.5">
+                <div class="kw-stat-progress-fill green-fill" style="width: 68.5%;"></div>
+            </div>
+            <div class="kw-stat-bottom">
+                <span>Monthly budget</span>
+                <strong>₱6,000</strong>
+            </div>
+        </div>
+    </article>
+
+    <!-- Projected Monthly Bill -->
+    <article class="kw-stat-card">
+        <div class="kw-stat-header">
+            <span class="kw-stat-label">Projected Monthly Bill</span>
+            <div class="kw-stat-icon purple">
+                <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <div class="kw-stat-value kw-stat-currency">₱4,520</div>
+
+        <div class="kw-stat-footer">
+            <span class="kw-stat-trend trend-neutral">
+                <i data-lucide="clock" aria-hidden="true"></i>
+                Forecast
+            </span>
+            <span class="kw-stat-caption">At current usage</span>
+        </div>
+
+        <div class="kw-stat-usage">
+            <div class="kw-stat-progress-label">
+                <span>Projected budget used</span>
+                <strong>75.3%</strong>
+            </div>
+            <div class="kw-stat-progress" role="progressbar"
+                 aria-label="Percentage of projected bill budget used"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="75.3">
+                <div class="kw-stat-progress-fill purple-fill" style="width: 75.3%;"></div>
+            </div>
+            <div class="kw-stat-bottom">
+                <span>Monthly budget</span>
+                <strong>₱6,000</strong>
+            </div>
+        </div>
+    </article>
+
+</section>
