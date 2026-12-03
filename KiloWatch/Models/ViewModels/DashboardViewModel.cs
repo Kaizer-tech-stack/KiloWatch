@@ -10,5 +10,6 @@ namespace KiloWatch.Models.ViewModels
         public decimal RatePerKwh { get; set; }
         public decimal MonthlyKwh { get; set; }
         public MonthComparisonViewModel MonthComparison { get; set; } = new();
+        public BillingSummaryViewModel Billing { get; set; } = new();
     }
 }
