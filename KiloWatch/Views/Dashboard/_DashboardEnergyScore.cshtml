@@ -1,0 +1,19 @@
+<article class="kw-goal-score" data-kw-goal-score aria-labelledby="kw-goal-title">
+    <div class="kw-goal-gauge" aria-hidden="true">
+        <span class="kw-goal-glow"></span>
+        <svg viewBox="0 0 160 160" focusable="false">
+            <circle class="kw-goal-ticks" cx="80" cy="80" r="76" />
+            <circle class="kw-goal-track" cx="80" cy="80" r="65" />
+            <circle class="kw-goal-ring" cx="80" cy="80" r="65" pathLength="100" transform="rotate(-90 80 80)" />
+        </svg>
+        <div class="kw-goal-number"><strong data-kw-goal-number>—</strong><small>OUT OF 100</small></div>
+    </div>
+    <div class="kw-goal-copy">
+        <span class="kw-goal-kicker">Sample goal progress</span>
+        <h3 id="kw-goal-title">Household Energy Score</h3>
+        <strong class="kw-goal-status" data-kw-goal-status>Data unavailable</strong>
+        <p data-kw-goal-summary>Requires two comparable seven-day periods and a reduction goal.</p>
+        <span class="kw-goal-sr" data-kw-goal-accessible></span>
+        <a asp-controller="Usage" asp-action="Index" asp-fragment="kw-energy-analysis" class="kw-goal-link">View detailed analysis <span aria-hidden="true">→</span></a>
+    </div>
+</article>

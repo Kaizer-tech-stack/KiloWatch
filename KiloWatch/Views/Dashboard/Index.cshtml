@@ -7,6 +7,7 @@
     @await Html.PartialAsync("_ElectricityAccounts")
     @await Html.PartialAsync("_DashboardStates")
     
+    
 
     <div class="kw-dashboard-content" data-dashboard-content tabindex="-1">
         <div class="dashboard-notice">
@@ -22,6 +23,7 @@
         </div>
         @await Html.PartialAsync("_EnergyInsight")
         @await Html.PartialAsync("_DashboardQuickAction")
+        
     </div>
 </section>
 
@@ -32,4 +34,6 @@
     <script src="~/js/dashboard-states.js" asp-append-version="true"></script>
     <script src="~/js/electricity-accounts.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-context.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-energy-score.js" asp-append-version="true"></script>
+    
 }
