@@ -1,0 +1,128 @@
+﻿@model KiloWatch.Models.ViewModels.DailyReportViewModel
+
+<style>
+    .usage-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin: 16px 0;
+    }
+
+        .usage-summary div span {
+            display: block;
+            opacity: .7;
+            font-size: .85rem;
+        }
+
+        .usage-summary div strong {
+            font-size: 1.3rem;
+        }
+
+    .usage-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+    }
+
+        .usage-table th, .usage-table td {
+            padding: 8px 12px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+            .usage-table th:first-child, .usage-table td:first-child {
+                text-align: left;
+            }
+
+        .usage-table tfoot td {
+            font-weight: 700;
+        }
+</style>
+
+<section class="dashboard">
+    <article class="kt-card">
+        <div class="kt-card-header">
+            <div>
+                <h2 class="kt-card-title">Daily Consumption Report</h2>
+                <p class="dashboard-card-subtitle">@Model.AccountLabel · @Model.MonthLabel</p>
+            </div>
+            @if (Model.AvailableMonths.Any())
+            {
+                <form method="get" asp-controller="Usage" asp-action="Daily">
+                    <select name="month" onchange="this.form.submit()" aria-label="Month">
+                        @foreach (var option in Model.AvailableMonths)
+                        {
+                            <option value="@option.Value" selected="@(option.Value == Model.SelectedMonth)">@option.Text</option>
+                        }
+                    </select>
+                </form>
+            }
+        </div>
+
+        @if (!Model.HasData)
+        {
+            <p>No meter readings yet for this account.</p>
+        }
+        else
+        {
+            <div class="usage-summary">
+                <div><span>Total consumption</span><strong>@Model.TotalKwh.ToString("N1") kWh</strong></div>
+                <div><span>Daily average</span><strong>@Model.AverageDailyKwh.ToString("N1") kWh</strong></div>
+                <div><span>Estimated cost</span><strong>₱@Model.TotalCost.ToString("N2")</strong></div>
+                <div><span>Peak day</span><strong>@Model.PeakDate?.ToString("MMM dd") · @Model.PeakKwh.ToString("N1") kWh</strong></div>
+            </div>
+
+            <canvas id="dailyChart" height="110"></canvas>
+
+            <table class="usage-table">
+                <thead>
+                    <tr><th>Date</th><th>Daily kWh</th><th>Cumulative kWh</th><th>Estimated cost</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            <td>@row.Date.ToString("MMM dd, yyyy")</td>
+                            <td>@row.DailyKwh.ToString("N2")</td>
+                            <td>@row.CumulativeKwh.ToString("N2")</td>
+                            <td>₱@row.Cost.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Total</td>
+                        <td>@Model.TotalKwh.ToString("N2")</td>
+                        <td></td>
+                        <td>₱@Model.TotalCost.ToString("N2")</td>
+                    </tr>
+                </tfoot>
+            </table>
+        }
+    </article>
+</section>
+
+@section Scripts {
+    @if (Model.HasData)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            Chart.defaults.color = '#cbd5e1';
+            new Chart(document.getElementById('dailyChart'), {
+                type: 'bar',
+                data: {
+                    labels: @Json.Serialize(Model.Rows.Select(r => r.Date.Day)),
+                    datasets: [{
+                        label: 'kWh',
+                        data: @Json.Serialize(Model.Rows.Select(r => r.DailyKwh)),
+                        backgroundColor: '#fb923c'
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'kWh' } } }
+                }
+            });
+        </script>
+    }
+}
