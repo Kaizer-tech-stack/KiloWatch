@@ -21,6 +21,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+builder.Services.AddScoped<IDailyReportService, DailyReportService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
