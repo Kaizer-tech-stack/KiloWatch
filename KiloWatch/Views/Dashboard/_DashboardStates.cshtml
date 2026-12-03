@@ -90,6 +90,8 @@
     <div class="kw-state-actions">
         <a asp-controller="Appliance" asp-action="Index" class="kw-state-button kw-state-primary">Explore Appliance Audit <i data-lucide="arrow-right" aria-hidden="true"></i></a>
         <button type="button" class="kw-state-button" data-state-show-sample>View sample dashboard</button>
+
+        
     </div>
 </section>
 <section class="kw-state-panel" data-dashboard-panel="disconnected" aria-labelledby="kw-state-disconnected-heading" hidden>
@@ -101,6 +103,11 @@
         <button type="button" class="kw-state-button kw-state-primary" data-state-show-sample>View sample dashboard <i data-lucide="arrow-right" aria-hidden="true"></i></button>
         <a asp-controller="Billing" asp-action="Index" class="kw-state-button">Explore Billing &amp; Rates</a>
     </div>
+    <button type="button"
+        class="kw-state-button"
+        data-kw-open-meter-dialog>
+    Link demo Meralco account
+</button>
 </section>
 <section class="kw-state-panel kw-state-error" data-dashboard-panel="error" aria-labelledby="kw-state-error-heading" hidden>
     <span class="kw-state-icon kw-state-hero-icon"><i data-lucide="circle-alert" aria-hidden="true"></i></span>
