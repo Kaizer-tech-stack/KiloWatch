@@ -1,4 +1,5 @@
 using KiloWatch.Data;
+using KiloWatch.Services;
 using KiloWatch.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
