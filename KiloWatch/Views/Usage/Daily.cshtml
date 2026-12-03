@@ -1,6 +1,26 @@
 ﻿@model KiloWatch.Models.ViewModels.DailyReportViewModel
 
 <style>
+    .usage-report {
+        color: #e2e8f0;
+    }
+
+        .usage-report .kt-card-title {
+            color: #ffffff;
+        }
+
+        .usage-report .dashboard-card-subtitle {
+            color: #94a3b8;
+        }
+
+        .usage-report select {
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+
     .usage-summary {
         display: flex;
         flex-wrap: wrap;
@@ -10,12 +30,13 @@
 
         .usage-summary div span {
             display: block;
-            opacity: .7;
+            color: #94a3b8;
             font-size: .85rem;
         }
 
         .usage-summary div strong {
             font-size: 1.3rem;
+            color: #ffffff;
         }
 
     .usage-table {
@@ -23,6 +44,11 @@
         border-collapse: collapse;
         margin-top: 16px;
     }
+
+        .usage-table th {
+            color: #94a3b8;
+            font-weight: 600;
+        }
 
         .usage-table th, .usage-table td {
             padding: 8px 12px;
@@ -36,11 +62,12 @@
 
         .usage-table tfoot td {
             font-weight: 700;
+            color: #ffffff;
         }
 </style>
 
 <section class="dashboard">
-    <article class="kt-card">
+    <article class="kt-card usage-report">
         <div class="kt-card-header">
             <div>
                 <h2 class="kt-card-title">Daily Consumption Report</h2>
