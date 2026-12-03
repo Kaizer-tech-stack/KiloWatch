@@ -1,4 +1,5 @@
 using KiloWatch.Data;
+using KiloWatch.Services;
 using KiloWatch.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,10 +9,12 @@ namespace KiloWatch.Controllers;
 public class DashboardController : Controller
 {
     private readonly ApplicationDbContext _context;
+    private readonly IMonthComparisonService _monthComparison;
 
-    public DashboardController(ApplicationDbContext context)
+    public DashboardController(ApplicationDbContext context, IMonthComparisonService monthComparison)
     {
         _context = context;
+        _monthComparison = monthComparison;
     }
 
     public async Task<IActionResult> Index(int? accountId)
@@ -27,6 +30,8 @@ public class DashboardController : Controller
                 .FirstOrDefaultAsync();
 
         var model = new DashboardViewModel();
+
+        model.MonthComparison = await _monthComparison.GetAsync(accountId);
 
         if (account == null)
         {

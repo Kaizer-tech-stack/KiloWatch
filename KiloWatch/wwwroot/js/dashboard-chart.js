@@ -5,7 +5,8 @@
   if (!chart) return;
   const data = window.KiloWatchDashboardData?.consumption;
   if (!data) return;
-  let period = "daily";
+  if (!data.monthly) chart.querySelector('[data-period="monthly"]')?.remove();
+  let period = data.monthly ? "monthly" : "daily";
   const get = (name) => chart.querySelector(`[data-chart-${name}]`);
   const compare = get("compare");
   const plot = get("plot");
@@ -18,9 +19,9 @@
     const showPrevious = compare.checked;
     const total = sum(d.current),
       previous = sum(d.previous);
-    const delta = ((total - previous) / previous) * 100;
+    const delta = previous === 0 ? 0 : ((total - previous) / previous) * 100;
     get("total").textContent = fmt(total);
-    get("period-label").textContent = `${d.period} · Sample data`;
+    get("period-label").textContent = d.isSample === false ? d.period : `${d.period} · Sample data`;
     get("average-label").textContent = d.average;
     get("average").textContent = `${fmt(total / d.current.length)} kWh`;
     const change = get("change");

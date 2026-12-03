@@ -40,6 +40,19 @@
 
 @section Scripts {
     <script src="~/js/dashboard-data.js" asp-append-version="true"></script>
+        @if (Model.MonthComparison.HasData)
+    {
+        <script>
+            window.KiloWatchDashboardData.consumption.monthly = {
+                labels: @Json.Serialize(Model.MonthComparison.Labels),
+                current: @Json.Serialize(Model.MonthComparison.Current),
+                previous: @Json.Serialize(Model.MonthComparison.Previous),
+                period: "@Model.MonthComparison.CurrentLabel vs @Model.MonthComparison.PreviousLabel",
+                average: "Daily average",
+                isSample: false
+            };
+        </script>
+    }
     <script src="~/js/dashboard-chart.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-insights.js" asp-append-version="true"></script>
 }
