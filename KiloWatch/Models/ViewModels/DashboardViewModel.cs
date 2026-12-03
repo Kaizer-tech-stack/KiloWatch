@@ -9,5 +9,6 @@ namespace KiloWatch.Models.ViewModels
         public decimal EstimatedTotalCost { get; set; }
         public decimal RatePerKwh { get; set; }
         public decimal MonthlyKwh { get; set; }
+        public MonthComparisonViewModel MonthComparison { get; set; } = new();
     }
 }
