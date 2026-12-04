@@ -3,9 +3,13 @@ using KiloWatch.Models;
 using KiloWatch.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace KiloWatch.Controllers;
 
+
+[Authorize]
 public class ApplianceController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -15,15 +19,18 @@ public class ApplianceController : Controller
         _context = context;
     }
 
-    // Same rule as DashboardController: the account in the URL, or the first one.
+    private int? CurrentUserId =>
+    int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
+
+    // Only accounts owned by the logged-in user.
     private async Task<MeralcoAccount?> GetAccountAsync(int? accountId)
     {
+        if (CurrentUserId is not int userId) return null;
+
+        var mine = _context.MeralcoAccounts.Where(a => a.UserId == userId);
         return accountId.HasValue
-            ? await _context.MeralcoAccounts
-                .FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
-            : await _context.MeralcoAccounts
-                .OrderBy(a => a.MeralcoAccountId)
-                .FirstOrDefaultAsync();
+            ? await mine.FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
+            : await mine.OrderBy(a => a.MeralcoAccountId).FirstOrDefaultAsync();
     }
 
     // READ
