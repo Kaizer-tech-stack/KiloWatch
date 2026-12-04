@@ -989,7 +989,7 @@
          RENAME ACCOUNT
       ===================================================== */
 
-    renameForm.addEventListener("submit", (e) => {
+    renameForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         if (!current) return;
@@ -1004,20 +1004,44 @@
             return;
         }
 
+        const dbId = current.dbId ?? current.id;
+        const token =
+            form?.querySelector('input[name="__RequestVerificationToken"]')?.value ||
+            document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+        try {
+            const body = new URLSearchParams({
+                id: String(dbId),
+                nickname: value,
+            });
+
+            const res = await fetch("/MeralcoAccounts/RenameAccount", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    ...(token ? { RequestVerificationToken: token } : {}),
+                },
+                body,
+            });
+
+            if (!res.ok) {
+                announce("Could not update account name on the server.");
+                return;
+            }
+        } catch {
+            announce("Network error while updating account name.");
+            return;
+        }
+
         current.label = value;
 
         save();
         render();
+        emit();
 
         manage.close();
 
         announce("Demo account renamed.");
-
-        emit();
-    });
-
-    renameForm.elements.nickname.addEventListener("input", () => {
-        renameForm.elements.nickname.setCustomValidity("");
     });
 
     /* =====================================================
