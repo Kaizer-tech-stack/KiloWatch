@@ -1,13 +1,125 @@
+using KiloWatch.Data;
+using KiloWatch.Models;
+using KiloWatch.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.EntityFrameworkCore;
 
 namespace KiloWatch.Controllers;
 
 public class ApplianceController : Controller
 {
-    public IActionResult Index()
+    private readonly ApplicationDbContext _context;
+
+    public ApplianceController(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+
+    // Same rule as DashboardController: the account in the URL, or the first one.
+    private async Task<MeralcoAccount?> GetAccountAsync(int? accountId)
+    {
+        return accountId.HasValue
+            ? await _context.MeralcoAccounts
+                .FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
+            : await _context.MeralcoAccounts
+                .OrderBy(a => a.MeralcoAccountId)
+                .FirstOrDefaultAsync();
+    }
+
+    // READ
+    [HttpGet]
+    public async Task<IActionResult> Index(int? accountId)
     {
         ViewData["Title"] = "Appliance Audit";
-        return View();
+
+        var account = await GetAccountAsync(accountId);
+        var model = new ApplianceIndexViewModel();
+
+        if (account == null)
+            return View(model);
+
+        var appliances = await _context.Appliances
+            .AsNoTracking()
+            .Where(a => a.MeralcoAccountId == account.MeralcoAccountId)
+            .OrderBy(a => a.Name)
+            .ToListAsync();
+
+        model.HasAccount = true;
+        model.AccountId = account.MeralcoAccountId;
+        model.AccountLabel = account.AccountLabel;
+        model.RatePerKwh = account.RatePerKwh;
+        model.Appliances = appliances.Select(ApplianceDto.From).ToList();
+
+        return View(model);
+    }
+
+    // CREATE
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(int accountId, [FromBody] ApplianceInputModel input)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var account = await GetAccountAsync(accountId);
+        if (account == null)
+            return NotFound();
+
+        var appliance = new Appliance
+        {
+            MeralcoAccountId = account.MeralcoAccountId,
+            Name = input.Name.Trim(),
+            Category = input.Category,
+            Watts = input.Watts,
+            Quantity = input.Quantity,
+            HoursPerDay = input.Hours
+        };
+
+        _context.Appliances.Add(appliance);
+        await _context.SaveChangesAsync();
+
+        return Ok(ApplianceDto.From(appliance));
+    }
+
+    // UPDATE
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, int accountId, [FromBody] ApplianceInputModel input)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var appliance = await _context.Appliances
+            .FirstOrDefaultAsync(a => a.ApplianceId == id && a.MeralcoAccountId == accountId);
+
+        if (appliance == null)
+            return NotFound();
+
+        appliance.Name = input.Name.Trim();
+        appliance.Category = input.Category;
+        appliance.Watts = input.Watts;
+        appliance.Quantity = input.Quantity;
+        appliance.HoursPerDay = input.Hours;
+
+        await _context.SaveChangesAsync();
+
+        return Ok(ApplianceDto.From(appliance));
+    }
+
+    // DELETE
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id, int accountId)
+    {
+        var appliance = await _context.Appliances
+            .FirstOrDefaultAsync(a => a.ApplianceId == id && a.MeralcoAccountId == accountId);
+
+        if (appliance == null)
+            return NotFound();
+
+        _context.Appliances.Remove(appliance);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
     }
 }

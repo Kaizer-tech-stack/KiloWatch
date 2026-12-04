@@ -22,6 +22,46 @@ namespace KiloWatch.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("KiloWatch.Models.Appliance", b =>
+                {
+                    b.Property<int>("ApplianceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ApplianceId"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("HoursPerDay")
+                        .HasColumnType("decimal(4,1)");
+
+                    b.Property<int>("MeralcoAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Watts")
+                        .HasColumnType("int");
+
+                    b.HasKey("ApplianceId");
+
+                    b.HasIndex("MeralcoAccountId");
+
+                    b.ToTable("Appliances");
+                });
+
             modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>
                 {
                     b.Property<int>("MeralcoAccountId")
@@ -162,6 +202,17 @@ namespace KiloWatch.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.Appliance", b =>
+                {
+                    b.HasOne("KiloWatch.Models.MeralcoAccount", "MeralcoAccount")
+                        .WithMany()
+                        .HasForeignKey("MeralcoAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MeralcoAccount");
                 });
 
             modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>

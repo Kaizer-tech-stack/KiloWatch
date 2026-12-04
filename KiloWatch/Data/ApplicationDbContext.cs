@@ -13,6 +13,7 @@ namespace KiloWatch.Data
         public DbSet<MeralcoAccount> MeralcoAccounts => Set<MeralcoAccount>();
         public DbSet<MeterReading> MeterReadings => Set<MeterReading>();
         public DbSet<MonthlySummary> MonthlySummaries => Set<MonthlySummary>();
+        public DbSet<Appliance> Appliances => Set<Appliance>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
