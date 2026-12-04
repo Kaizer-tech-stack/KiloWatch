@@ -1,11 +1,13 @@
 using KiloWatch.Data;
 using KiloWatch.Services;
 using KiloWatch.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace KiloWatch.Controllers;
 
+[Authorize]
 public class DashboardController : Controller
 {
     private readonly ApplicationDbContext _context;
