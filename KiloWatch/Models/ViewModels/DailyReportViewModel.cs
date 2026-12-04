@@ -8,6 +8,7 @@
         public string MonthLabel { get; set; } = string.Empty;
         public List<MonthOption> AvailableMonths { get; set; } = new();
         public List<DailyReportRow> Rows { get; set; } = new();
+        public BillingSummaryViewModel Billing { get; set; } = new();
         public decimal TotalKwh { get; set; }
         public decimal TotalCost { get; set; }
         public decimal AverageDailyKwh { get; set; }
