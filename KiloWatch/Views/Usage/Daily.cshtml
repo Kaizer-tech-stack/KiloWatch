@@ -64,6 +64,9 @@
             font-weight: 700;
             color: #ffffff;
         }
+    .usage-table tr.high-usage td { background: rgba(239, 68, 68, .15); }
+    .usage-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: #ef4444; color: #ffffff; }
+    .usage-note { color: #94a3b8; font-size: .85rem; margin: 4px 0 12px; }
 </style>
 
 <section class="dashboard">
@@ -97,7 +100,13 @@
                 <div><span>Daily average</span><strong>@Model.AverageDailyKwh.ToString("N1") kWh</strong></div>
                 <div><span>Estimated cost</span><strong>₱@Model.TotalCost.ToString("N2")</strong></div>
                 <div><span>Peak day</span><strong>@Model.PeakDate?.ToString("MMM dd") · @Model.PeakKwh.ToString("N1") kWh</strong></div>
+                <div><span>High-usage days</span><strong>@Model.HighUsageDayCount</strong></div>
             </div>
+
+            <p class="usage-note">
+                High-usage days are more than 25% above this month's average of @Model.AverageDailyKwh.ToString("N1") kWh
+                (above @Model.HighUsageThreshold.ToString("N1") kWh). They are marked in red.
+            </p>
 
             <canvas id="dailyChart" height="110"></canvas>
 
@@ -108,8 +117,14 @@
                 <tbody>
                     @foreach (var row in Model.Rows)
                     {
-                        <tr>
-                            <td>@row.Date.ToString("MMM dd, yyyy")</td>
+                        <tr class="@(row.IsHighUsage ? "high-usage" : "")">
+                            <td>
+                                @row.Date.ToString("MMM dd, yyyy")
+                                @if (row.IsHighUsage)
+                                {
+                                    <span class="usage-badge">High usage +@row.PercentAboveAverage.ToString("0.#")%</span>
+                                }
+                            </td>
                             <td>@row.DailyKwh.ToString("N2")</td>
                             <td>@row.CumulativeKwh.ToString("N2")</td>
                             <td>₱@row.Cost.ToString("N2")</td>
@@ -142,7 +157,7 @@
                     datasets: [{
                         label: 'kWh',
                         data: @Json.Serialize(Model.Rows.Select(r => r.DailyKwh)),
-                        backgroundColor: '#fb923c'
+                        backgroundColor: @Json.Serialize(Model.Rows.Select(r => r.IsHighUsage ? "#ef4444" : "#fb923c"))
                     }]
                 },
                 options: {

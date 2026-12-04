@@ -7,6 +7,8 @@ namespace KiloWatch.Services;
 
 public class DailyReportService : ReportServiceBase, IDailyReportService
 {
+    // A day is "high usage" when it is more than 25% above the month's average.
+    private const decimal SpikeFactor = 1.25m;
     public DailyReportService(ApplicationDbContext db) : base(db) { }
 
     public async Task<DailyReportViewModel> GetAsync(int? accountId, string? month)
@@ -18,6 +20,7 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
         model.AccountLabel = account.AccountLabel;
 
         // Months that have readings, newest first
+
         var months = await Db.MeterReadings
             .Where(r => r.MeralcoAccountId == account.MeralcoAccountId)
             .Select(r => new { r.ReadingDate.Year, r.ReadingDate.Month })
@@ -60,6 +63,18 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
         model.TotalKwh = model.Rows.Sum(r => r.DailyKwh);
         model.TotalCost = model.Rows.Sum(r => r.Cost);
         model.AverageDailyKwh = model.Rows.Average(r => r.DailyKwh);
+
+        model.HighUsageThreshold = model.AverageDailyKwh * SpikeFactor;
+
+        foreach (var row in model.Rows)
+        {
+            row.IsHighUsage = row.DailyKwh > model.HighUsageThreshold;
+            row.PercentAboveAverage = model.AverageDailyKwh == 0
+                ? 0
+                : Math.Round((row.DailyKwh - model.AverageDailyKwh) / model.AverageDailyKwh * 100, 1);
+        }
+
+        model.HighUsageDayCount = model.Rows.Count(r => r.IsHighUsage);
 
         var peak = model.Rows.OrderByDescending(r => r.DailyKwh).First();
         model.PeakDate = peak.Date;

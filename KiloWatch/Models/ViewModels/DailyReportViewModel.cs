@@ -14,6 +14,8 @@
         public decimal AverageDailyKwh { get; set; }
         public DateTime? PeakDate { get; set; }
         public decimal PeakKwh { get; set; }
+        public decimal HighUsageThreshold { get; set; }
+        public int HighUsageDayCount { get; set; }
     }
 
     public class MonthOption
@@ -28,5 +30,7 @@
         public decimal DailyKwh { get; set; }
         public decimal CumulativeKwh { get; set; }
         public decimal Cost { get; set; }
+        public bool IsHighUsage { get; set; }
+        public decimal PercentAboveAverage { get; set; }
     }
 }
