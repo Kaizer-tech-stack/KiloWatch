@@ -329,6 +329,8 @@
 
     </section>
 
+    @await Html.PartialAsync("_BillingBudgetForecast")
+
     <!-- BILLING HISTORY -->
     <section class="kt-card billing-history-card">
 
@@ -413,4 +415,10 @@
             });
         });
     </script>
+
+    <script src="~/js/dashboard-data.js"
+        asp-append-version="true"></script>
+
+    <script src="~/js/dashboard-budget.js"
+        asp-append-version="true"></script>
 }

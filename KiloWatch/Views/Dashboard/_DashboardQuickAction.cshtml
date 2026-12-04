@@ -1,0 +1,37 @@
+<section class="kw-context kw-quick-actions" aria-labelledby="kw-quick-title">
+    <div class="kw-context-header">
+        <div><span class="kw-context-kicker">ENERGY TOOLKIT</span><h2 id="kw-quick-title">Quick actions</h2><p>Get to the tools you use most.</p></div>
+    </div>
+    <div class="kw-quick-grid" data-kw-quick-grid>
+        <a asp-controller="Appliance" asp-action="Index" class="kw-quick-action" data-motion="plug" data-tone="orange">
+            <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5M9 7V2m6 5V2M7 7h10v4a5 5 0 0 1-10 0zM5 7h14"/></svg></span>
+            <span class="kw-quick-copy"><strong>Appliance audit</strong><small>Manage appliances</small></span>
+            <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a asp-controller="Billing" asp-action="Index" class="kw-quick-action" data-motion="calculator" data-tone="green">
+            <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg></span>
+            <span class="kw-quick-copy"><strong>Estimate bill</strong><small>Open Billing &amp; Rates</small></span>
+            <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a asp-controller="Usage" asp-action="Index" class="kw-quick-action" data-motion="wave" data-tone="blue">
+            <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="100" d="M2 12h5l4-9 4 18 4-9h3"/></svg></span>
+            <span class="kw-quick-copy"><strong>View usage</strong><small>Open Real-Time Usage</small></span>
+            <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a asp-controller="Outage" asp-action="Index" class="kw-quick-action" data-motion="alert" data-tone="amber">
+            <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></svg></span>
+            <span class="kw-quick-copy"><strong>Outage advisories</strong><small>View notices</small></span>
+            <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a asp-controller="Solar" asp-action="Index" class="kw-quick-action" data-motion="sun" data-tone="solar">
+            <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span>
+            <span class="kw-quick-copy"><strong>Solar &amp; net metering</strong><small>Explore solar tools</small></span>
+            <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <button type="button" data-kw-open-meter-dialog class="kw-quick-action" data-motion="link" data-tone="purple">
+            <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7 .5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg></span>
+            <span class="kw-quick-copy"><strong>Link account</strong><small>Add a demo reference</small></span>
+            <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </button>
+    </div>
+</section>

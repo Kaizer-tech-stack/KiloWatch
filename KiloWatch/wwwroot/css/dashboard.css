@@ -2197,3 +2197,509 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   KILOWATCH â€” DASHBOARD STATES
+   Isolated styles; existing global theme tokens are retained.
+========================================================= */
+.dashboard .kw-dashboard-content,
+.dashboard .kw-state-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+.dashboard .kw-dashboard-content[hidden],
+.dashboard [data-dashboard-panel][hidden],
+.dashboard [data-dashboard-preview][hidden],
+.dashboard [data-dashboard-offline][hidden],
+.dashboard [data-loading-actions][hidden] {
+  display: none !important;
+}
+.dashboard .kw-dashboard-content:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.dashboard .kw-state-preview,
+.dashboard .kw-state-offline,
+.dashboard .kw-state-panel,
+.dashboard .kw-state-loading-heading,
+.dashboard .kw-state-skeleton-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-lg, 14px);
+  min-width: 0;
+}
+.dashboard .kw-state-preview,
+.dashboard .kw-state-offline,
+.dashboard .kw-state-loading-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+}
+.dashboard .kw-state-preview {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dashboard .kw-state-preview strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.dashboard .kw-state-preview p,
+.dashboard .kw-state-offline p,
+.dashboard .kw-state-loading-heading p,
+.dashboard .kw-state-panel p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.dashboard .kw-state-controls,
+.dashboard .kw-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.dashboard .kw-state-controls select {
+  background: var(--color-surface-soft);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  padding: 10px 12px;
+  max-width: 100%;
+}
+.dashboard .kw-state-controls select option {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+.dashboard .kw-state-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--color-surface-soft);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.dashboard .kw-state-button:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+.dashboard .kw-state-button.kw-state-primary {
+  background: var(--color-primary);
+  color: #172438;
+  border-color: transparent;
+}
+.dashboard .kw-state-button.kw-state-primary:hover {
+  background: var(--color-primary-hover);
+  color: #172438;
+}
+.dashboard .kw-state-button:focus-visible,
+.dashboard .kw-state-controls select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.dashboard .kw-state-button svg,
+.dashboard .kw-state-note svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.dashboard .kw-state-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--color-primary-soft);
+  color: var(--kw-module-accent, var(--color-text-primary));
+}
+.dashboard .kw-state-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+.dashboard .kw-state-offline {
+  border-color: var(--color-border-strong);
+}
+.dashboard .kw-state-offline .kw-state-icon {
+  background: var(--color-surface-soft);
+  color: var(--color-text-secondary);
+}
+.dashboard .kw-state-offline h2,
+.dashboard .kw-state-loading-heading h2 {
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+.dashboard .kw-state-panel {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: clamp(24px, 5vw, 56px);
+  box-shadow: var(--shadow-card);
+}
+.dashboard .kw-state-panel h2 {
+  font-family: Manrope, Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(21px, 2.5vw, 28px);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+.dashboard .kw-state-panel p {
+  max-width: 520px;
+  font-size: 14px;
+  margin: 0;
+}
+.dashboard .kw-state-hero-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+}
+.dashboard .kw-state-hero-icon svg {
+  width: 32px;
+  height: 32px;
+}
+.dashboard .kw-state-error .kw-state-icon {
+  background: var(--color-danger-soft);
+  color: var(--kw-module-red, var(--color-danger));
+}
+.dashboard .kw-state-actions {
+  justify-content: center;
+  margin-top: 4px;
+}
+.dashboard .kw-state-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-align: left;
+  max-width: 100%;
+}
+.dashboard .kw-state-skeleton-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.dashboard .kw-state-skeleton-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.dashboard .kw-state-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+.dashboard .kw-state-skeleton-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dashboard .kw-skeleton {
+  display: block;
+  border-radius: 7px;
+  background: var(--color-border-strong);
+  animation: kw-state-pulse 1.5s ease-in-out infinite alternate;
+}
+.dashboard .kw-skeleton-label {
+  width: 56%;
+  height: 12px;
+}
+.dashboard .kw-skeleton-icon {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 13px;
+}
+.dashboard .kw-skeleton-value {
+  width: 48%;
+  height: 32px;
+}
+.dashboard .kw-skeleton-line {
+  width: 100%;
+  height: 8px;
+}
+.dashboard .kw-skeleton-block {
+  width: 100%;
+  height: 64px;
+}
+.dashboard .kw-state-skeleton-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 180px;
+  padding: 12px 4px 0;
+}
+.dashboard .kw-state-skeleton-chart .kw-skeleton {
+  flex: 1;
+  min-width: 0;
+}
+.dashboard .kw-state-loading-actions {
+  display: flex;
+  justify-content: center;
+}
+@keyframes kw-state-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 1200px) {
+  .dashboard .kw-state-skeleton-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .dashboard .kw-state-skeleton-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 576px) {
+  .dashboard .kw-state-skeleton-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard .kw-state-controls,
+  .dashboard .kw-state-actions {
+    width: 100%;
+  }
+  .dashboard .kw-state-controls > *,
+  .dashboard .kw-state-actions > * {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .dashboard .kw-state-preview,
+  .dashboard .kw-state-offline,
+  .dashboard .kw-state-loading-heading {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard .kw-skeleton {
+    animation: none;
+  }
+  .dashboard .kw-state-button {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   KILOWATCH â€” LIGHTNING LOADER
+   Scoped to the loading state; theme tokens follow Appearance.
+========================================================= */
+.dashboard .kw-state-loading .kw-state-loading-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: clamp(26px, 5vw, 48px) 20px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.dashboard .kw-state-loading-heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    var(--color-primary-glow),
+    transparent 65%
+  );
+}
+.dashboard .kw-energy-loader {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+.dashboard .kw-energy-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  pointer-events: none;
+}
+.dashboard .kw-energy-ring-outer {
+  inset: 4px;
+  border-top-color: var(--color-primary);
+  border-right-color: var(--color-primary);
+  animation: kw-energy-spin 2.4s linear infinite;
+}
+.dashboard .kw-energy-ring-inner {
+  inset: 17px;
+  border-bottom-color: var(--color-primary);
+  animation: kw-energy-spin 3.2s linear infinite reverse;
+}
+.dashboard .kw-energy-orbit {
+  position: absolute;
+  inset: 4px;
+  animation: kw-energy-spin 2.4s linear infinite;
+}
+.dashboard .kw-energy-orbit > span {
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-primary);
+}
+.dashboard .kw-energy-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 21px;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-border-strong);
+  box-shadow:
+    0 0 0 5px var(--color-primary-glow),
+    0 0 26px var(--color-primary-glow);
+  animation: kw-energy-float 2s ease-in-out infinite;
+}
+.dashboard .kw-energy-core svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 2.2;
+  flex: none;
+}
+.dashboard .kw-energy-copy {
+  max-width: 520px;
+  min-width: 0;
+}
+.dashboard .kw-energy-brand {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.dashboard .kw-state-loading .kw-energy-copy h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+.dashboard .kw-state-loading .kw-energy-copy p {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-top: 9px;
+}
+.dashboard .kw-energy-status {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+.dashboard .kw-energy-status > span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  animation: kw-energy-dot 1.5s ease-in-out infinite;
+}
+.dashboard .kw-energy-status > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dashboard .kw-energy-status > span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes kw-energy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes kw-energy-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes kw-energy-dot {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 576px) {
+  .dashboard .kw-energy-loader {
+    width: 112px;
+    height: 112px;
+  }
+  .dashboard .kw-energy-core {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+  }
+  .dashboard .kw-energy-core svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard .kw-energy-ring,
+  .dashboard .kw-energy-orbit,
+  .dashboard .kw-energy-core,
+  .dashboard .kw-energy-status > span {
+    animation: none;
+  }
+}

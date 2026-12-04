@@ -1,0 +1,32 @@
+<section class="kw-context" data-kw-dashboard-context aria-labelledby="kw-context-title">
+    <div class="kw-context-header">
+        <div>
+            <span class="kw-context-kicker">HOUSEHOLD / ENERGY PROFILE</span>
+            <h2 id="kw-context-title">Your electricity account</h2>
+            <p>Choose the household reference you want to manage.</p>
+        </div>
+        <button type="button" class="kw-context-button" data-kw-manage-accounts>Manage accounts <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+    </div>
+    <div class="kw-context-grid">
+        <div class="kw-context-account">
+            <div class="kw-context-icon" aria-hidden="true"><i data-lucide="house"></i></div>
+            <div class="kw-context-fields">
+                <label for="kw-context-select">Active electricity account</label>
+                <select id="kw-context-select" data-kw-account-select disabled><option>No demo account selected</option></select>
+                <p data-kw-account-detail>Link a fictional account to get started.</p>
+            </div>
+            <button type="button" class="kw-context-button kw-context-primary" data-kw-open-meter-dialog><i data-lucide="plus" aria-hidden="true"></i> Link account</button>
+        </div>
+        <div class="kw-context-source">
+            <div class="kw-context-source-title"><i data-lucide="database" aria-hidden="true"></i><strong>Data source</strong><span class="kw-context-tag">Sample data</span></div>
+            <dl>
+                <div><dt>Last utility reading</dt><dd>Not available</dd></div>
+                <div><dt>Page opened (local time)</dt><dd><time data-kw-page-opened>—</time></dd></div>
+                <div><dt>Browser connection</dt><dd data-kw-connectivity>Checking…</dd></div>
+            </dl>
+            <p>These are demonstration readings, not live or account-specific utility data.</p>
+        </div>
+    </div>
+    <p class="kw-context-status" data-kw-context-status role="status"></p>
+    <noscript><p>Enable JavaScript to switch demo accounts.</p></noscript>
+</section>

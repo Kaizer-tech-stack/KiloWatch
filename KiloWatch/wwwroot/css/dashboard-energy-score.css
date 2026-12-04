@@ -1,0 +1,287 @@
+/* KiloWatch â€” scoped goal progress summary and Usage breakdown. */
+.kw-goal-score,
+.kw-goal-analysis {
+  --kw-goal-accent: #167647;
+  --kw-goal-track: var(--color-border-strong, #d5dce6);
+  background: var(--color-surface, #fff);
+  color: var(--color-text-primary, #172438);
+  border: 1px solid var(--color-border, #e5e9f0);
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 22px);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.kw-goal-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 16px;
+}
+.kw-goal-score[data-level="partial"] {
+  --kw-goal-accent: #a16207;
+}
+.kw-goal-score[data-level="low"],
+.kw-goal-score[data-level="unavailable"] {
+  --kw-goal-accent: var(--color-text-secondary, #58677a);
+}
+html[data-theme="dark"] .kw-goal-score {
+  --kw-goal-accent: #4ade80;
+}
+html[data-theme="dark"] .kw-goal-score[data-level="partial"] {
+  --kw-goal-accent: #fbbf24;
+}
+html[data-theme="dark"]
+  .kw-goal-score:is([data-level="low"], [data-level="unavailable"]) {
+  --kw-goal-accent: var(--color-text-secondary, #a6b3c5);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .kw-goal-score {
+    --kw-goal-accent: #4ade80;
+  }
+  html[data-theme="system"] .kw-goal-score[data-level="partial"] {
+    --kw-goal-accent: #fbbf24;
+  }
+  html[data-theme="system"]
+    .kw-goal-score:is([data-level="low"], [data-level="unavailable"]) {
+    --kw-goal-accent: var(--color-text-secondary, #a6b3c5);
+  }
+}
+.kw-goal-gauge {
+  width: 124px;
+  height: 124px;
+  flex: 0 0 124px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.kw-goal-score .kw-goal-gauge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.kw-goal-score .kw-goal-gauge circle {
+  fill: none;
+}
+.kw-goal-score .kw-goal-ticks {
+  stroke: var(--kw-goal-track);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.kw-goal-score .kw-goal-track {
+  stroke: var(--kw-goal-track);
+  stroke-width: 8;
+}
+.kw-goal-score .kw-goal-ring {
+  stroke: var(--kw-goal-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  transition: stroke 0.25s ease;
+}
+.kw-goal-glow {
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--kw-goal-accent) 12%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.kw-goal-number {
+  position: relative;
+  text-align: center;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+.kw-goal-number strong {
+  display: block;
+  font:
+    800 32px/1 Manrope,
+    Inter,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+.kw-goal-number small {
+  display: block;
+  margin-top: 7px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: 650;
+  color: var(--color-text-secondary);
+}
+.kw-goal-copy {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.kw-goal-kicker {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.kw-goal-score .kw-goal-copy h3,
+.kw-goal-analysis h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--color-text-primary);
+}
+.kw-goal-status {
+  color: var(--kw-goal-accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+.kw-goal-score p,
+.kw-goal-analysis p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.kw-goal-score .kw-goal-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--color-text-primary);
+  font-weight: 650;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kw-goal-link span {
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+}
+.kw-goal-link:is(:hover, :focus-visible) span {
+  transform: translateX(3px);
+}
+.kw-goal-link:focus-visible,
+.kw-goal-analysis summary:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
+.kw-goal-score.is-charging .kw-goal-gauge {
+  animation: kwGoalEnter 0.45s ease-out both;
+}
+.kw-goal-score.is-charging .kw-goal-glow {
+  animation: kwGoalGlow 1.25s ease-out both;
+}
+@keyframes kwGoalEnter {
+  from {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes kwGoalGlow {
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+.kw-goal-analysis {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+  scroll-margin-top: 100px;
+}
+.kw-goal-analysis header {
+  display: grid;
+  gap: 5px;
+}
+.kw-goal-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 10px;
+}
+.kw-goal-analysis-grid > div {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 0;
+}
+.kw-goal-analysis-grid span {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.kw-goal-analysis-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kw-goal-analysis details {
+  border-top: 1px solid var(--color-border);
+  padding-top: 8px;
+}
+.kw-goal-analysis summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.kw-goal-analysis details p + p {
+  margin-top: 8px;
+}
+.kw-goal-analysis .kw-goal-note {
+  font-size: 11px;
+}
+.kw-goal-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 480px) {
+  .kw-goal-score {
+    gap: 12px;
+  }
+  .kw-goal-gauge {
+    width: 110px;
+    height: 110px;
+    flex-basis: 110px;
+    margin-inline: auto;
+  }
+  .kw-goal-copy {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-goal-score *,
+  .kw-goal-analysis * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
