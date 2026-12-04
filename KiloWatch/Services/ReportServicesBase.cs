@@ -6,8 +6,9 @@ namespace KiloWatch.Services;
 
 public abstract class ReportServiceBase
 {
+    // Used when the account has no saved monthly budget.
+    protected const decimal DefaultMonthlyBudget = 6000m;
     protected readonly ApplicationDbContext Db;
-
     protected ReportServiceBase(ApplicationDbContext db)
     {
         Db = db;

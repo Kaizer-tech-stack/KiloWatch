@@ -27,6 +27,7 @@ builder.Services.AddScoped<IDailyReportService, DailyReportService>();
 builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<IBillingSummaryService, BillingSummaryService>();
 builder.Services.AddScoped<IMonthComparisonService, MonthComparisonService>();
+builder.Services.AddScoped<IBudgetAlertService, BudgetAlertService>();
 
 var app = builder.Build();
 
