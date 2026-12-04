@@ -1,7 +1,22 @@
-
+@model KiloWatch.Models.ViewModels.BillingSummaryViewModel
 @{
     ViewData["Title"] = "Billing & Rates";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var dueDate = Model.PeriodEnd.AddDays(10);
 }
+
+<style>
+    .billing-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .billing-tools select, .billing-tool-btn {
+        background: #0f172a; color: #e2e8f0; text-decoration: none; cursor: pointer;
+        border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 12px; font-size: .9rem;
+    }
+    @@media print {
+        .no-print, aside, nav, header, .billing-calculator-card { display: none !important; }
+        body { background: #ffffff !important; }
+        .billing-page, .billing-page * { color: #000000 !important; background: transparent !important; box-shadow: none !important; border-color: #cccccc !important; }
+    }
+</style>
 
 <section class="billing-page">
 
@@ -21,12 +36,33 @@
         </span>
     </div>
 
+    <div class="billing-tools no-print">
+      @if (Model.AvailableMonths.Any())
+       {
+          <form method="get" asp-controller="Billing" asp-action="Index">
+              <select name="month" onchange="this.form.submit()" aria-label="Billing month">
+                  @foreach (var option in Model.AvailableMonths)
+                  {
+                     <option value="@option.Value" selected="@(option.Value == Model.SelectedMonth)">@option.Text</option>
+                  }
+              </select>
+          </form>
+        }
+      @if (Model.HasData)
+       {
+           <a class="billing-tool-btn" asp-controller="Billing" asp-action="ExportCsv" asp-route-month="@Model.SelectedMonth">Download CSV</a>
+           <button type="button" class="billing-tool-btn" onclick="window.print()">Print</button>
+       }
+    </div>    
+
     <!-- DEMO NOTICE -->
     <div class="billing-notice">
         <span class="billing-notice-icon">i</span>
         <p>
-            <strong>Sample billing information.</strong>
-            The amounts and electricity rates displayed are illustrative and are not official utility charges.
+            <strong>Based on your recorded meter readings.</strong>
+                Consumption and estimated bills come from your readings. 
+                The rate breakdown, due dates and payment status 
+                are illustrative and are not official utility charges.
         </p>
     </div>
 
@@ -39,10 +75,10 @@
                 <span class="billing-summary-icon">₱</span>
             </div>
 
-            <h2>₱4,110.00</h2>
+            <h2>₱@Model.TotalCost.ToString("N2")</h2>
 
             <div class="billing-summary-bottom">
-                <span>342.5 kWh consumed</span>
+                <span>@Model.TotalKwh.ToString("N1") kWh consumed</span>
                 <span class="billing-trend">Current estimate</span>
             </div>
         </article>
@@ -53,7 +89,7 @@
                 <span class="billing-summary-icon">ϟ</span>
             </div>
 
-            <h2>₱12.00 <small>/ kWh</small></h2>
+            <h2>₱@Model.RatePerKwh.ToString("N2") <small>/ kWh</small></h2>
 
             <div class="billing-summary-bottom">
                 <span>Estimated blended rate</span>
@@ -66,10 +102,10 @@
                 <span class="billing-summary-icon">▦</span>
             </div>
 
-            <h2 class="billing-date-value">Nov 01 – Nov 30</h2>
+            <h2 class="billing-date-value">@Model.PeriodStart.ToString("MMM dd") – @Model.PeriodEnd.ToString("MMM dd")</h2>
 
             <div class="billing-summary-bottom">
-                <span>November 2026</span>
+                <span>@Model.MonthLabel</span>
             </div>
         </article>
 
@@ -79,7 +115,7 @@
                 <span class="billing-summary-icon">◷</span>
             </div>
 
-            <h2 class="billing-date-value">Dec 10, 2026</h2>
+            <h2 class="billing-date-value">@dueDate.ToString("MMM dd, yyyy")</h2>
 
             <div class="billing-summary-bottom">
                 <span class="billing-payment-status">Upcoming</span>
@@ -183,13 +219,13 @@
             <div class="billing-section-header">
                 <div>
                     <h2>Current Bill Details</h2>
-                    <p>November 2026 billing summary</p>
+                    <p>@Model.MonthLabel billing summary</p>
                 </div>
             </div>
 
             <div class="billing-info-highlight">
                 <span>Estimated Amount</span>
-                <strong>₱4,110.00</strong>
+                <strong>₱@Model.TotalCost.ToString("N2")</strong>
                 <small>Based on current recorded consumption</small>
             </div>
 
@@ -202,12 +238,12 @@
 
                 <div>
                     <span>Current Consumption</span>
-                    <strong>342.5 kWh</strong>
+                    <strong>@Model.TotalKwh.ToString("N1") kWh</strong>
                 </div>
 
                 <div>
                     <span>Average Rate</span>
-                    <strong>₱12.00 / kWh</strong>
+                    <strong>₱@Model.RatePerKwh.ToString("N2") / kWh</strong>
                 </div>
 
                 <div>
@@ -220,7 +256,7 @@
             <div class="billing-due-panel">
                 <div>
                     <span>Payment Due Date</span>
-                    <strong>December 10, 2026</strong>
+                    <strong>@dueDate.ToString("MMMM dd, yyyy")</strong>
                 </div>
                 <span class="billing-calendar-icon">▦</span>
             </div>
@@ -253,7 +289,7 @@
                             id="billingUsage"
                             min="0"
                             step="0.1"
-                            value="342.5"
+                            value="@Model.TotalKwh.ToString("0.##", inv)"
                             placeholder="Enter consumption" />
                         <span>kWh</span>
                     </div>
@@ -269,7 +305,7 @@
                             id="billingRate"
                             min="0"
                             step="0.01"
-                            value="12.00"
+                            value="@Model.RatePerKwh.ToString("0.00", inv)"
                             placeholder="Enter rate" />
                         <span>/ kWh</span>
                     </div>
@@ -284,8 +320,8 @@
 
             <div class="billing-calculator-result">
                 <span>Estimated Electricity Bill</span>
-                <strong id="estimatedBill">₱4,110.00</strong>
-                <p id="calculationDetails">342.5 kWh × ₱12.00 per kWh</p>
+                <strong id="estimatedBill">₱@Model.TotalCost.ToString("N2")</strong>
+                <p id="calculationDetails">@Model.TotalKwh.ToString("N1") kWh × ₱@Model.RatePerKwh.ToString("N2") per kWh</p>
                 <small>This is an estimate, not an official bill.</small>
             </div>
 
@@ -304,7 +340,7 @@
                 <p>Review your previous electricity billing records.</p>
             </div>
 
-            <span class="billing-history-count">3 Records</span>
+            <span class="billing-history-count">@Model.History.Count Records</span>
         </div>
 
         <div class="billing-table-wrapper">
@@ -314,50 +350,24 @@
                         <th>Billing Period</th>
                         <th>Consumption</th>
                         <th>Amount</th>
-                        <th>Due Date</th>
-                        <th>Status</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>
-                            <strong>October 2026</strong>
-                            <small>Previous billing</small>
-                        </td>
-                        <td>328.4 kWh</td>
-                        <td class="billing-table-amount">₱3,940.80</td>
-                        <td>Nov 10, 2026</td>
-                        <td><span class="billing-history-status status-paid">Paid</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <strong>September 2026</strong>
-                            <small>Previous billing</small>
-                        </td>
-                        <td>315.2 kWh</td>
-                        <td class="billing-table-amount">₱3,782.40</td>
-                        <td>Oct 10, 2026</td>
-                        <td><span class="billing-history-status status-paid">Paid</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>
-                            <strong>August 2026</strong>
-                            <small>Previous billing</small>
-                        </td>
-                        <td>350.6 kWh</td>
-                        <td class="billing-table-amount">₱4,207.20</td>
-                        <td>Sep 10, 2026</td>
-                        <td><span class="billing-history-status status-paid">Paid</span></td>
-                    </tr>
+                    @foreach (var row in Model.History)
+                    {
+                        <tr>
+                            <td><strong>@row.PeriodLabel</strong></td>
+                            <td>@row.TotalKwh.ToString("N1") kWh</td>
+                            <td class="billing-table-amount">₱@row.TotalCost.ToString("N2")</td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         </div>
 
         <div class="billing-history-footer">
-            <span>Showing sample billing records</span>
+            <span>Based on recorded meter readings</span>
         </div>
 
     </section>

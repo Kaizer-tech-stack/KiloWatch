@@ -1,13 +1,15 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
+
 @{
     ViewData["Title"] = "Overview";
 }
+
 
 <section class="dashboard" data-dashboard-root>
     @await Html.PartialAsync("_DashboardWelcome")
     @await Html.PartialAsync("_DashboardContext")
     @await Html.PartialAsync("_DashboardStates")
-    
-    
+
 
     <div class="kw-dashboard-content" data-dashboard-content tabindex="-1">
         <div class="dashboard-notice">
@@ -19,7 +21,7 @@
         @await Html.PartialAsync("_DashboardStats")
         <div class="dashboard-main-grid">
             @await Html.PartialAsync("_ConsumptionChart")
-            @await Html.PartialAsync("_BillOverview")
+            @await Html.PartialAsync("_BillOverview",Model.Billing)
         </div>
         @await Html.PartialAsync("_EnergyInsight")
         @await Html.PartialAsync("_DashboardQuickAction")
@@ -29,6 +31,19 @@
 
 @section Scripts {
     <script src="~/js/dashboard-data.js" asp-append-version="true"></script>
+        @if (Model.MonthComparison.HasData)
+    {
+        <script>
+            window.KiloWatchDashboardData.consumption.monthly = {
+                labels: @Json.Serialize(Model.MonthComparison.Labels),
+                current: @Json.Serialize(Model.MonthComparison.Current),
+                previous: @Json.Serialize(Model.MonthComparison.Previous),
+                period: "@Model.MonthComparison.CurrentLabel vs @Model.MonthComparison.PreviousLabel",
+                average: "Daily average",
+                isSample: false
+            };
+        </script>
+    }
     <script src="~/js/dashboard-chart.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-insight.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-states.js" asp-append-version="true"></script>

@@ -970,13 +970,13 @@
                 <h3>Send Us a Message</h3>
                 <p>Fill out the form and let us know how we can help.</p>
 
-                <form id="contactForm">
+                <form id="contactForm" asp-controller="Contact" asp-action="Submit" method="post">
 
                     <div class="kw-form-group">
                         <label for="contactName">Full Name</label>
                         <input type="text"
                                id="contactName"
-                               name="name"
+                               name="FullName"
                                placeholder="Enter your name"
                                autocomplete="name"
                                required>
@@ -986,7 +986,7 @@
                         <label for="contactEmail">Email Address</label>
                         <input type="email"
                                id="contactEmail"
-                               name="email"
+                               name="Email"
                                placeholder="Enter your email"
                                autocomplete="email"
                                required>
@@ -996,7 +996,7 @@
                         <label for="contactSubject">Subject</label>
                         <input type="text"
                                id="contactSubject"
-                               name="subject"
+                               name="Subject"
                                placeholder="What is your concern?"
                                required>
                     </div>
@@ -1004,10 +1004,14 @@
                     <div class="kw-form-group">
                         <label for="contactMessage">Message</label>
                         <textarea id="contactMessage"
-                                  name="message"
+                                  name="Message"
                                   rows="4"
                                   placeholder="Write your message here..."
                                   required></textarea>
+                    </div>
+
+                    <div style="position:absolute; left:-9999px;" aria-hidden="true">
+                        <input type="text" name="Website" tabindex="-1" autocomplete="off" />
                     </div>
 
                     <button type="submit"
@@ -1132,7 +1136,7 @@
                 return;
             }
 
-            contactForm.addEventListener("submit", function (event) {
+            contactForm.addEventListener("submit", async function (event) {
                 event.preventDefault();
 
                 if (!contactForm.checkValidity()) {
@@ -1140,10 +1144,24 @@
                     return;
                 }
 
-                feedback.textContent =
-                    "Thank you! Your message has been recorded in this demo.";
+                feedback.textContent = "Sending...";
 
-                contactForm.reset();
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: "POST",
+                        body: new FormData(contactForm)
+                    });
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        feedback.textContent = data.message ?? "Thanks! Your message has been sent.";
+                        contactForm.reset();
+                    } else {
+                        feedback.textContent = Object.values(data.errors ?? {}).join(" ") || "Something went wrong. Please try again.";
+                    }
+                } catch {
+                    feedback.textContent = "Could not send your message. Please try again later.";
+                }
             });
 
         });
