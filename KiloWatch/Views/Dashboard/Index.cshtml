@@ -18,6 +18,7 @@
                 Actual consumption will appear once your account is connected.</p>
         </div>
 
+        @await Html.PartialAsync("_UsageAlerts", Model.Alerts)
         @await Html.PartialAsync("_DashboardStats")
         <div class="dashboard-main-grid">
             @await Html.PartialAsync("_ConsumptionChart")
