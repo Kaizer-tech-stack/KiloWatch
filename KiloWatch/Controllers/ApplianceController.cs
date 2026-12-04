@@ -1,13 +1,12 @@
 using KiloWatch.Data;
 using KiloWatch.Models;
 using KiloWatch.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
 
 namespace KiloWatch.Controllers;
-
 
 [Authorize]
 public class ApplianceController : Controller
@@ -20,7 +19,7 @@ public class ApplianceController : Controller
     }
 
     private int? CurrentUserId =>
-    int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
+        int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
 
     // Only accounts owned by the logged-in user.
     private async Task<MeralcoAccount?> GetAccountAsync(int? accountId)
@@ -96,8 +95,12 @@ public class ApplianceController : Controller
         if (!ModelState.IsValid)
             return BadRequest(ModelState);
 
+        var account = await GetAccountAsync(accountId);
+        if (account == null)
+            return NotFound();
+
         var appliance = await _context.Appliances
-            .FirstOrDefaultAsync(a => a.ApplianceId == id && a.MeralcoAccountId == accountId);
+            .FirstOrDefaultAsync(a => a.ApplianceId == id && a.MeralcoAccountId == account.MeralcoAccountId);
 
         if (appliance == null)
             return NotFound();
@@ -118,8 +121,12 @@ public class ApplianceController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id, int accountId)
     {
+        var account = await GetAccountAsync(accountId);
+        if (account == null)
+            return NotFound();
+
         var appliance = await _context.Appliances
-            .FirstOrDefaultAsync(a => a.ApplianceId == id && a.MeralcoAccountId == accountId);
+            .FirstOrDefaultAsync(a => a.ApplianceId == id && a.MeralcoAccountId == account.MeralcoAccountId);
 
         if (appliance == null)
             return NotFound();
