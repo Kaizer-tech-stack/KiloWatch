@@ -10,6 +10,12 @@ public class HomeController : Controller
     public IActionResult Index()
     {
         ViewData["Title"] = "Welcome to KiloWatch";
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return RedirectToAction("Index", "Dashboard");
+        }
+
+        
         return View();
     }
 
