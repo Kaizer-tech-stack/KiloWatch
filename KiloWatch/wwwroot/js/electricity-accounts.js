@@ -1024,11 +1024,35 @@
          UNLINK ACCOUNT
       ===================================================== */
 
-    $("[data-kw-unlink-confirm]")?.addEventListener("click", () => {
+    $("[data-kw-unlink-confirm]")?.addEventListener("click", async () => {
         if (!current) return;
 
-        const rid = current.id;
+        const dbId = current.dbId ?? current.id;
+        const token =
+            form?.querySelector('input[name="__RequestVerificationToken"]')?.value ||
+            document.querySelector('input[name="__RequestVerificationToken"]')?.value;
 
+        try {
+            const body = new URLSearchParams({ id: String(dbId) });
+            const res = await fetch("/MeralcoAccounts/DeleteAccount", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    ...(token ? { RequestVerificationToken: token } : {}),
+                },
+                body,
+            });
+
+            if (!res.ok) {
+                announce("Could not delete account from the server.");
+                return;
+            }
+        } catch {
+            announce("Network error while deleting account.");
+            return;
+        }
+
+        const rid = current.id;
         records = records.filter((r) => r.id !== rid);
 
         if (preferred === rid) {
@@ -1041,6 +1065,7 @@
 
         save();
         render();
+        emit();
 
         manage.close();
 
@@ -1050,13 +1075,10 @@
                 : "Last demo account unlinked. Link a reference or view sample data.",
         );
 
-        emit();
-
         if (!records.length) {
             dashboardDisconnect();
         }
     });
-
     /* =====================================================
          HOUSEHOLD SHARING — DEMO ONLY
       ===================================================== */
