@@ -11,5 +11,6 @@ namespace KiloWatch.Models.ViewModels
         public decimal MonthlyKwh { get; set; }
         public MonthComparisonViewModel MonthComparison { get; set; } = new();
         public BillingSummaryViewModel Billing { get; set; } = new();
+        public List<MeralcoAccount> MeralcoAccounts { get; set; } = new();
     }
 }

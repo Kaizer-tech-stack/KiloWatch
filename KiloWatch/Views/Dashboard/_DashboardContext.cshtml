@@ -1,3 +1,5 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
+
 <section class="kw-context" data-kw-dashboard-context aria-labelledby="kw-context-title">
     <div class="kw-context-header">
         <div>
@@ -11,7 +13,30 @@
             <div class="kw-context-icon" aria-hidden="true"><i data-lucide="house"></i></div>
             <div class="kw-context-fields">
                 <label for="kw-context-select">Active electricity account</label>
-                <select id="kw-context-select" data-kw-account-select disabled><option>No demo account selected</option></select>
+                <select id="kw-context-select"
+                        data-kw-account-select
+                    @(Model.MeralcoAccounts.Count > 0 ? null : "disabled")>
+                    @if (Model.MeralcoAccounts.Count == 0)
+                    {
+                        <option value="">No demo account selected</option>
+                    }
+                    else
+                    {
+                        @foreach (var acct in Model.MeralcoAccounts)
+                        {
+                            var can = acct.AccountNumber ?? string.Empty;
+                            var last4 = can.Length >= 4
+                                ? can.Substring(can.Length - 4)
+                                : can;
+
+                            <option value="@acct.MeralcoAccountId"
+                                    data-can="@can"
+                                    data-last4="@last4">
+                                @acct.AccountLabel (••••••@last4)
+                            </option>
+                        }
+                    }
+                </select>
                 <p data-kw-account-detail>Link a fictional account to get started.</p>
             </div>
         </div>
@@ -25,7 +50,7 @@
             <p>These are demonstration readings, not live or account-specific utility data.</p>
         </div>
     </div>
-    @await Html.PartialAsync("_ElectricityAccounts")
+    @await Html.PartialAsync("_ElectricityAccounts", Model)
     <p class="kw-context-status" data-kw-context-status role="status"></p>
     <noscript><p>Enable JavaScript to switch demo accounts.</p></noscript>
 </section>

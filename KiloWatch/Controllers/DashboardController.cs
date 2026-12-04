@@ -1,9 +1,10 @@
 using KiloWatch.Data;
-using KiloWatch.Services;
 using KiloWatch.Models.ViewModels;
+using KiloWatch.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace KiloWatch.Controllers;
 
@@ -25,6 +26,9 @@ public class DashboardController : Controller
     {
         ViewData["Title"] = "Overview";
 
+        var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        int.TryParse(userIdClaim, out int userId);
+
         // 1. Pick the account: the one in the URL, or the first one
         var account = accountId.HasValue
             ? await _context.MeralcoAccounts
@@ -34,6 +38,15 @@ public class DashboardController : Controller
                 .FirstOrDefaultAsync();
 
         var model = new DashboardViewModel();
+
+        // Load saved accounts for the current user so the view & dropdown have them
+        if (userId > 0)
+        {
+            model.MeralcoAccounts = await _context.MeralcoAccounts
+                .Where(a => a.UserId == userId)
+                .OrderByDescending(a => a.MeralcoAccountId)
+                .ToListAsync();
+        }
 
         model.MonthComparison = await _monthComparison.GetAsync(accountId);
         model.Billing = await _billing.GetAsync(accountId, null);

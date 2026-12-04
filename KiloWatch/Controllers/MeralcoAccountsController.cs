@@ -62,7 +62,7 @@ namespace KiloWatch.Controllers
                     ? "Sample Account"
                     : label.Trim(),
                 ServiceArea = "Metro Manila",
-                RegisteredName = "Demo Account",
+                RegisteredName = accountName.Trim(),
                 RatePerKwh = 11.50m
             };
 
@@ -71,6 +71,70 @@ namespace KiloWatch.Controllers
 
             TempData["AccountSuccess"] = "Demo Meralco account saved!";
             return RedirectToAction("Index", "Dashboard");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RenameAccount(int id, string nickname)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!int.TryParse(userIdClaim, out int userId)) return Unauthorized();
+
+            if (string.IsNullOrWhiteSpace(nickname))
+                return BadRequest("Account label cannot be empty.");
+
+            var account = await _context.MeralcoAccounts
+                .FirstOrDefaultAsync(a => a.MeralcoAccountId == id && a.UserId == userId);
+
+            if (account == null) return NotFound();
+
+            account.AccountLabel = nickname.Trim();
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteAccount(int id)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!int.TryParse(userIdClaim, out int userId)) return Unauthorized();
+
+            var account = await _context.MeralcoAccounts
+                .FirstOrDefaultAsync(a => a.MeralcoAccountId == id && a.UserId == userId);
+
+            if (account == null) return NotFound();
+
+            _context.MeralcoAccounts.Remove(account);
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAccounts()
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!int.TryParse(userIdClaim, out int userId))
+                return Unauthorized();
+
+            var accounts = await _context.MeralcoAccounts
+                .Where(a => a.UserId == userId)
+                .OrderByDescending(a => a.MeralcoAccountId)
+                .Select(a => new
+                {
+                    id = a.MeralcoAccountId.ToString(),
+                    dbId = a.MeralcoAccountId,
+                    demoCAN = a.AccountNumber,
+                    label = a.AccountLabel,
+                    registeredName = a.RegisteredName,
+                    serviceArea = a.ServiceArea,
+                    ratePerKwh = a.RatePerKwh
+                })
+                .ToListAsync();
+
+            return Ok(accounts);
         }
     }
 }
