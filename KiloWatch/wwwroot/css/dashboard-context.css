@@ -28,15 +28,17 @@
   letter-spacing: 0.1em;
   margin-bottom: 5px;
 }
-.kw-context h2 {
+.kw-context h2:where(:not([data-kw-meter] *)) {
   color: var(--color-text-primary);
+
   font:
     700 1.15rem/1.4 Manrope,
     Inter,
     sans-serif;
+
   margin: 0;
 }
-.kw-context p {
+.kw-context p:where(:not([data-kw-meter] *)) {
   color: var(--color-text-secondary);
   font-size: 0.83rem;
   line-height: 1.55;
@@ -97,7 +99,8 @@
   background: var(--color-primary-soft);
   color: var(--color-primary-dark);
 }
-.kw-context svg {
+/* Dashboard icons only — exclude account dialog graphics */
+.kw-context svg:where(:not(.kw-meter-dialog *)) {
   width: 18px;
   height: 18px;
   flex-shrink: 0;

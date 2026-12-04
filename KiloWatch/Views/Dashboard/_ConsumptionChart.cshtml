@@ -26,5 +26,14 @@
         <div class="kw-chart-plot" data-chart-plot role="group" aria-label="Energy consumption bars"></div>
     </div>
     <div class="kw-chart-detail" data-chart-detail aria-live="polite">Select or focus a bar to see its usage.</div>
+    <details class="kw-chart-data" hidden data-chart-data-view>
+        <summary>View consumption data</summary>
+        <div class="kw-chart-table-wrap">
+            <table aria-label="Electricity consumption in kilowatt-hours">
+                <thead><tr><th scope="col">Period</th><th scope="col">Current (kWh)</th><th scope="col" data-chart-previous-heading>Previous (kWh)</th></tr></thead>
+                <tbody data-chart-table></tbody>
+            </table>
+        </div>
+    </details>
     <noscript><p class="dashboard-card-subtitle">Daily usage (kWh): Mon 9.2, Tue 11.5, Wed 10.1, Thu 13.8, Fri 12.4, Sat 11.0, Sun 10.6.</p></noscript>
 </article>

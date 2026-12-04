@@ -1,14 +1,14 @@
 <section class="kw-meter-card" data-kw-meter aria-labelledby="kw-meter-heading">
-    <div class="kw-meter-header">
-        <div class="kw-meter-heading-group">
-            <span class="kw-meter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></span>
-            <div><h2 id="kw-meter-heading">Electricity accounts</h2><p>Manage your household meter references.</p></div>
-        </div>
+    <div class="kw-meter-header kw-consolidated-account-actions">
+        <h3 id="kw-meter-heading" class="visually-hidden">Electricity account management</h3>
+        <button type="button" class="kw-context-button" data-kw-manage-accounts aria-expanded="false" aria-controls="kw-account-management-panel">Manage accounts <i data-lucide="chevron-down" aria-hidden="true"></i></button>
         <button type="button" class="kw-meter-button kw-meter-primary" data-kw-meter-open><span aria-hidden="true">+</span> Link Meralco account</button>
     </div>
-    <p class="kw-meter-note">Demo only · Accounts are not verified and dashboard readings remain sample data.</p>
-    <p data-kw-meter-empty class="kw-meter-empty">No demo accounts saved yet. Add a sample meter to explore account management.</p>
-    <div data-kw-meter-list class="kw-meter-list"></div>
+    <div id="kw-account-management-panel" data-kw-account-management hidden>
+        <p class="kw-meter-note">Demo only · Fictional information only. No verified accounts, live readings or real invitations. Dashboard readings remain sample data.</p>
+        <p data-kw-meter-empty class="kw-meter-empty">No demo accounts saved yet. Add a sample meter to explore account management.</p>
+        <div data-kw-meter-list class="kw-meter-list"></div>
+    </div>
     <p class="kw-meter-status" data-kw-meter-status role="status"></p>
     <dialog class="kw-meter-dialog" data-kw-meter-dialog aria-labelledby="kw-meter-dialog-title" aria-describedby="kw-meter-intro">
         <div class="kw-meter-modal-head">
@@ -16,9 +16,9 @@
             <button type="button" class="kw-meter-close" aria-label="Close account dialog" data-kw-meter-close>×</button>
         </div>
         <p id="kw-meter-intro">Enter a 10-digit sample Customer Account Number (CAN) to set up a demo meter reference.</p>
-        <div class="kw-meter-demo"><strong>Prototype mode</strong><p>No Meralco connection or identity verification. Use fictional details only. Only the label and last four digits are saved for this browser session.</p><button type="button" class="kw-meter-button" data-kw-meter-sample>Use sample details</button></div>
+        <div class="kw-meter-demo"><strong>Prototype mode</strong><p>No Meralco connection or identity verification. Use fictional details only. Fictional CANs and labels are saved in this tab’s session storage for duplicate detection; never enter real account information. The sample account name is not saved.</p><button type="button" class="kw-meter-button" data-kw-meter-sample>Use sample details</button></div>
         <form data-kw-meter-form novalidate autocomplete="off">
-            <div class="kw-meter-energy" data-kw-energy data-ready="false" data-stage="can">
+            <div class="kw-meter-energy" data-kw-energy data-ready="false" data-stage="can" data-status="typing">
                 <div class="kw-meter-energy-top">
                     <div class="kw-meter-reactor" aria-hidden="true">
                         <span class="kw-meter-orbit"></span><span class="kw-meter-orbit kw-meter-orbit-inner"></span>
@@ -81,9 +81,15 @@
             </div>
             <div class="kw-meter-field" data-kw-field="can">
                 <label for="kw-meter-can">Meralco Account Number (CAN)</label>
-                <input id="kw-meter-can" name="can" type="text" inputmode="numeric" maxlength="14" placeholder="e.g., 0102-3948-22" aria-describedby="kw-meter-can-hint kw-meter-can-error" required autofocus />
-                <small id="kw-meter-can-hint">10 digits; spaces and hyphens are accepted. Leading zeros are preserved.</small>
+                <input id="kw-meter-can" name="can" type="text" inputmode="numeric" maxlength="32" placeholder="e.g., 0102-3948-22" aria-describedby="kw-meter-can-hint kw-meter-can-error" required autofocus />
+                <small id="kw-meter-can-hint">10 fictional digits; spaces and hyphens are automatically formatted. Leading zeros are preserved.</small>
                 <small id="kw-meter-can-error" class="kw-meter-error" hidden></small>
+                <details class="kw-meter-guide"><summary>Where can I find my CAN?</summary>
+                    <div class="kw-meter-bill-example" aria-label="Illustrative electricity bill, not an official bill">
+                        <span>ILLUSTRATIVE ELECTRICITY BILL</span><div><small>CUSTOMER ACCOUNT NUMBER</small><strong>0000-0000-00</strong></div><i></i><i></i>
+                    </div><p>Look for the Customer Account Number on your electricity bill, not the meter serial number. This is an illustration, not the official bill layout.</p>
+                </details>
+                <div data-kw-duplicate class="kw-meter-duplicate" hidden><strong>Account already linked</strong><p data-kw-duplicate-copy></p><button type="button" class="kw-meter-button" data-kw-switch-existing>Switch to existing account</button></div>
             </div>
             <div class="kw-meter-field" data-kw-field="label">
                 <label for="kw-meter-label">Account Label <span>Optional</span></label>
@@ -98,7 +104,24 @@
             </div>
             <label class="kw-meter-test" data-kw-meter-test hidden><input type="checkbox" name="sampleError" /> Simulate a sample connection error</label>
             <p class="kw-meter-error" data-kw-meter-form-error role="alert" hidden></p>
+            <div class="kw-meter-inline-confirm" data-kw-discard hidden role="group" aria-label="Discard unsaved changes"><strong>Discard unsaved changes?</strong><p>Your entered details will be cleared.</p><div class="kw-meter-item-actions"><button type="button" class="kw-meter-button" data-kw-keep>Keep editing</button><button type="button" class="kw-meter-button kw-meter-danger" data-kw-discard-yes>Discard changes</button></div></div>
             <div class="kw-meter-modal-actions"><button type="button" class="kw-meter-button" data-kw-meter-close>Cancel</button><button type="submit" class="kw-meter-button kw-meter-primary"><span data-kw-meter-submit-text>Save demo account</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
         </form>
+    </dialog>
+    <dialog class="kw-meter-dialog kw-meter-manage" data-kw-manage aria-labelledby="kw-meter-manage-title">
+        <div class="kw-meter-modal-head"><div><span class="kw-meter-eyebrow">KILOWATCH / HOUSEHOLD</span><h2 id="kw-meter-manage-title">Manage account</h2></div><button type="button" class="kw-meter-close" aria-label="Close management dialog" data-kw-manage-close>×</button></div>
+        <p data-kw-manage-subtitle></p>
+        <div data-kw-manage-panel="rename" hidden><form data-kw-rename-form><div class="kw-meter-field"><label for="kw-meter-rename">Account label</label><input id="kw-meter-rename" name="nickname" required maxlength="40" /></div><button class="kw-meter-button kw-meter-primary" type="submit">Save label</button></form></div>
+        <div data-kw-manage-panel="unlink" hidden><p>Unlink this demo reference from this browser session? This does not cancel electricity service or delete utility billing history.</p><div class="kw-meter-modal-actions"><button type="button" class="kw-meter-button" data-kw-manage-close>Cancel</button><button type="button" class="kw-meter-button kw-meter-danger" data-kw-unlink-confirm>Unlink demo account</button></div></div>
+        <div data-kw-manage-panel="share" hidden>
+            <div class="kw-meter-demo"><strong>Sharing sandbox</strong><p>Use fictional member aliases only. Invitations and roles are simulated locally; no messages are sent and no other user gains access.</p></div>
+            <div class="kw-meter-member kw-meter-owner"><div><strong>You (demo owner)</strong><small>Manage membership and account settings</small></div><span class="kw-meter-tag">Owner</span></div>
+            <div data-kw-members class="kw-meter-members"></div>
+            <form data-kw-invite-form><div class="kw-meter-field"><label for="kw-meter-member-alias">Sample member alias</label><input id="kw-meter-member-alias" name="alias" required maxlength="40" placeholder="e.g., Family member A" /></div>
+                <div class="kw-meter-field"><label for="kw-meter-member-role">Demo role</label><select id="kw-meter-member-role" name="role"><option value="viewer">Viewer — view energy data</option><option value="editor">Editor — view and edit household records</option></select></div>
+                <button type="submit" class="kw-meter-button kw-meter-primary">Create demo invitation</button>
+            </form><details class="kw-meter-guide"><summary>What can members do?</summary><p>Viewer: read permitted household data. Editor: also edit permitted household records. Owner: manage members and account settings. These are proposed permissions, not enforced by this frontend.</p></details>
+            <p data-kw-share-status role="status"></p>
+        </div>
     </dialog>
 </section>

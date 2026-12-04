@@ -696,3 +696,253 @@
     transition: none !important;
   }
 }
+
+/* KiloWatch v4 â€” stateful charge feedback and household management. */
+.kw-meter-energy {
+  --kw-energy-accent: var(--color-primary, #e87720);
+}
+.kw-meter-energy[data-status="checking"],
+.kw-meter-energy[data-status="saving"] {
+  --kw-energy-accent: #3677c9;
+}
+.kw-meter-energy:is(
+  [data-status="duplicate"],
+  [data-status="invalid"],
+  [data-status="error"]
+) {
+  --kw-energy-accent: var(--color-danger, #c33b40);
+}
+.kw-meter-energy:is([data-status="ready"], [data-status="saved"]) {
+  --kw-energy-accent: var(--color-success, #16834b);
+}
+.kw-meter-energy[data-status="offline"] {
+  --kw-energy-accent: var(--color-text-secondary);
+}
+.kw-meter-energy .kw-meter-orbit {
+  border-top-color: var(--kw-energy-accent);
+  border-right-color: var(--kw-energy-accent);
+}
+.kw-meter-energy .kw-meter-orbit-inner {
+  border-top-color: var(--color-border-strong);
+  border-right-color: var(--color-border-strong);
+  border-bottom-color: var(--kw-energy-accent);
+}
+.kw-meter-energy .kw-meter-reactor {
+  color: var(--kw-energy-accent);
+}
+.kw-meter-energy .kw-meter-bolt-fill {
+  fill: var(--kw-energy-accent);
+  stroke: var(--kw-energy-accent);
+}
+.kw-meter-energy .kw-meter-lightning-fill path {
+  fill: var(--kw-energy-accent);
+}
+.kw-meter-energy[data-status="typing"] .kw-meter-lightning-fill path {
+  fill: url(#kw-meter-lightning-gradient);
+}
+.kw-meter-energy .kw-meter-bolt:not([data-charge="0"]) {
+  border-color: var(--kw-energy-accent);
+  background: color-mix(
+    in srgb,
+    var(--kw-energy-accent) 10%,
+    var(--color-surface)
+  );
+}
+.kw-meter-energy:is(
+    [data-status="duplicate"],
+    [data-status="invalid"],
+    [data-status="error"],
+    [data-status="offline"]
+  )
+  .kw-meter-orbit {
+  animation-play-state: paused;
+}
+.kw-meter-energy[data-status="duplicate"] .kw-meter-reactor-core {
+  animation: kwMeterWarn 0.35s ease 1;
+}
+.kw-meter-energy:is([data-status="checking"], [data-status="saving"])
+  .kw-meter-orbit {
+  animation-duration: 1.2s;
+}
+.kw-meter-energy[data-status="saved"] .kw-meter-orbit {
+  animation: none;
+  border-color: var(--kw-energy-accent);
+}
+.kw-meter-energy:is(
+  [data-status="duplicate"],
+  [data-status="error"],
+  [data-status="invalid"]
+) {
+  border-color: var(--kw-energy-accent);
+}
+@keyframes kwMeterWarn {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+.kw-meter-card :is(button, select):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.kw-meter-guide {
+  margin: 10px 0;
+  color: var(--color-text-primary);
+  font-size: 0.83rem;
+}
+.kw-meter-guide summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--color-text-primary);
+  padding: 8px 0;
+}
+.kw-meter-guide summary:focus-visible,
+.kw-meter-card select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.kw-meter-bill-example {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  padding: 12px;
+  border-radius: 10px;
+  max-width: 340px;
+  margin: 8px auto;
+  display: grid;
+  gap: 8px;
+}
+.kw-meter-bill-example > span {
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: var(--color-text-primary);
+}
+.kw-meter-bill-example div {
+  background: var(--color-primary-soft);
+  border: 1px dashed var(--color-primary);
+  border-radius: 8px;
+  padding: 10px;
+}
+.kw-meter-bill-example strong {
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+  display: block;
+}
+.kw-meter-bill-example i {
+  height: 5px;
+  background: var(--color-border-strong);
+  border-radius: 5px;
+  width: 72%;
+}
+.kw-meter-bill-example i:last-child {
+  width: 48%;
+}
+.kw-meter-duplicate,
+.kw-meter-inline-confirm {
+  border: 1px solid var(--color-danger);
+  background: var(--color-surface-soft);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  color: var(--color-text-primary);
+}
+.kw-meter-duplicate strong,
+.kw-meter-inline-confirm strong {
+  color: var(--color-danger);
+}
+.kw-meter-duplicate button {
+  margin-top: 8px;
+}
+.kw-meter-danger {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+.kw-meter-danger:hover {
+  color: var(--color-danger);
+  background: var(--color-surface-hover);
+}
+.kw-meter-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 650;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  margin: 4px 5px 0 0;
+}
+.kw-meter-item-actions {
+  gap: 6px;
+}
+.kw-meter-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  margin: 8px 0;
+  color: var(--color-text-primary);
+}
+.kw-meter-member strong,
+.kw-meter-member small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.kw-meter-member small {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+.kw-meter-member > div {
+  min-width: 0;
+  flex: 1 1 120px;
+}
+.kw-meter-members {
+  margin-bottom: 16px;
+}
+.kw-meter-field select,
+.kw-meter-member select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  padding: 9px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  font: inherit;
+}
+.kw-meter-field select {
+  width: 100%;
+}
+.kw-meter-manage form {
+  margin-top: 16px;
+}
+@media (max-width: 480px) {
+  .kw-meter-item-actions {
+    width: 100%;
+  }
+  .kw-meter-item-actions button {
+    flex: 1 1 auto;
+  }
+  .kw-meter-dialog {
+    padding: 16px;
+  }
+  .kw-meter-bolt-art {
+    width: clamp(18px, 6vw, 32px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-meter-card *,
+  .kw-meter-card *::before,
+  .kw-meter-card *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

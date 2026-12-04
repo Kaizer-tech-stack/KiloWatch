@@ -81,6 +81,28 @@
       group.append(bars, caption);
       plot.append(group);
     });
+    // Offer an exact-value table as an alternative to small chart bars.
+    const table = get("table");
+    const dataView = get("data-view");
+    if (table && dataView) {
+      const previousHeading = get("previous-heading");
+      if (previousHeading) previousHeading.hidden = !showPrevious;
+      const rows = d.labels.map((label, i) => {
+        const row = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        const currentCell = document.createElement("td");
+        currentCell.textContent = fmt(d.current[i]);
+        const previousCell = document.createElement("td");
+        previousCell.textContent = fmt(d.previous[i]);
+        previousCell.hidden = !showPrevious;
+        row.append(heading, currentCell, previousCell);
+        return row;
+      });
+      table.replaceChildren(...rows);
+      dataView.hidden = false;
+    }
     const peak = Math.max(...d.current);
     detail.textContent = `Peak usage: ${d.labels[d.current.indexOf(peak)]} · ${fmt(peak)} kWh. Select a bar for details.`;
   }
