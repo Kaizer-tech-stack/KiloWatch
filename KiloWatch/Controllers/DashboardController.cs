@@ -14,12 +14,15 @@ public class DashboardController : Controller
     private readonly ApplicationDbContext _context;
     private readonly IMonthComparisonService _monthComparison;
     private readonly IBillingSummaryService _billing;
+    private readonly IBudgetAlertService _alerts;
 
-    public DashboardController(ApplicationDbContext context, IMonthComparisonService monthComparison, IBillingSummaryService billing)
+    public DashboardController(ApplicationDbContext context, IMonthComparisonService monthComparison,
+        IBillingSummaryService billing, IBudgetAlertService alerts)
     {
         _context = context;
         _monthComparison = monthComparison;
         _billing = billing;
+        _alerts = alerts;
     }
 
     public async Task<IActionResult> Index(int? accountId)
@@ -50,6 +53,7 @@ public class DashboardController : Controller
 
         model.MonthComparison = await _monthComparison.GetAsync(accountId);
         model.Billing = await _billing.GetAsync(accountId, null);
+        model.Alerts = await _alerts.GetAsync(accountId);
 
         if (account == null)
         {

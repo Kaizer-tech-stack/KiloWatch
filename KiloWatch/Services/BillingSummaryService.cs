@@ -7,19 +7,19 @@ namespace KiloWatch.Services;
 
 public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
 {
-    // Placeholder: the database has no budget column yet.
-    private const decimal MonthlyBudget = 6000m;
-
     public BillingSummaryService(ApplicationDbContext db) : base(db) { }
 
     public async Task<BillingSummaryViewModel> GetAsync(int? accountId, string? month)
     {
-        var model = new BillingSummaryViewModel { MonthlyBudget = MonthlyBudget };
+        var model = new BillingSummaryViewModel { MonthlyBudget = DefaultMonthlyBudget };
 
         var account = await GetAccountAsync(accountId);
         if (account == null) return model;
         model.AccountLabel = account.AccountLabel;
         model.RatePerKwh = account.RatePerKwh;
+
+        var budget = account.MonthlyBudgetPesos ?? DefaultMonthlyBudget;
+        model.MonthlyBudget = budget;
 
         // Total kWh per month for this account
         var monthly = await Db.MeterReadings
@@ -71,9 +71,9 @@ public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
         // Forecast: average daily use for the whole month
         model.ProjectedCost = model.AverageDailyKwh * daysInMonth * account.RatePerKwh;
 
-        model.BudgetUsedPercent = Math.Round(model.TotalCost / MonthlyBudget * 100, 1);
-        model.ProjectedPercent = Math.Round(model.ProjectedCost / MonthlyBudget * 100, 1);
-        model.BudgetRemaining = MonthlyBudget - model.TotalCost;
+        model.BudgetUsedPercent = Math.Round(model.TotalCost / budget * 100, 1);
+        model.ProjectedPercent = Math.Round(model.ProjectedCost / budget * 100, 1);
+        model.BudgetRemaining = budget - model.TotalCost;
 
         model.HasData = true;
         return model;
