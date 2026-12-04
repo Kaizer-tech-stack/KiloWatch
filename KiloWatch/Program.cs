@@ -22,6 +22,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<IDailyReportService, DailyReportService>();
+builder.Services.AddScoped<IContactService, ContactService>();
 
 var app = builder.Build();
 
