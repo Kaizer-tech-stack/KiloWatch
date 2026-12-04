@@ -1,11 +1,7 @@
-<<<<<<< HEAD
 using KiloWatch.Data;
 using KiloWatch.Services;
 using KiloWatch.Models.ViewModels;
-=======
-
 using Microsoft.AspNetCore.Authorization;
->>>>>>> feature/sprint-1
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
