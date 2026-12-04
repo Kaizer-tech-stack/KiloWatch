@@ -12,5 +12,6 @@ namespace KiloWatch.Models.ViewModels
         public MonthComparisonViewModel MonthComparison { get; set; } = new();
         public BillingSummaryViewModel Billing { get; set; } = new();
         public List<MeralcoAccount> MeralcoAccounts { get; set; } = new();
+        public BudgetAlertViewModel Alerts { get; set; } = new();
     }
 }

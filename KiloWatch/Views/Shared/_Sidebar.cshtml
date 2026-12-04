@@ -86,16 +86,14 @@
 
             </a>
 
-            <!-- Future module -->
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
+            <a asp-controller="Budget"
+               asp-action="Index"
+               class="kt-nav-link @(currentController == "Budget" ? "active" : "")">
 
                 <span class="kt-nav-icon">◉</span>
                 <span class="kt-nav-text">Budgets</span>
-                <span class="kt-nav-badge">Soon</span>
 
-            </div>
+            </a>
 
         </div>
 

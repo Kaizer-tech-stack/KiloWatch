@@ -1,0 +1,23 @@
+﻿@model KiloWatch.Models.ViewModels.BudgetAlertViewModel
+
+@if (Model.Alerts.Any())
+{
+    <style>
+        .usage-alerts { display: grid; gap: 10px; margin-bottom: 16px; }
+        .usage-alert { border-radius: 12px; padding: 12px 16px; border: 1px solid; }
+        .usage-alert strong { display: block; margin-bottom: 2px; }
+        .usage-alert p { margin: 0; font-size: .9rem; }
+        .usage-alert.warning { background: rgba(245, 158, 11, .12); border-color: rgba(245, 158, 11, .5); color: #fcd34d; }
+        .usage-alert.exceeded { background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .5); color: #fca5a5; }
+    </style>
+
+    <div class="usage-alerts" role="alert">
+        @foreach (var alert in Model.Alerts)
+        {
+            <div class="usage-alert @alert.Level">
+                <strong>@(alert.Level == "exceeded" ? "⛔" : "⚠") @alert.Title</strong>
+                <p>@alert.Message</p>
+            </div>
+        }
+    </div>
+}

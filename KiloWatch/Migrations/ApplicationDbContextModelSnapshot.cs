@@ -79,6 +79,12 @@ namespace KiloWatch.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<decimal?>("MonthlyBudgetPesos")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal?>("MonthlyLimitKwh")
+                        .HasColumnType("decimal(10,2)");
+
                     b.Property<decimal>("RatePerKwh")
                         .HasColumnType("decimal(10,2)");
 
