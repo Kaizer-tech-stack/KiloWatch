@@ -4,20 +4,43 @@
             <span class="kw-meter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></span>
             <div><h2 id="kw-meter-heading">Electricity accounts</h2><p>Manage your household meter references.</p></div>
         </div>
+
         <button type="button" class="kw-meter-button kw-meter-primary" data-kw-meter-open><span aria-hidden="true">+</span> Link Meralco account</button>
     </div>
+
     <p class="kw-meter-note">Demo only · Accounts are not verified and dashboard readings remain sample data.</p>
+
+    @if (TempData["AccountError"] is string accountError)
+    {
+        <p class="kw-meter-error" role="alert">@accountError</p>
+    }
+
+    @if (TempData["AccountSuccess"] is string accountSuccess)
+    {
+        <p class="kw-meter-status" role="status">@accountSuccess</p>
+    }
+
     <p data-kw-meter-empty class="kw-meter-empty">No demo accounts saved yet. Add a sample meter to explore account management.</p>
     <div data-kw-meter-list class="kw-meter-list"></div>
     <p class="kw-meter-status" data-kw-meter-status role="status"></p>
+
     <dialog class="kw-meter-dialog" data-kw-meter-dialog aria-labelledby="kw-meter-dialog-title" aria-describedby="kw-meter-intro">
         <div class="kw-meter-modal-head">
             <div><span class="kw-meter-eyebrow">KILOWATCH / ACCOUNT SETUP</span><h2 id="kw-meter-dialog-title">Link Meralco Account</h2></div>
             <button type="button" class="kw-meter-close" aria-label="Close account dialog" data-kw-meter-close>×</button>
         </div>
+
         <p id="kw-meter-intro">Enter a 10-digit sample Customer Account Number (CAN) to set up a demo meter reference.</p>
-        <div class="kw-meter-demo"><strong>Prototype mode</strong><p>No Meralco connection or identity verification. Use fictional details only. Only the label and last four digits are saved for this browser session.</p><button type="button" class="kw-meter-button" data-kw-meter-sample>Use sample details</button></div>
-        <form data-kw-meter-form novalidate autocomplete="off">
+
+        <div class="kw-meter-demo">
+            <strong>Prototype mode</strong>
+            <p>No Meralco connection or identity verification. Use fictional details only. Only the label and last four digits are saved for this browser session.</p>
+            <button type="button" class="kw-meter-button" data-kw-meter-sample>Use sample details</button>
+        </div>
+
+        <form asp-controller="MeralcoAccounts" asp-action="CreateDemoAccount" method="post" data-kw-meter-form novalidate autocomplete="off">
+            @Html.AntiForgeryToken()
+
             <div class="kw-meter-energy" data-kw-energy data-ready="false" data-stage="can">
                 <div class="kw-meter-energy-top">
                     <div class="kw-meter-reactor" aria-hidden="true">
@@ -31,7 +54,9 @@
                     </div>
                     <span class="kw-meter-energy-count" data-kw-energy-count aria-hidden="true">0/2</span>
                 </div>
+
                 <div class="kw-meter-charge-label"><span>CAN digit count</span><span data-kw-charge-count>0 / 10 digits</span></div>
+
                 <div class="kw-meter-charge" aria-hidden="true">
                     <div class="kw-meter-bolt" data-charge="0" data-kw-bolt>
                         <div class="kw-meter-bolt-art">
@@ -69,36 +94,53 @@
                         <span>9–10</span>
                     </div>
                 </div>
+
                 <div class="kw-meter-lightning-bar" data-kw-lightning-bar role="progressbar" aria-label="CAN entry progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 of 10 digits entered">
                     <svg viewBox="0 0 320 48" class="kw-meter-lightning-base" aria-hidden="true"><path d="M5 28 20 13 154 13 174 3 168 18 315 18 300 33 164 33 145 45 151 28Z"/></svg>
                     <svg viewBox="0 0 320 48" class="kw-meter-lightning-fill" aria-hidden="true"><defs><linearGradient id="kw-meter-lightning-gradient"><stop offset="0%" stop-color="#ef761d"/><stop offset="100%" stop-color="#ffc36d"/></linearGradient></defs><path d="M5 28 20 13 154 13 174 3 168 18 315 18 300 33 164 33 145 45 151 28Z" fill="url(#kw-meter-lightning-gradient)"/></svg>
                 </div>
+
                 <div class="kw-meter-charge-summary"><span>Energy charge</span><strong data-kw-charge-percent>0%</strong></div>
+
                 <div class="kw-meter-steps" aria-hidden="true">
                     <span data-kw-step="can">01 · CAN format</span><span data-kw-step="name">02 · Sample name</span>
                 </div>
+
                 <span class="kw-meter-sr-only" role="status" data-kw-energy-live></span>
             </div>
+
             <div class="kw-meter-field" data-kw-field="can">
                 <label for="kw-meter-can">Meralco Account Number (CAN)</label>
                 <input id="kw-meter-can" name="can" type="text" inputmode="numeric" maxlength="14" placeholder="e.g., 0102-3948-22" aria-describedby="kw-meter-can-hint kw-meter-can-error" required autofocus />
                 <small id="kw-meter-can-hint">10 digits; spaces and hyphens are accepted. Leading zeros are preserved.</small>
                 <small id="kw-meter-can-error" class="kw-meter-error" hidden></small>
             </div>
+
             <div class="kw-meter-field" data-kw-field="label">
                 <label for="kw-meter-label">Account Label <span>Optional</span></label>
                 <input id="kw-meter-label" name="label" type="text" maxlength="40" placeholder="e.g., Home, Apartment, or Shop" aria-describedby="kw-meter-label-hint" />
                 <small id="kw-meter-label-hint">Use a nickname, not an address or other personal information.</small>
             </div>
+
             <div class="kw-meter-field" data-kw-field="name">
                 <label for="kw-meter-name">Registered Account Name (sample)</label>
                 <input id="kw-meter-name" name="accountName" type="text" maxlength="100" placeholder="e.g., Sample Household" aria-describedby="kw-meter-name-hint kw-meter-name-error" required />
                 <small id="kw-meter-name-hint">For demo validation only; this name is not stored.</small>
                 <small id="kw-meter-name-error" class="kw-meter-error" hidden></small>
             </div>
+
             <label class="kw-meter-test" data-kw-meter-test hidden><input type="checkbox" name="sampleError" /> Simulate a sample connection error</label>
             <p class="kw-meter-error" data-kw-meter-form-error role="alert" hidden></p>
-            <div class="kw-meter-modal-actions"><button type="button" class="kw-meter-button" data-kw-meter-close>Cancel</button><button type="submit" class="kw-meter-button kw-meter-primary"><span data-kw-meter-submit-text>Save demo account</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+
+            <div class="kw-meter-modal-actions">
+                <button type="button" class="kw-meter-button" data-kw-meter-close>Cancel</button>
+                <button type="submit" class="kw-meter-button kw-meter-primary">
+                    <span data-kw-meter-submit-text>Save demo account</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14m-6-6 6 6-6 6"/>
+                    </svg>
+                </button>
+            </div>
         </form>
     </dialog>
 </section>

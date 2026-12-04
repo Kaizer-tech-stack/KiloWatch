@@ -1,4 +1,3 @@
-/* Local, fictional meter references only. No network requests or credentials. */
 (() => {
   "use strict";
   const root = document.querySelector("[data-kw-meter]");
@@ -111,7 +110,6 @@
     formError.hidden = true;
     formError.textContent = "";
   }
-  // Visual feedback reflects input completeness only, never utility verification.
   const energy = find("[data-kw-energy]");
   const bolts = [...energy.querySelectorAll("[data-kw-bolt]")];
   const lightningBar = find("[data-kw-lightning-bar]");
@@ -188,7 +186,6 @@
     can.focus();
   }
   find("[data-kw-meter-open]").addEventListener("click", open);
-  // Optional hook for the disconnected-state CTA; safe if not installed.
   document
     .querySelectorAll("[data-kw-open-meter-dialog]")
     .forEach((b) => b.addEventListener("click", open));
@@ -213,7 +210,7 @@
     new URLSearchParams(location.search).get("linkAccountDemo") !== "1";
   for (const input of [can, name])
     input.addEventListener("input", () => fieldError(input, ""));
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearErrors();
     const digits = can.value.replace(/[\s-]/g, "");
@@ -240,20 +237,45 @@
       formError.hidden = false;
       return;
     }
-    const nickname = label.value.trim() || `Meter ${records.length + 1}`;
-    const r = {
-      id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`,
-      label: nickname,
-      last4: digits.slice(-4),
-    };
-    records.push(r);
-    active = r.id;
-    save();
-    render();
-    dialog.close();
-    announce(
-      `${r.label} saved as a demo reference. No live readings are connected.`,
-    );
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      const token = form.querySelector('input[name="__RequestVerificationToken"]')?.value;
+      const actionUrl = form.getAttribute("action") || "/MeralcoAccounts/CreateDemoAccount";
+
+      const response = await fetch(actionUrl, {
+        method: "POST",
+        headers: token ? { RequestVerificationToken: token } : {},
+        body: formData,
+      });
+
+      if (!response.ok) {
+        formError.textContent = "Could not save account to the server.";
+        formError.hidden = false;
+        if (submitBtn) submitBtn.disabled = false;
+        return;
+      }
+
+      const nickname = label.value.trim() || `Meter ${records.length + 1}`;
+      const r = {
+        id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`,
+        label: nickname,
+        last4: digits.slice(-4),
+      };
+      records.push(r);
+      active = r.id;
+      save();
+      render();
+      dialog.close();
+      window.location.reload();
+    } catch {
+      formError.textContent = "Network error while saving account.";
+      formError.hidden = false;
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
   updateEnergy("can");
   render();
