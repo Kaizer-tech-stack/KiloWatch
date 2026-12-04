@@ -1,0 +1,96 @@
+﻿@model KiloWatch.Models.ViewModels.BudgetAlertViewModel
+@{
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    string Width(decimal? p) => Math.Min(p ?? 0, 100m).ToString("0.#", inv);
+}
+
+<style>
+    .budget-page { color: #e2e8f0; }
+    .budget-page .kt-card-title { color: #ffffff; }
+    .budget-page .dashboard-card-subtitle { color: #94a3b8; }
+    .budget-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0; }
+    .budget-form label { display: block; color: #94a3b8; font-size: .85rem; margin-bottom: 6px; }
+    .budget-form input { width: 100%; background: #0f172a; color: #e2e8f0; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 8px 10px; }
+    .budget-form small { color: #94a3b8; }
+    .budget-save { background: #fb923c; color: #0f172a; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    .budget-msg { margin: 8px 0; }
+    .budget-msg.ok { color: #4ade80; }
+    .budget-msg.error { color: #f87171; }
+    .budget-meter { margin-top: 20px; }
+    .budget-meter-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .budget-track { height: 10px; border-radius: 6px; background: #334155; overflow: hidden; }
+    .budget-fill { height: 100%; background: #22c55e; }
+    .budget-fill.warning { background: #f59e0b; }
+    .budget-fill.exceeded { background: #ef4444; }
+</style>
+
+<section class="dashboard">
+    <article class="kt-card budget-page">
+        <div class="kt-card-header">
+            <div>
+                <h2 class="kt-card-title">Usage & Budget Alerts</h2>
+                <p class="dashboard-card-subtitle">@Model.AccountLabel · @Model.MonthLabel</p>
+            </div>
+        </div>
+
+        @if (TempData["BudgetSaved"] is string saved)
+        {
+            <p class="budget-msg ok">@saved</p>
+        }
+        @if (TempData["BudgetError"] is string error)
+        {
+            <p class="budget-msg error">@error</p>
+        }
+
+        @if (!Model.HasAccount)
+        {
+            <p>No account yet.</p>
+        }
+        else
+        {
+            @await Html.PartialAsync("_UsageAlerts", Model)
+
+            <form asp-controller="Budget" asp-action="Save" asp-route-accountId="@Model.AccountId" method="post">
+                <div class="budget-form">
+                    <div>
+                        <label for="MonthlyBudgetPesos">Monthly budget (₱)</label>
+                        <input type="number" id="MonthlyBudgetPesos" name="MonthlyBudgetPesos" min="1" step="0.01"
+                               value="@Model.SavedBudgetPesos?.ToString("0.##", inv)" placeholder="6000" />
+                        <small>Leave empty to use the default of ₱6,000.</small>
+                    </div>
+                    <div>
+                        <label for="MonthlyLimitKwh">Monthly kWh limit</label>
+                        <input type="number" id="MonthlyLimitKwh" name="MonthlyLimitKwh" min="1" step="0.1"
+                               value="@Model.MonthlyLimitKwh?.ToString("0.#", inv)" placeholder="e.g. 400" />
+                        <small>Leave empty for no kWh alerts.</small>
+                    </div>
+                </div>
+                <button type="submit" class="budget-save">Save limits</button>
+            </form>
+
+            @if (Model.HasData)
+            {
+                var budgetLevel = Model.BudgetPercent >= 100 ? "exceeded" : Model.BudgetPercent >= 80 ? "warning" : "";
+                <div class="budget-meter">
+                    <div class="budget-meter-row">
+                        <span>Budget: ₱@Model.UsedPesos.ToString("N2") of ₱@Model.MonthlyBudgetPesos.ToString("N2")@(Model.IsDefaultBudget ? " (default)" : "")</span>
+                        <strong>@Model.BudgetPercent.ToString("0.#")%</strong>
+                    </div>
+                    <div class="budget-track"><div class="budget-fill @budgetLevel" style="width: @Width(Model.BudgetPercent)%"></div></div>
+                </div>
+
+                @if (Model.KwhPercent.HasValue)
+                {
+                    var kwhLevel = Model.KwhPercent >= 100 ? "exceeded" : Model.KwhPercent >= 80 ? "warning" : "";
+                    <div class="budget-meter">
+                        <div class="budget-meter-row">
+                            <span>Energy: @Model.UsedKwh.ToString("N1") kWh of @Model.MonthlyLimitKwh?.ToString("N1") kWh</span>
+                            <strong>@Model.KwhPercent.Value.ToString("0.#")%</strong>
+                        </div>
+                        <div class="budget-track"><div class="budget-fill @kwhLevel" style="width: @Width(Model.KwhPercent)%"></div></div>
+                    </div>
+                }
+            }
+        }
+    </article>
+</section>
