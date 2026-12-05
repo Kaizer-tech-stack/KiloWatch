@@ -977,3 +977,80 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   ADD / EDIT MODAL ADDITIONS
+   (presets, live cost preview, form error)
+   Paste this at the BOTTOM of appliance.css
+========================================= */
+
+.appliance-field-wide {
+    grid-column: 1 / -1;
+}
+
+.appliance-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.appliance-preview {
+    margin: 18px 0 4px;
+    padding: 14px 16px;
+    text-align: left;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.appliance-preview-empty {
+    margin: 0;
+    color: var(--color-slate);
+    font-size: 11px;
+}
+
+.appliance-preview-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+    .appliance-preview-values[hidden] {
+        display: none;
+    }
+
+    .appliance-preview-values dt {
+        color: var(--color-slate);
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .appliance-preview-values dd {
+        margin: 3px 0 0;
+        color: var(--color-navy);
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+.appliance-preview-cost dd {
+    color: var(--color-primary-dark);
+    font-size: 15px;
+}
+
+.appliance-form-error {
+    margin: 12px 0 0;
+    color: var(--color-danger);
+    font-size: 11px;
+    text-align: left;
+}
+
+    .appliance-form-error[hidden] {
+        display: none;
+    }
+
+@media (max-width: 520px) {
+    .appliance-preview-values {
+        grid-template-columns: 1fr;
+    }
+}
