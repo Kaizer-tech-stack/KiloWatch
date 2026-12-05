@@ -1,0 +1,40 @@
+<article class="kt-card consumption-card kw-consumption" data-consumption-chart>
+    <div class="kt-card-header kw-consumption-header">
+        <div>
+            <h2 class="kt-card-title">Electricity Consumption</h2>
+            <p class="dashboard-card-subtitle">Understand your household's energy usage.</p>
+        </div>
+        <div class="kw-chart-period" role="group" aria-label="Consumption period">
+            <button type="button" data-period="daily" aria-pressed="true">Daily</button>
+            <button type="button" data-period="weekly" aria-pressed="false">Weekly</button>
+            <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+        </div>
+    </div>
+    <div class="kw-chart-summary">
+        <div>
+            <p class="kw-chart-label" data-chart-period-label>Last 7 days · Sample data</p>
+            <div class="kw-chart-total"><strong data-chart-total>78.6</strong><span>kWh</span></div>
+            <p class="kw-chart-change" data-chart-change aria-live="polite">Comparison loading…</p>
+        </div>
+        <div class="kw-chart-average"><span data-chart-average-label>Daily average</span><strong data-chart-average>11.2 kWh</strong></div>
+    </div>
+    <div class="kw-chart-toolbar">
+        <div class="kw-chart-legend"><span><i></i>Current</span><span data-comparison-legend><i></i>Previous</span></div>
+        <label class="kw-chart-compare"><input type="checkbox" data-chart-compare checked /> Compare</label>
+    </div>
+    <div class="kw-chart-area">
+        <div class="kw-chart-axis" data-chart-axis aria-hidden="true"></div>
+        <div class="kw-chart-plot" data-chart-plot role="group" aria-label="Energy consumption bars"></div>
+    </div>
+    <div class="kw-chart-detail" data-chart-detail aria-live="polite">Select or focus a bar to see its usage.</div>
+    <details class="kw-chart-data" hidden data-chart-data-view>
+        <summary>View consumption data</summary>
+        <div class="kw-chart-table-wrap">
+            <table aria-label="Electricity consumption in kilowatt-hours">
+                <thead><tr><th scope="col">Period</th><th scope="col">Current (kWh)</th><th scope="col" data-chart-previous-heading>Previous (kWh)</th></tr></thead>
+                <tbody data-chart-table></tbody>
+            </table>
+        </div>
+    </details>
+    <noscript><p class="dashboard-card-subtitle">Daily usage (kWh): Mon 9.2, Tue 11.5, Wed 10.1, Thu 13.8, Fri 12.4, Sat 11.0, Sun 10.6.</p></noscript>
+</article>

@@ -1,45 +1,54 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
 
 @{
     ViewData["Title"] = "Overview";
 }
 
-<section class="dashboard">
 
-    <div class="dashboard-welcome">
+<section class="dashboard" data-dashboard-root>
+    @await Html.PartialAsync("_DashboardWelcome")
+    @await Html.PartialAsync("_DashboardContext")
+    @await Html.PartialAsync("_DashboardStates")
 
-        <div>
-            <span class="dashboard-eyebrow">
-                YOUR ENERGY AT A GLANCE
-            </span>
 
-            <h1>Welcome back, Juan!</h1>
-
-            <p>
-                Here's your household energy overview
-                and consumption forecast.
-            </p>
+    <div class="kw-dashboard-content" data-dashboard-content tabindex="-1">
+        <div class="dashboard-notice">
+            <span aria-hidden="true"><i data-lucide="info"></i></span>
+            <p>You're viewing sample data for demonstration.
+                Actual consumption will appear once your account is connected.</p>
         </div>
 
-        <div class="dashboard-date">
-            <span>ACCOUNT OVERVIEW</span>
-            <strong>Household Account</strong>
-            <small>Electricity Monitoring</small>
+        @await Html.PartialAsync("_DashboardStats")
+        <div class="dashboard-main-grid">
+            @await Html.PartialAsync("_ConsumptionChart")
+            @await Html.PartialAsync("_BillOverview",Model.Billing)
         </div>
-
+        @await Html.PartialAsync("_EnergyInsight")
+        @await Html.PartialAsync("_DashboardQuickAction")
+        
     </div>
-
-    <div class="dashboard-placeholder">
-
-        <div class="placeholder-icon">⚡</div>
-
-        <h2>Your energy dashboard starts here.</h2>
-
-        <p>
-            Monitor your electricity consumption,
-            track your estimated bills, and understand
-            your household energy usage.
-        </p>
-
-    </div>
-
 </section>
+
+@section Scripts {
+    <script src="~/js/dashboard-data.js" asp-append-version="true"></script>
+        @if (Model.MonthComparison.HasData)
+    {
+        <script>
+            window.KiloWatchDashboardData.consumption.monthly = {
+                labels: @Json.Serialize(Model.MonthComparison.Labels),
+                current: @Json.Serialize(Model.MonthComparison.Current),
+                previous: @Json.Serialize(Model.MonthComparison.Previous),
+                period: "@Model.MonthComparison.CurrentLabel vs @Model.MonthComparison.PreviousLabel",
+                average: "Daily average",
+                isSample: false
+            };
+        </script>
+    }
+    <script src="~/js/dashboard-chart.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-insight.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-states.js" asp-append-version="true"></script>
+    <script src="~/js/electricity-accounts.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-context.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-energy-score.js" asp-append-version="true"></script>
+    
+}

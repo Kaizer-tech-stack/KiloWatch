@@ -1,0 +1,606 @@
+/* KiloWatch Dashboard Enhancement v2 / Phase 1. Scoped to new components. */
+.kw-context {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 24px);
+  margin: 0 0 20px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.kw-context * {
+  box-sizing: border-box;
+}
+.kw-context-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.kw-context-kicker {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+.kw-context h2:where(:not([data-kw-meter] *)) {
+  color: var(--color-text-primary);
+
+  font:
+    700 1.15rem/1.4 Manrope,
+    Inter,
+    sans-serif;
+
+  margin: 0;
+}
+.kw-context p:where(:not([data-kw-meter] *)) {
+  color: var(--color-text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.kw-context-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.kw-context-account,
+.kw-context-source {
+  padding: 14px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  min-width: 0;
+}
+.kw-context-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.kw-context-fields {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.kw-context-fields label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.kw-context-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  padding: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font:
+    600 0.9rem/1.4 Inter,
+    sans-serif;
+}
+.kw-context-icon,
+.kw-quick-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+/* Dashboard icons only — exclude account dialog graphics */
+.kw-context svg:where(:not(.kw-meter-dialog *)) {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.kw-context-icon svg,
+.kw-quick-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.kw-context-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 13px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  font:
+    600 0.82rem/1.3 Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.kw-context-primary {
+  background: #b84b05;
+  border-color: #b84b05;
+  color: #fff;
+}
+.kw-context-button:hover {
+  background: var(--color-surface-hover);
+}
+.kw-context-primary:hover {
+  background: #a33d03;
+  color: #fff;
+}
+.kw-context-source-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--color-text-primary);
+}
+.kw-context-tag {
+  margin-left: auto;
+  padding: 4px 8px;
+  font-size: 0.71rem;
+  border-radius: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+.kw-context-source dl {
+  margin: 10px 0 0;
+}
+.kw-context-source dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0;
+  font-size: 0.77rem;
+}
+.kw-context-source dt {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+.kw-context-source dd {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.kw-context-status:empty {
+  display: none;
+}
+.kw-context :is(a, button, select):focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
+.kw-context button:disabled,
+.kw-context select:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+/* =========================================================
+   KILOWATCH â€” QUICK ACTIONS 2.0 / ENERGY MOTION
+   All effects scoped to this component. No shared theme overrides.
+========================================================= */
+.kw-quick-actions .kw-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.kw-quick-actions .kw-quick-action {
+  --kw-qa-accent: #b45309;
+  --kw-qa-delay: 0ms;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 0;
+  min-height: 136px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface-soft);
+  color: var(--color-text-primary);
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+.kw-quick-actions .kw-quick-action[data-tone="green"] {
+  --kw-qa-accent: #167647;
+}
+.kw-quick-actions .kw-quick-action[data-tone="blue"] {
+  --kw-qa-accent: #245fbd;
+}
+.kw-quick-actions .kw-quick-action[data-tone="amber"] {
+  --kw-qa-accent: #a16207;
+}
+.kw-quick-actions .kw-quick-action[data-tone="solar"] {
+  --kw-qa-accent: #b45309;
+}
+.kw-quick-actions .kw-quick-action[data-tone="purple"] {
+  --kw-qa-accent: #7442be;
+}
+html[data-theme="dark"] .kw-quick-actions .kw-quick-action {
+  --kw-qa-accent: #ff9b45;
+}
+html[data-theme="dark"] .kw-quick-actions .kw-quick-action[data-tone="green"] {
+  --kw-qa-accent: #4ade80;
+}
+html[data-theme="dark"] .kw-quick-actions .kw-quick-action[data-tone="blue"] {
+  --kw-qa-accent: #70a7ff;
+}
+html[data-theme="dark"] .kw-quick-actions .kw-quick-action[data-tone="amber"] {
+  --kw-qa-accent: #fbbf24;
+}
+html[data-theme="dark"] .kw-quick-actions .kw-quick-action[data-tone="solar"] {
+  --kw-qa-accent: #ffbd70;
+}
+html[data-theme="dark"] .kw-quick-actions .kw-quick-action[data-tone="purple"] {
+  --kw-qa-accent: #c4b5fd;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .kw-quick-actions .kw-quick-action {
+    --kw-qa-accent: #ff9b45;
+  }
+  html[data-theme="system"]
+    .kw-quick-actions
+    .kw-quick-action[data-tone="green"] {
+    --kw-qa-accent: #4ade80;
+  }
+  html[data-theme="system"]
+    .kw-quick-actions
+    .kw-quick-action[data-tone="blue"] {
+    --kw-qa-accent: #70a7ff;
+  }
+  html[data-theme="system"]
+    .kw-quick-actions
+    .kw-quick-action[data-tone="amber"] {
+    --kw-qa-accent: #fbbf24;
+  }
+  html[data-theme="system"]
+    .kw-quick-actions
+    .kw-quick-action[data-tone="solar"] {
+    --kw-qa-accent: #ffbd70;
+  }
+  html[data-theme="system"]
+    .kw-quick-actions
+    .kw-quick-action[data-tone="purple"] {
+    --kw-qa-accent: #c4b5fd;
+  }
+}
+.kw-quick-actions .kw-quick-action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 10% 0%,
+    color-mix(in srgb, var(--kw-qa-accent) 14%, transparent),
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+.kw-quick-actions .kw-quick-icon {
+  width: 45px;
+  height: 45px;
+  flex: 0 0 45px;
+  border-radius: 12px;
+  color: var(--kw-qa-accent);
+  background: var(--color-primary-soft);
+  background: color-mix(in srgb, var(--kw-qa-accent) 12%, var(--color-surface));
+  transition:
+    box-shadow 280ms ease,
+    background-color 280ms ease;
+}
+.kw-quick-actions .kw-quick-icon svg {
+  width: 25px;
+  height: 25px;
+  overflow: visible;
+  transform-origin: center;
+}
+.kw-quick-actions .kw-quick-copy {
+  min-width: 0;
+  width: 100%;
+}
+.kw-quick-actions .kw-quick-copy strong,
+.kw-quick-actions .kw-quick-copy small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.kw-quick-actions .kw-quick-copy strong {
+  color: var(--color-text-primary);
+  font-size: 0.87rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.kw-quick-actions .kw-quick-copy small {
+  color: var(--color-text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.kw-quick-actions .kw-quick-arrow {
+  position: absolute;
+  right: 16px;
+  top: 17px;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-secondary);
+  transition:
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+/* Interaction: keyboard gets the same feedback as a pointer; touch gets press feedback. */
+.kw-quick-actions .kw-quick-action:not(:disabled):focus-visible {
+  outline: 2px solid var(--kw-qa-accent);
+  outline-offset: 3px;
+  border-color: var(--kw-qa-accent);
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.kw-quick-actions .kw-quick-action:not(:disabled):focus-visible::before {
+  opacity: 1;
+}
+.kw-quick-actions .kw-quick-action:not(:disabled):focus-visible .kw-quick-icon {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--kw-qa-accent) 25%, transparent);
+}
+.kw-quick-actions
+  .kw-quick-action:not(:disabled):focus-visible
+  .kw-quick-arrow {
+  color: var(--kw-qa-accent);
+  transform: translate(3px, -3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kw-quick-actions .kw-quick-action:not(:disabled):hover {
+    transform: translateY(-4px);
+    border-color: var(--kw-qa-accent);
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    box-shadow: var(--shadow-card-hover);
+  }
+  .kw-quick-actions .kw-quick-action:not(:disabled):hover::before {
+    opacity: 1;
+  }
+  .kw-quick-actions .kw-quick-action:not(:disabled):hover .kw-quick-icon {
+    box-shadow: 0 0 18px
+      color-mix(in srgb, var(--kw-qa-accent) 25%, transparent);
+  }
+  .kw-quick-actions .kw-quick-action:not(:disabled):hover .kw-quick-arrow {
+    transform: translate(3px, -3px);
+    color: var(--kw-qa-accent);
+  }
+}
+.kw-quick-actions .kw-quick-action:not(:disabled):active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* One-time entrance starts when this section enters the viewport. No hidden-by-default content. */
+.kw-quick-actions .kw-quick-action:nth-child(2) {
+  --kw-qa-delay: 65ms;
+}
+.kw-quick-actions .kw-quick-action:nth-child(3) {
+  --kw-qa-delay: 130ms;
+}
+.kw-quick-actions .kw-quick-action:nth-child(4) {
+  --kw-qa-delay: 195ms;
+}
+.kw-quick-actions .kw-quick-action:nth-child(5) {
+  --kw-qa-delay: 260ms;
+}
+.kw-quick-actions .kw-quick-action:nth-child(6) {
+  --kw-qa-delay: 325ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kw-quick-actions .kw-quick-grid[data-kw-entrance="play"] .kw-quick-action {
+    animation: kwQuickEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1)
+      var(--kw-qa-delay) backwards;
+  }
+  /* Never hide a keyboard-focused control during the entrance. */
+  .kw-quick-actions
+    .kw-quick-grid[data-kw-entrance="play"]
+    .kw-quick-action:focus {
+    animation: none;
+  }
+  .kw-quick-actions
+    .kw-quick-action[data-motion="plug"]:not(:disabled):focus-visible
+    .kw-quick-icon
+    svg {
+    animation: kwQuickPlug 0.7s ease-in-out 2 alternate;
+  }
+  .kw-quick-actions
+    .kw-quick-action[data-motion="calculator"]:not(:disabled):focus-visible
+    .kw-quick-icon
+    svg {
+    animation: kwQuickCalculate 0.7s ease-in-out 2 alternate;
+  }
+  .kw-quick-actions
+    .kw-quick-action[data-motion="wave"]:not(:disabled):focus-visible
+    .kw-quick-icon
+    path {
+    stroke-dasharray: 100;
+    animation: kwQuickSignal 1.2s ease-out 1;
+  }
+  .kw-quick-actions
+    .kw-quick-action[data-motion="alert"]:not(:disabled):focus-visible
+    .kw-quick-icon
+    svg {
+    animation: kwQuickAlert 1.1s ease-in-out 2;
+  }
+  .kw-quick-actions
+    .kw-quick-action[data-motion="sun"]:not(:disabled):focus-visible
+    .kw-quick-icon
+    svg {
+    animation: kwQuickSun 2.6s linear 1;
+  }
+  .kw-quick-actions
+    .kw-quick-action[data-motion="link"]:not(:disabled):focus-visible
+    .kw-quick-icon
+    svg {
+    animation: kwQuickLink 0.75s ease-in-out 2 alternate;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .kw-quick-actions
+      .kw-quick-action[data-motion="plug"]:not(:disabled):hover
+      .kw-quick-icon
+      svg {
+      animation: kwQuickPlug 0.7s ease-in-out 2 alternate;
+    }
+    .kw-quick-actions
+      .kw-quick-action[data-motion="calculator"]:not(:disabled):hover
+      .kw-quick-icon
+      svg {
+      animation: kwQuickCalculate 0.7s ease-in-out 2 alternate;
+    }
+    .kw-quick-actions
+      .kw-quick-action[data-motion="wave"]:not(:disabled):hover
+      .kw-quick-icon
+      path {
+      stroke-dasharray: 100;
+      animation: kwQuickSignal 1.2s ease-out 1;
+    }
+    .kw-quick-actions
+      .kw-quick-action[data-motion="alert"]:not(:disabled):hover
+      .kw-quick-icon
+      svg {
+      animation: kwQuickAlert 1.1s ease-in-out 2;
+    }
+    .kw-quick-actions
+      .kw-quick-action[data-motion="sun"]:not(:disabled):hover
+      .kw-quick-icon
+      svg {
+      animation: kwQuickSun 2.6s linear 1;
+    }
+    .kw-quick-actions
+      .kw-quick-action[data-motion="link"]:not(:disabled):hover
+      .kw-quick-icon
+      svg {
+      animation: kwQuickLink 0.75s ease-in-out 2 alternate;
+    }
+  }
+}
+@keyframes kwQuickEnter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes kwQuickPlug {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes kwQuickCalculate {
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes kwQuickSignal {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes kwQuickAlert {
+  50% {
+    transform: scale(1.12);
+  }
+}
+@keyframes kwQuickSun {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes kwQuickLink {
+  to {
+    transform: rotate(-12deg) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-quick-actions .kw-quick-action,
+  .kw-quick-actions .kw-quick-action::before,
+  .kw-quick-actions .kw-quick-action * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .kw-quick-actions
+    .kw-quick-action:not(:disabled):is(:hover, :focus-visible, :active),
+  .kw-quick-actions
+    .kw-quick-action:not(:disabled):is(:hover, :focus-visible)
+    .kw-quick-arrow {
+    transform: none;
+  }
+}
+@media (max-width: 1100px) {
+  .kw-context-grid {
+    grid-template-columns: 1fr;
+  }
+  .kw-quick-actions .kw-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .kw-quick-actions .kw-quick-grid {
+    grid-template-columns: 1fr;
+  }
+  .kw-context-account {
+    align-items: flex-start;
+  }
+  .kw-context-account .kw-context-primary {
+    width: 100%;
+  }
+  .kw-context-header .kw-context-button {
+    width: 100%;
+  }
+}
+
+/* Respect actual card width when the sidebar reduces the available space. */
+@supports (container-type: inline-size) {
+  .kw-quick-actions {
+    container-type: inline-size;
+    container-name: kw-quick;
+  }
+  @container kw-quick (max-width:680px) {
+    .kw-quick-actions .kw-quick-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container kw-quick (max-width:400px) {
+    .kw-quick-actions .kw-quick-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

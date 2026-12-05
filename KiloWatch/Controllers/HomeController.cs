@@ -9,7 +9,14 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        return RedirectToAction("Index", "Dashboard");
+        ViewData["Title"] = "Welcome to KiloWatch";
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return RedirectToAction("Index", "Dashboard");
+        }
+
+        
+        return View();
     }
 
     public IActionResult Privacy()

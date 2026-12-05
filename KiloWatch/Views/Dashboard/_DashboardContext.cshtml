@@ -1,0 +1,56 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
+
+<section class="kw-context" data-kw-dashboard-context aria-labelledby="kw-context-title">
+    <div class="kw-context-header">
+        <div>
+            <span class="kw-context-kicker">HOUSEHOLD / ENERGY PROFILE</span>
+            <h2 id="kw-context-title">Your electricity account</h2>
+            <p>Choose the household reference you want to manage.</p>
+        </div>
+    </div>
+    <div class="kw-context-grid">
+        <div class="kw-context-account">
+            <div class="kw-context-icon" aria-hidden="true"><i data-lucide="house"></i></div>
+            <div class="kw-context-fields">
+                <label for="kw-context-select">Active electricity account</label>
+                <select id="kw-context-select"
+                        data-kw-account-select
+                    @(Model.MeralcoAccounts.Count > 0 ? null : "disabled")>
+                    @if (Model.MeralcoAccounts.Count == 0)
+                    {
+                        <option value="">No demo account selected</option>
+                    }
+                    else
+                    {
+                        @foreach (var acct in Model.MeralcoAccounts)
+                        {
+                            var can = acct.AccountNumber ?? string.Empty;
+                            var last4 = can.Length >= 4
+                                ? can.Substring(can.Length - 4)
+                                : can;
+
+                            <option value="@acct.MeralcoAccountId"
+                                    data-can="@can"
+                                    data-last4="@last4">
+                                @acct.AccountLabel (••••••@last4)
+                            </option>
+                        }
+                    }
+                </select>
+                <p data-kw-account-detail>Link a fictional account to get started.</p>
+            </div>
+        </div>
+        <div class="kw-context-source">
+            <div class="kw-context-source-title"><i data-lucide="database" aria-hidden="true"></i><strong>Data source</strong><span class="kw-context-tag">Sample data</span></div>
+            <dl>
+                <div><dt>Last utility reading</dt><dd>Not available</dd></div>
+                <div><dt>Page opened (local time)</dt><dd><time data-kw-page-opened>—</time></dd></div>
+                <div><dt>Browser connection</dt><dd data-kw-connectivity>Checking…</dd></div>
+            </dl>
+            <p>These are demonstration readings, not live or account-specific utility data.</p>
+        </div>
+    </div>
+    @await Html.PartialAsync("_ElectricityAccounts", Model)
+    <p class="kw-context-status" data-kw-context-status role="status"></p>
+    <noscript><p>Enable JavaScript to switch demo accounts.</p></noscript>
+</section>

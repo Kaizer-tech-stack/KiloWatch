@@ -1,0 +1,64 @@
+@await Html.PartialAsync("_DashboardEnergyScore")
+<section class="dashboard-insights kw-insights" data-energy-insights aria-labelledby="kw-insights-heading">
+    <div class="dashboard-section-heading kw-insights-heading">
+        <div>
+            <h2 id="kw-insights-heading">Energy Insights</h2>
+            <p>Understand your usage. Make smarter energy decisions.</p>
+        </div>
+        <span class="kw-insights-source">Sample data</span>
+    </div>
+    <div class="dashboard-insight-grid kw-insights-grid">
+        <article class="kt-card kw-insight-card kw-insight-peak">
+            <span class="kw-insight-icon"><i data-lucide="zap" aria-hidden="true"></i></span>
+            <h3>Peak consumption</h3>
+            <strong class="kw-insight-value" data-insight="peak">—</strong>
+            <p class="kw-insight-status" data-insight="peak-day">Last 7 days</p>
+            <p data-insight="peak-description">Highest daily usage in the sample period.</p>
+            <div class="kw-insight-action">
+                <p data-insight="peak-action">Review your daily consumption history.</p>
+                <a asp-controller="Usage" asp-action="Index">View usage <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </article>
+        <article class="kt-card kw-insight-card kw-insight-trend">
+            <span class="kw-insight-icon"><i data-lucide="activity" aria-hidden="true"></i></span>
+            <h3>Consumption trend</h3>
+            <strong class="kw-insight-value" data-insight="trend">—</strong>
+            <p class="kw-insight-status" data-insight="trend-status">Previous 7 days comparison</p>
+            <p data-insight="trend-description">Comparison of two seven-day sample periods.</p>
+            <div class="kw-insight-action">
+                <p data-insight="trend-action">Review your energy habits.</p>
+                <a asp-controller="Usage" asp-action="Index">Explore consumption <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </article>
+        <article class="kt-card kw-insight-card kw-insight-budget">
+            <span class="kw-insight-icon"><i data-lucide="wallet" aria-hidden="true"></i></span>
+            <h3>Monthly budget outlook</h3>
+            <strong class="kw-insight-value" data-insight="budget">—</strong>
+            <p class="kw-insight-status" data-insight="budget-status">Projected budget headroom</p>
+            <div class="kw-insight-track" role="progressbar" aria-label="Projected monthly budget utilization" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-insight-track><span></span></div>
+            <p data-insight="budget-percent">Monthly projection</p>
+            <div class="kw-insight-action">
+                <p data-insight="budget-action">Compare the projected bill with your budget.</p>
+                <a asp-controller="Billing" asp-action="Index">View billing <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </article>
+        <article class="kt-card kw-insight-card kw-insight-savings">
+            <span class="kw-insight-icon"><i data-lucide="leaf" aria-hidden="true"></i></span>
+            <h3>Potential savings</h3>
+            <strong class="kw-insight-value" data-insight="savings" aria-live="polite">—</strong>
+            <label class="kw-insight-status" for="kw-insight-reduction">Consumption reduction scenario</label>
+            <select id="kw-insight-reduction" data-insight-reduction>
+                <option value="5">5% reduction</option>
+                <option value="10" selected>10% reduction</option>
+                <option value="15">15% reduction</option>
+            </select>
+            <p data-insight="savings-detail">Estimate based on sample consumption and rate.</p>
+            <div class="kw-insight-action">
+                <p>Review high-consumption appliances and avoid unnecessary use.</p>
+                <a asp-controller="Appliance" asp-action="Index">Open Appliance Audit <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </article>
+    </div>
+    <p class="kw-insights-note"><i data-lucide="info" aria-hidden="true"></i><span>Insights use demonstration data. Savings scenarios are illustrative, not guaranteed reductions in your actual bill.</span></p>
+    <noscript><p>Enable JavaScript to calculate these sample insights.</p></noscript>
+</section>

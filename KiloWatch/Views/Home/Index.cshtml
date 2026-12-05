@@ -1,43 +1,1173 @@
 ﻿
 @{
-    ViewData["Title"] = "Overview";
+    Layout = "_LandingLayout";
+    ViewData["Title"] = "KiloWatch | Smarter Household Energy Management";
 }
 
-<section class="dashboard">
+<!-- NAVIGATION -->
+<header class="kw-navbar">
+    <div class="kw-container kw-nav-inner">
 
-    <!-- WELCOME HEADER -->
-    <div class="dashboard-welcome">
-        <div>
-            <span class="dashboard-eyebrow">
-                YOUR ENERGY AT A GLANCE
+        <a asp-controller="Home" asp-action="Index" class="kw-brand">
+            <span class="kw-brand-icon">
+                <i class="bi bi-lightning-charge-fill"></i>
             </span>
+            <span>Kilo<span class="kw-brand-highlight">Watch</span></span>
+        </a>
 
-            <h1>Welcome back, Juan!</h1>
+        <nav class="kw-nav-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#solar">Solar Energy</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-            <p>
-                Here's your household energy overview
-                and consumption forecast.
-            </p>
+        <div class="kw-nav-actions">
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="kw-login-link">
+                Log In
+            </a>
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="kw-button kw-button-primary">
+                Get Started
+                <i class="bi bi-arrow-right"></i>
+            </a>
         </div>
 
-        <div class="dashboard-date">
-            <span>ACCOUNT OVERVIEW</span>
-            <strong>Household Account</strong>
-            <small>Electricity Monitoring</small>
-        </div>
+    </div>
+</header>
+
+<main>
+
+   <!-- CINEMATIC HERO SECTION -->
+<section class="kw-hero" id="home">
+
+    <!-- FULL BACKGROUND IMAGE -->
+    <div class="kw-hero-background">
+        <img src="~/images/kilowatch-solar-home.gif"
+             alt="Solar-powered modern home"
+             asp-append-version="true" />
+
+        <div class="kw-hero-overlay"></div>
     </div>
 
-    <!-- DASHBOARD PLACEHOLDER -->
-    <div class="dashboard-placeholder">
-        <div class="placeholder-icon">⚡</div>
+    <!-- HERO CONTENT -->
+    <div class="kw-container kw-hero-content">
 
-        <h2>Your energy dashboard starts here.</h2>
+        <div class="kw-hero-copy">
 
-        <p>
-            Monitor your electricity consumption,
-            track your estimated bills, and understand
-            your household energy usage.
-        </p>
+            <span class="kw-eyebrow kw-hero-eyebrow">
+                <i class="bi bi-lightning-charge-fill"></i>
+                SMARTER ENERGY LIVING
+            </span>
+
+            <h1>
+                Your energy.<br />
+                Your home.<br />
+                <span>Your control.</span>
+            </h1>
+
+            <p>
+                Get a clearer picture of your household electricity.
+                Monitor consumption, understand estimated expenses,
+                and make smarter energy decisions with KiloWatch.
+            </p>
+
+            <div class="kw-hero-actions">
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="kw-button kw-button-primary">
+
+                    Get Started
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+                <a href="#features"
+                   class="kw-button kw-button-hero-outline">
+
+                    Explore KiloWatch
+                    <i class="bi bi-arrow-down"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- HERO BOTTOM -->
+        <div class="kw-hero-bottom">
+
+            <div class="kw-hero-bottom-label">
+                <span class="kw-hero-line"></span>
+                <span>ENERGY MANAGEMENT, MADE SIMPLE</span>
+            </div>
+
+            <a href="#about" class="kw-hero-scroll">
+                SCROLL TO EXPLORE
+                <i class="bi bi-arrow-down"></i>
+            </a>
+
+        </div>
+
     </div>
 
 </section>
+
+   
+<!-- ABOUT / INTRODUCTION SECTION -->
+<section class="kw-introduction" id="about">
+    <div class="kw-container">
+
+        <div class="kw-about-layout">
+
+            <!-- LEFT: CONTENT -->
+            <div class="kw-about-content">
+
+                <span class="kw-eyebrow">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    ABOUT KILOWATCH
+                </span>
+
+                <h2>
+                    Electricity shouldn't be
+                    <span>a mystery.</span>
+                </h2>
+
+                <p class="kw-about-lead">
+                    Your home uses electricity every day.
+                    But understanding where it goes can make
+                    a meaningful difference.
+                </p>
+
+                <p>
+                    KiloWatch brings household energy information
+                    into one organized platform. Monitor consumption,
+                    review estimated expenses, explore appliance usage,
+                    and discover insights about your home's energy.
+                </p>
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="kw-about-link">
+
+                    Discover KiloWatch
+
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+                <!-- QUICK BENEFITS -->
+                <div class="kw-about-benefits">
+
+                    <div class="kw-about-benefit">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Understand usage</span>
+                    </div>
+
+                    <div class="kw-about-benefit">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Track estimated costs</span>
+                    </div>
+
+                    <div class="kw-about-benefit">
+                        <i class="bi bi-sun"></i>
+                        <span>Explore solar energy</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: VISUAL -->
+            <div class="kw-about-visual">
+
+                <div class="kw-about-image-card">
+
+                    <img src="~/images/modern-home.jpg"
+                         alt="A modern household with solar energy"
+                         asp-append-version="true" />
+
+                    <div class="kw-about-image-overlay"></div>
+
+                    <div class="kw-about-image-label">
+                        <span class="kw-about-image-label-icon">
+                            <i class="bi bi-house-fill"></i>
+                        </span>
+
+                        <div>
+                            <span>SMARTER ENERGY LIVING</span>
+                            <strong>Built around your home.</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- FLOATING ENERGY CARD -->
+                <div class="kw-about-floating-card">
+
+                    <div class="kw-about-floating-top">
+
+                        <div class="kw-about-floating-icon">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+
+                        <span>ENERGY OVERVIEW</span>
+
+                    </div>
+
+                    <h3>Know your energy.</h3>
+
+                    <p>
+                        Make household electricity easier to
+                        understand, one insight at a time.
+                    </p>
+
+                    <div class="kw-about-floating-bottom">
+
+                        <span class="kw-about-status-dot"></span>
+
+                        <span>All your energy information in one place</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- ==========================================
+     KILOWATCH FEATURES SHOWCASE
+========================================== -->
+
+<section class="kw-features-showcase" id="features">
+
+    <div class="kw-container">
+
+        <!-- Section Heading -->
+        <div class="kw-showcase-heading">
+
+            <span class="kw-eyebrow">
+                THE KILOWATCH PLATFORM
+            </span>
+
+            <h2>
+                Everything your home needs.
+                <span>One smarter platform.</span>
+            </h2>
+
+            <p>
+                Take control of your household energy with tools
+                designed to help you understand, manage, and
+                optimize your electricity consumption.
+            </p>
+
+        </div>
+
+
+        <!-- Main Showcase -->
+        <div class="kw-showcase-layout">
+
+            <!-- LEFT SIDE: FEATURE SELECTOR -->
+            <div class="kw-showcase-sidebar">
+
+                <div class="kw-showcase-sidebar-label">
+                    EXPLORE FEATURES
+                </div>
+
+
+                <!-- FEATURE 01 -->
+                <button class="kw-showcase-item active"
+                        type="button"
+                        data-feature="usage">
+
+                    <div class="kw-showcase-item-number">
+                        01
+                    </div>
+
+                    <div class="kw-showcase-item-content">
+
+                        <h3>Real-Time Usage</h3>
+
+                        <p>
+                            Understand where your electricity goes.
+                        </p>
+
+                    </div>
+
+                    <span class="kw-showcase-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- FEATURE 02 -->
+                <button class="kw-showcase-item"
+                        type="button"
+                        data-feature="billing">
+
+                    <div class="kw-showcase-item-number">
+                        02
+                    </div>
+
+                    <div class="kw-showcase-item-content">
+
+                        <h3>Billing & Rates</h3>
+
+                        <p>
+                            Estimate your electricity expenses.
+                        </p>
+
+                    </div>
+
+                    <span class="kw-showcase-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- FEATURE 03 -->
+                <button class="kw-showcase-item"
+                        type="button"
+                        data-feature="appliances">
+
+                    <div class="kw-showcase-item-number">
+                        03
+                    </div>
+
+                    <div class="kw-showcase-item-content">
+
+                        <h3>Appliance Audit</h3>
+
+                        <p>
+                            Track and manage your household appliances.
+                        </p>
+
+                    </div>
+
+                    <span class="kw-showcase-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- FEATURE 04 -->
+                <button class="kw-showcase-item"
+                        type="button"
+                        data-feature="outages">
+
+                    <div class="kw-showcase-item-number">
+                        04
+                    </div>
+
+                    <div class="kw-showcase-item-content">
+
+                        <h3>Outage Advisories</h3>
+
+                        <p>
+                            Stay informed and report power interruptions.
+                        </p>
+
+                    </div>
+
+                    <span class="kw-showcase-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- FEATURE 05 -->
+                <button class="kw-showcase-item"
+                        type="button"
+                        data-feature="solar">
+
+                    <div class="kw-showcase-item-number">
+                        05
+                    </div>
+
+                    <div class="kw-showcase-item-content">
+
+                        <h3>Solar & Net Metering</h3>
+
+                        <p>
+                            Explore solar generation and energy savings.
+                        </p>
+
+                    </div>
+
+                    <span class="kw-showcase-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- RIGHT SIDE: FEATURE PREVIEW -->
+            <div class="kw-showcase-preview">
+
+                <!-- Preview Window -->
+                <div class="kw-showcase-window">
+
+
+                    <!-- Window Header -->
+                    <div class="kw-showcase-window-header">
+
+                        <div class="kw-showcase-window-brand">
+
+                            <div class="kw-showcase-brand-icon">
+                                <i class="bi bi-lightning-charge-fill"></i>
+                            </div>
+
+                            <span>KiloWatch</span>
+
+                        </div>
+
+
+                        <div class="kw-showcase-window-controls">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Preview Content -->
+                    <div class="kw-showcase-screen">
+
+
+                        <!-- USAGE PREVIEW -->
+                        <div class="kw-showcase-preview-content active"
+                             data-preview="usage">
+
+                            <div class="kw-showcase-preview-placeholder">
+
+                                <div class="kw-showcase-placeholder-icon">
+                                    <i class="bi bi-activity"></i>
+                                </div>
+
+                                <span class="kw-showcase-placeholder-label">
+                                    REAL-TIME USAGE
+                                </span>
+
+                                <h3>
+                                    Monitor your energy consumption.
+                                </h3>
+
+                                <p>
+                                    Your actual Usage dashboard screenshot
+                                    will be displayed here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BILLING PREVIEW -->
+                        <div class="kw-showcase-preview-content"
+                             data-preview="billing">
+
+                            <div class="kw-showcase-preview-placeholder">
+
+                                <div class="kw-showcase-placeholder-icon">
+                                    <i class="bi bi-receipt"></i>
+                                </div>
+
+                                <span class="kw-showcase-placeholder-label">
+                                    BILLING & RATES
+                                </span>
+
+                                <h3>
+                                    Understand your electricity bill.
+                                </h3>
+
+                                <p>
+                                    Your actual Billing dashboard screenshot
+                                    will be displayed here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- APPLIANCE PREVIEW -->
+                        <div class="kw-showcase-preview-content"
+                             data-preview="appliances">
+
+                            <div class="kw-showcase-preview-placeholder">
+
+                                <div class="kw-showcase-placeholder-icon">
+                                    <i class="bi bi-house-gear"></i>
+                                </div>
+
+                                <span class="kw-showcase-placeholder-label">
+                                    APPLIANCE AUDIT
+                                </span>
+
+                                <h3>
+                                    Manage every appliance.
+                                </h3>
+
+                                <p>
+                                    Your actual Appliance Audit screenshot
+                                    will be displayed here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- OUTAGES PREVIEW -->
+                        <div class="kw-showcase-preview-content"
+                             data-preview="outages">
+
+                            <div class="kw-showcase-preview-placeholder">
+
+                                <div class="kw-showcase-placeholder-icon">
+                                    <i class="bi bi-lightning"></i>
+                                </div>
+
+                                <span class="kw-showcase-placeholder-label">
+                                    OUTAGE ADVISORIES
+                                </span>
+
+                                <h3>
+                                    Stay prepared for interruptions.
+                                </h3>
+
+                                <p>
+                                    Your actual Outage Advisories screenshot
+                                    will be displayed here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SOLAR PREVIEW -->
+                        <div class="kw-showcase-preview-content"
+                             data-preview="solar">
+
+                            <div class="kw-showcase-preview-placeholder">
+
+                                <div class="kw-showcase-placeholder-icon">
+                                    <i class="bi bi-sun"></i>
+                                </div>
+
+                                <span class="kw-showcase-placeholder-label">
+                                    SOLAR & NET METERING
+                                </span>
+
+                                <h3>
+                                    Discover your solar potential.
+                                </h3>
+
+                                <p>
+                                    Your actual Solar dashboard screenshot
+                                    will be displayed here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Preview Footer -->
+                    <div class="kw-showcase-window-footer">
+
+                        <div class="kw-showcase-preview-status">
+
+                            <span class="kw-showcase-status-dot"></span>
+
+                            <span>
+                                PLATFORM PREVIEW
+                            </span>
+
+                        </div>
+
+                        <span class="kw-showcase-preview-footer-text">
+                            KILOWATCH
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Preview Caption -->
+                <div class="kw-showcase-preview-caption">
+
+                    <span>
+                        <i class="bi bi-mouse"></i>
+                        Select a feature to explore
+                    </span>
+
+                    <span>
+                        01 — 05
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom CTA -->
+        <div class="kw-showcase-bottom">
+
+            <div class="kw-showcase-bottom-content">
+
+                <span class="kw-eyebrow">
+                    ENERGY MANAGEMENT, SIMPLIFIED
+                </span>
+
+                <h3>
+                    A smarter way to manage your home.
+                </h3>
+
+                <p>
+                    Everything you need to make more informed
+                    energy decisions, all in one place.
+                </p>
+
+            </div>
+
+
+            <div class="kw-showcase-bottom-action">
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="kw-btn kw-btn-primary">
+
+                    Get Started
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="kw-advantages" id="benefits">
+        <div class="kw-container">
+
+            <div class="kw-advantages-layout">
+
+                <div class="kw-advantages-heading">
+                    <span class="kw-eyebrow">WHY KILOWATCH</span>
+
+                    <h2>
+                        Make every
+                        <span>energy decision count.</span>
+                    </h2>
+
+                    <p>
+                        Having access to understandable energy information
+                        can help households become more aware of their
+                        consumption and make more informed choices.
+                    </p>
+
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="kw-button kw-button-primary">
+                        Start with KiloWatch
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="kw-advantages-list">
+
+                    <div class="kw-advantage-item">
+                        <div class="kw-advantage-icon">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <div>
+                            <h3>Greater Energy Awareness</h3>
+                            <p>
+                                Understand how much electricity your
+                                household uses and recognize usage patterns.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="kw-advantage-item">
+                        <div class="kw-advantage-icon">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <div>
+                            <h3>Better Expense Awareness</h3>
+                            <p>
+                                Review estimated electricity costs and
+                                understand how consumption affects expenses.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="kw-advantage-item">
+                        <div class="kw-advantage-icon">
+                            <i class="bi bi-house-check"></i>
+                        </div>
+                        <div>
+                            <h3>Smarter Household Management</h3>
+                            <p>
+                                Use appliance information and energy
+                                insights to identify possible improvements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="kw-advantage-item">
+                        <div class="kw-advantage-icon">
+                            <i class="bi bi-leaf"></i>
+                        </div>
+                        <div>
+                            <h3>Energy-Conscious Living</h3>
+                            <p>
+                                Explore solar energy information and
+                                understand different ways to manage
+                                household electricity.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLAR SECTION -->
+    <section class="kw-solar-section" id="solar">
+        <div class="kw-container">
+
+            <div class="kw-solar-layout">
+
+                <div class="kw-solar-content">
+                    <span class="kw-eyebrow">
+                        SOLAR ENERGY & NET METERING
+                    </span>
+
+                    <h2>
+                        See the bigger picture
+                        <span>of your household energy.</span>
+                    </h2>
+
+                    <p>
+                        For households with solar installations,
+                        KiloWatch provides a dedicated space to review
+                        solar generation, household consumption, grid
+                        import, and grid export information.
+                    </p>
+
+                    <p>
+                        Understand how generated electricity relates
+                        to household usage and explore illustrative
+                        net metering credit estimates.
+                    </p>
+
+                    <div class="kw-solar-points">
+                        <div>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Solar generation monitoring
+                        </div>
+                        <div>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Grid import and export tracking
+                        </div>
+                        <div>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Estimated export credits
+                        </div>
+                    </div>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="kw-button kw-button-primary">
+                        Explore Solar Features
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="kw-solar-visual">
+                    <div class="kw-solar-image">
+                        <img src="~/images/kilowatch-solar-home.gif"
+                             alt="Home with rooftop solar panels"
+                             asp-append-version="true" />
+                    </div>
+
+                    <div class="kw-solar-image-caption">
+                        <i class="bi bi-sun-fill"></i>
+                        <span>Understanding your home's solar energy.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="kw-how" id="how-it-works">
+        <div class="kw-container">
+
+            <div class="kw-section-heading">
+                <span class="kw-eyebrow">GETTING STARTED</span>
+
+                <h2>
+                    Start managing your energy
+                    <span>in a few simple steps.</span>
+                </h2>
+
+                <p>
+                    KiloWatch brings your household energy information
+                    into one organized workspace.
+                </p>
+            </div>
+
+            <div class="kw-how-grid">
+
+                <article class="kw-how-card">
+                    <span class="kw-how-number">01</span>
+                    <div class="kw-how-icon">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <h3>Create Your Account</h3>
+                    <p>
+                        Register for KiloWatch to access your
+                        household energy management workspace.
+                    </p>
+                </article>
+
+                <article class="kw-how-card">
+                    <span class="kw-how-number">02</span>
+                    <div class="kw-how-icon">
+                        <i class="bi bi-grid"></i>
+                    </div>
+                    <h3>Explore Your Dashboard</h3>
+                    <p>
+                        Navigate your dashboard and become familiar
+                        with the available energy management features.
+                    </p>
+                </article>
+
+                <article class="kw-how-card">
+                    <span class="kw-how-number">03</span>
+                    <div class="kw-how-icon">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h3>Review Energy Information</h3>
+                    <p>
+                        Explore consumption, estimated costs,
+                        appliance information, and solar insights.
+                    </p>
+                </article>
+
+                <article class="kw-how-card">
+                    <span class="kw-how-number">04</span>
+                    <div class="kw-how-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+                    <h3>Make Informed Decisions</h3>
+                    <p>
+                        Use the information available to better
+                        understand and manage household electricity.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US -->
+    <section class="kw-contact" id="contact">
+        <div class="kw-container kw-contact-layout">
+
+            <div class="kw-contact-content">
+                <span class="kw-eyebrow">GET IN TOUCH</span>
+
+                <h2>
+                    We're Here to Help You
+                    <span>Manage Energy Better.</span>
+                </h2>
+
+                <p>
+                    Have questions about KiloWatch? Our team is ready to
+                    help you understand your energy usage and make smarter
+                    household energy decisions.
+                </p>
+
+                <div class="kw-contact-details">
+
+                    <div class="kw-contact-item">
+                        <div class="kw-contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div>
+                            <strong>Email Us</strong>
+                            <span>support@kilowatch.com</span>
+                        </div>
+                    </div>
+
+                    <div class="kw-contact-item">
+                        <div class="kw-contact-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div>
+                            <strong>Call Us</strong>
+                            <span>+63 900 000 0000</span>
+                        </div>
+                    </div>
+
+                    <div class="kw-contact-item">
+                        <div class="kw-contact-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div>
+                            <strong>Location</strong>
+                            <span>Philippines</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="kw-contact-form-card">
+                <h3>Send Us a Message</h3>
+                <p>Fill out the form and let us know how we can help.</p>
+
+                <form id="contactForm" asp-controller="Contact" asp-action="Submit" method="post">
+
+                    <div class="kw-form-group">
+                        <label for="contactName">Full Name</label>
+                        <input type="text"
+                               id="contactName"
+                               name="FullName"
+                               placeholder="Enter your name"
+                               autocomplete="name"
+                               required>
+                    </div>
+
+                    <div class="kw-form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email"
+                               id="contactEmail"
+                               name="Email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="kw-form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text"
+                               id="contactSubject"
+                               name="Subject"
+                               placeholder="What is your concern?"
+                               required>
+                    </div>
+
+                    <div class="kw-form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage"
+                                  name="Message"
+                                  rows="4"
+                                  placeholder="Write your message here..."
+                                  required></textarea>
+                    </div>
+
+                    <div style="position:absolute; left:-9999px;" aria-hidden="true">
+                        <input type="text" name="Website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <button type="submit"
+                            class="kw-button kw-button-primary">
+                        Send Message
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <p id="contactFeedback"
+                       class="kw-contact-feedback"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="kw-final-cta">
+        <div class="kw-container">
+
+            <div class="kw-cta-content">
+                <span class="kw-eyebrow">YOUR ENERGY, YOUR CHOICE</span>
+
+                <h2>
+                    A smarter understanding
+                    starts with KiloWatch.
+                </h2>
+
+                <p>
+                    Get a clearer view of your household electricity
+                    and take a more informed approach to energy management.
+                </p>
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="kw-button kw-button-light">
+                    Get Started with KiloWatch
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="kw-footer">
+    <div class="kw-container">
+
+        <div class="kw-footer-main">
+
+            <div class="kw-footer-brand">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="kw-brand">
+                    <span class="kw-brand-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </span>
+                    <span>Kilo<span class="kw-brand-highlight">Watch</span></span>
+                </a>
+
+                <p>
+                    A household energy management system designed
+                    to make electricity information easier to
+                    understand and manage.
+                </p>
+            </div>
+
+            <div class="kw-footer-column">
+                <h4>Explore</h4>
+                <a href="#about">About KiloWatch</a>
+                <a href="#features">Platform Features</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#solar">Solar & Net Metering</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+            <div class="kw-footer-column">
+                <h4>Your Account</h4>
+
+                <a asp-controller="Account" asp-action="Login">
+                    Log In
+                </a>
+
+                <a asp-controller="Account" asp-action="Register">
+                    Create an Account
+                </a>
+            </div>
+
+        </div>
+
+        <div class="kw-footer-bottom">
+            <p>
+                &copy; @DateTime.Now.Year KiloWatch. All rights reserved.
+            </p>
+
+            <p>
+                KiloWatch is a household energy management system.
+                Information shown in this demonstration may
+                use illustrative sample data.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+@section Scripts {
+
+    <!-- Contact Form Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const contactForm = document.getElementById("contactForm");
+            const feedback = document.getElementById("contactFeedback");
+
+            if (!contactForm || !feedback) {
+                return;
+            }
+
+            contactForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                if (!contactForm.checkValidity()) {
+                    contactForm.reportValidity();
+                    return;
+                }
+
+                feedback.textContent = "Sending...";
+
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: "POST",
+                        body: new FormData(contactForm)
+                    });
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        feedback.textContent = data.message ?? "Thanks! Your message has been sent.";
+                        contactForm.reset();
+                    } else {
+                        feedback.textContent = Object.values(data.errors ?? {}).join(" ") || "Something went wrong. Please try again.";
+                    }
+                } catch {
+                    feedback.textContent = "Could not send your message. Please try again later.";
+                }
+            });
+
+        });
+    </script>
+
+    <!-- Feature Showcase Script -->
+    <script src="~/js/feature-showcase.js"
+            asp-append-version="true"></script>
+}

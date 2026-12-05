@@ -1,0 +1,53 @@
+<section id="budget-forecast" class="kw-budget-forecast" data-kw-budget-forecast aria-labelledby="kw-budget-title">
+    <header class="kw-bf-header">
+        <div>
+            <span class="kw-bf-kicker">ENERGY PLANNER</span>
+            <h2 id="kw-budget-title">Smart Budget Forecast</h2>
+            <p>Explore how your estimated bill compares with a monthly spending limit.</p>
+        </div>
+        <span class="kw-bf-tag">Sample data · What-if planner</span>
+    </header>
+    <p data-bf-unavailable role="status">Preparing the forecast…</p>
+    <div data-bf-content hidden>
+        <div class="kw-bf-metrics">
+            <div><span>Estimated bill so far</span><strong data-bf-current>—</strong></div>
+            <div><span>Projected end-of-period bill</span><strong data-bf-projected>—</strong></div>
+            <div><span>Scenario budget</span><strong data-bf-budget>—</strong></div>
+        </div>
+        <div class="kw-bf-grid">
+            <div class="kw-bf-chart">
+                <h3>Expense outlook</h3>
+                <p>Illustrative cost path · no historical daily cost records available.</p>
+                <svg data-bf-chart viewBox="0 0 540 232" role="img" aria-labelledby="kw-bf-chart-title kw-bf-chart-desc">
+                    <title id="kw-bf-chart-title">Illustrative cumulative expense and budget forecast</title>
+                    <desc id="kw-bf-chart-desc" data-bf-description>Forecast values will appear here.</desc>
+                    <g data-bf-plot aria-hidden="true"></g>
+                </svg>
+                <div class="kw-bf-legend" aria-hidden="true"><span><i></i>Illustrative cost</span><span><i class="kw-bf-dashed"></i>Projected cost</span><span><i class="kw-bf-limit"></i>Scenario limit</span></div>
+                <p data-bf-period class="kw-bf-note"></p>
+            </div>
+            <div class="kw-bf-controls">
+                <h3>Plan your budget</h3>
+                <label for="kw-bf-amount">Monthly budget (₱)</label>
+                <input id="kw-bf-amount" data-bf-amount type="number" inputmode="numeric" min="500" max="20000" step="1" required aria-describedby="kw-bf-input-help kw-bf-input-error" />
+                <p id="kw-bf-input-help">Try a budget from ₱500 to ₱20,000.</p>
+                <p id="kw-bf-input-error" data-bf-error class="kw-bf-error" hidden>Enter a whole-peso amount from ₱500 to ₱20,000.</p>
+                <label for="kw-bf-slider">Adjust scenario budget</label>
+                <input id="kw-bf-slider" data-bf-slider type="range" min="500" max="20000" step="1" />
+                <div class="kw-bf-range-labels"><span>₱500</span><span>₱20,000</span></div>
+                <button type="button" data-bf-reset class="kw-bf-button">Reset to sample budget</button>
+                <p class="kw-bf-note">Changes are for planning only. They do not update your saved household budget or Bill Overview.</p>
+            </div>
+        </div>
+        <div class="kw-bf-result" data-bf-result data-tone="safe" role="status" aria-live="polite" aria-atomic="true">
+            <div class="kw-bf-status-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
+            <div><span data-bf-status>—</span><strong data-bf-headroom>—</strong><p data-bf-message></p></div>
+        </div>
+        <div class="kw-bf-metrics kw-bf-secondary">
+            <div><span>Projected budget utilization</span><strong data-bf-utilization>—</strong></div>
+            <div><span>Budget remaining now</span><strong data-bf-remaining>—</strong></div>
+            <div><span>Remaining daily cost allowance</span><strong data-bf-allowance>—</strong></div>
+        </div>
+        <p class="kw-bf-note">Forecasts are estimates, not guaranteed bills. This scenario uses the existing sample billing values and assumes day 27 of a 30-day period; it is not based on today's date or actual meter readings.</p>
+    </div>
+</section>

@@ -1,0 +1,62 @@
+@model KiloWatch.Models.ViewModels.BillingSummaryViewModel
+@{
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var usedWidth = Math.Min(Model.BudgetUsedPercent, 100m).ToString("0.#", inv);
+    var forecastWidth = Math.Max(0m, Math.Min(Model.ProjectedPercent, 100m) - Math.Min(Model.BudgetUsedPercent, 100m)).ToString("0.#", inv);
+}
+
+<article class="kt-card bill-card kw-bill-overview" aria-labelledby="kw-bill-title">
+    <div class="kt-card-header">
+        <div>
+            <h2 class="kt-card-title" id="kw-bill-title">Bill Overview</h2>
+            <p class="dashboard-card-subtitle">Current billing period</p>
+        </div>
+        <span class="kw-bill-status">Estimated</span>
+    </div>
+
+    <!-- Demonstration values match the Dashboard KPI cards. -->
+    <div class="kw-bill-total">
+        <div class="kw-bill-total-copy">
+            <span class="kw-bill-label">Estimated total bill</span>
+            <strong class="kw-bill-value">₱@Model.TotalCost.ToString("N2")</strong>
+            <span class="kw-bill-formula">@Model.TotalKwh.ToString("N1") kWh × ₱@Model.RatePerKwh.ToString("N2")/kWh</span>
+        </div>
+        <span class="kw-bill-icon"><i data-lucide="receipt" aria-hidden="true"></i></span>
+    </div>
+
+    <section class="kw-bill-budget" aria-label="Monthly budget">
+        <div class="kw-bill-row">
+            <h3>Monthly budget</h3>
+            <strong>₱@Model.MonthlyBudget.ToString("N2")</strong>
+        </div>
+        <div class="kw-bill-track" role="progressbar" aria-label="Estimated bill as a percentage of monthly budget" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@usedWidth" aria-valuetext="@Model.BudgetUsedPercent.ToString("0.#") percent used; projected total @Model.ProjectedPercent.ToString("0.#") percent">
+            <span class="kw-bill-track-current" style="width: @(usedWidth)%"></span>
+            <span class="kw-bill-track-forecast" style="width: @(forecastWidth)%"></span>
+        </div>
+        <div class="kw-bill-legend">
+            <span><i class="kw-bill-dot-current" aria-hidden="true"></i>@Model.BudgetUsedPercent.ToString("0.#")% used</span>
+            <span><i class="kw-bill-dot-forecast" aria-hidden="true"></i>@Model.ProjectedPercent.ToString("0.#")% projected</span>
+        </div>
+        <p class="kw-bill-headroom">₱@Model.BudgetRemaining.ToString("N2") remaining in budget</p>
+    </section>
+
+    <div class="kw-bill-forecast">
+        <div class="kw-bill-row">
+            <span class="kw-bill-forecast-label"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>Projected monthly bill</span>
+            <strong>₱@Model.ProjectedCost.ToString("N2")</strong>
+        </div>
+        <p>₱@((Model.MonthlyBudget - Model.ProjectedCost).ToString("N2")) below budget if the forecast holds.</p>
+    </div>
+
+    <dl class="kw-bill-details">
+        <div><dt>Billing period</dt><dd>@Model.PeriodStart.ToString("MMM dd") – @Model.PeriodEnd.ToString("MMM dd")</dd></div>
+        <div><dt>Energy consumption</dt><dd><dd>@Model.TotalKwh.ToString("N1") kWh</dd></dd></div>
+        <div><dt>Average rate</dt><dd><dd>₱@Model.RatePerKwh.ToString("N2") / kWh</dd></dd></div>
+    </dl>
+
+    <p class="kw-bill-note"><i data-lucide="info" aria-hidden="true"></i><span>Sample estimate only. Actual utility charges may vary.</span></p>
+
+    <a class="kw-bill-link" asp-controller="Billing" asp-action="Index">
+        View Billing &amp; Rates <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </a>
+</article>

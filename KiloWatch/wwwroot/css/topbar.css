@@ -1,0 +1,1241 @@
+/* =========================================================
+   KILOWATCH — PREMIUM TOPBAR
+   Phase 1D
+========================================================= */
+
+/* =========================
+   TOPBAR THEME VARIABLES
+========================= */
+
+:root {
+  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --topbar-border: #e8edf3;
+  --topbar-text: #172b46;
+  --topbar-muted: #8491a3;
+  --topbar-hover: #f3f6fa;
+  --topbar-button-bg: #ffffff;
+  --topbar-button-border: #e5eaf0;
+  --topbar-accent: #f28c28;
+  --topbar-accent-soft: rgba(242, 140, 40, 0.12);
+  --topbar-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+}
+
+/* DARK THEME */
+
+html[data-theme="dark"] {
+  --topbar-bg: rgba(17, 24, 39, 0.88);
+  --topbar-border: #273449;
+  --topbar-text: #f1f5f9;
+  --topbar-muted: #94a3b8;
+  --topbar-hover: #202b3d;
+  --topbar-button-bg: #182235;
+  --topbar-button-border: #2b394e;
+  --topbar-accent: #f59e0b;
+  --topbar-accent-soft: rgba(245, 158, 11, 0.13);
+  --topbar-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* SYSTEM DARK THEME */
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    --topbar-bg: rgba(17, 24, 39, 0.88);
+    --topbar-border: #273449;
+    --topbar-text: #f1f5f9;
+    --topbar-muted: #94a3b8;
+    --topbar-hover: #202b3d;
+    --topbar-button-bg: #182235;
+    --topbar-button-border: #2b394e;
+    --topbar-accent: #f59e0b;
+    --topbar-accent-soft: rgba(245, 158, 11, 0.13);
+    --topbar-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* =========================
+   TOPBAR CONTAINER
+========================= */
+
+.kt-topbar {
+  min-height: 76px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 32px;
+
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--topbar-border);
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--topbar-shadow);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* =========================
+   LEFT SECTION
+========================= */
+
+.kt-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  min-width: 0;
+}
+
+.kt-topbar-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kt-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+
+  color: var(--topbar-muted);
+}
+
+.kt-breadcrumb-separator {
+  opacity: 0.5;
+}
+
+.kt-breadcrumb-current {
+  color: var(--topbar-accent);
+  font-weight: 600;
+}
+
+.kt-topbar-title {
+  margin: 0;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+
+  color: var(--topbar-text);
+}
+
+/* =========================
+   SIDEBAR TOGGLE
+========================= */
+
+.kt-sidebar-toggle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--topbar-button-border);
+  border-radius: 11px;
+
+  background: var(--topbar-button-bg);
+  color: var(--topbar-text);
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kt-sidebar-toggle:hover {
+  background: var(--topbar-hover);
+  border-color: var(--topbar-accent);
+  color: var(--topbar-accent);
+
+  transform: translateY(-1px);
+}
+
+/* =========================
+   RIGHT SECTION
+========================= */
+
+.kt-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================
+   SEARCH BUTTON
+========================= */
+
+.kt-topbar-search {
+  height: 40px;
+  min-width: 190px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--topbar-button-border);
+  border-radius: 11px;
+
+  background: var(--topbar-button-bg);
+  color: var(--topbar-muted);
+
+  cursor: pointer;
+
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.kt-topbar-search:hover {
+  border-color: var(--topbar-accent);
+  background: var(--topbar-hover);
+}
+
+.kt-topbar-search svg {
+  flex-shrink: 0;
+}
+
+.kt-topbar-search kbd {
+  margin-left: auto;
+
+  padding: 3px 6px;
+
+  border: 1px solid var(--topbar-button-border);
+  border-radius: 5px;
+
+  background: var(--topbar-hover);
+  color: var(--topbar-muted);
+
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* =========================
+   NOTIFICATION BUTTON
+========================= */
+
+.kt-notification-button {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  border: 1px solid var(--topbar-button-border);
+  border-radius: 11px;
+
+  background: var(--topbar-button-bg);
+  color: var(--topbar-text);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kt-notification-button:hover {
+  background: var(--topbar-hover);
+  border-color: var(--topbar-accent);
+  color: var(--topbar-accent);
+}
+
+.kt-notification-indicator {
+  width: 7px;
+  height: 7px;
+
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  border-radius: 50%;
+
+  background: #ef4444;
+  border: 2px solid var(--topbar-button-bg);
+}
+
+/* =========================
+   USER PROFILE
+========================= */
+
+.kt-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 5px 8px 5px 5px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--topbar-text);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.kt-profile-button:hover {
+  background: var(--topbar-hover);
+  border-color: var(--topbar-border);
+}
+
+.kt-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+
+  color: #ffffff;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.kt-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  text-align: left;
+}
+
+.kt-user-info strong {
+  font-size: 12px;
+  font-weight: 700;
+
+  color: var(--topbar-text);
+}
+
+.kt-user-info small {
+  font-size: 10px;
+  font-weight: 500;
+
+  color: var(--topbar-muted);
+}
+
+.kt-profile-chevron {
+  margin-left: 4px;
+
+  color: var(--topbar-muted);
+  font-size: 15px;
+}
+
+/* =========================
+   THEME SWITCHER COMPATIBILITY
+========================= */
+
+.kt-topbar .kt-theme-switcher {
+  flex-shrink: 0;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1100px) {
+  .kt-topbar {
+    padding: 0 22px;
+  }
+
+  .kt-topbar-right {
+    gap: 8px;
+  }
+
+  .kt-topbar-search {
+    min-width: 150px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .kt-topbar {
+    min-height: 66px;
+    padding: 0 14px;
+  }
+
+  .kt-topbar-left {
+    gap: 12px;
+  }
+
+  .kt-sidebar-toggle {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .kt-topbar-heading {
+    gap: 3px;
+  }
+
+  .kt-breadcrumb {
+    font-size: 10px;
+  }
+
+  .kt-topbar-title {
+    font-size: 15px;
+  }
+
+  .kt-topbar-right {
+    gap: 7px;
+  }
+
+  .kt-topbar-search {
+    min-width: unset;
+    width: 38px;
+    height: 38px;
+
+    justify-content: center;
+    padding: 0;
+  }
+
+  .kt-topbar-search span,
+  .kt-topbar-search kbd {
+    display: none;
+  }
+
+  .kt-notification-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .kt-profile-button {
+    padding: 3px;
+  }
+
+  .kt-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .kt-user-info,
+  .kt-profile-chevron {
+    display: none;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .kt-topbar {
+    padding: 0 10px;
+  }
+
+  .kt-topbar-left {
+    gap: 9px;
+  }
+
+  .kt-topbar-right {
+    gap: 5px;
+  }
+
+  .kt-breadcrumb {
+    display: none;
+  }
+
+  .kt-topbar-title {
+    font-size: 14px;
+  }
+
+  .kt-sidebar-toggle,
+  .kt-topbar-search,
+  .kt-notification-button {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+  }
+
+  .kt-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+}
+
+/* =========================================================
+   FIX — THEME SWITCHER DARK MODE OVERRIDE
+========================================================= */
+
+html[data-theme="dark"] .theme-switcher,
+html[data-theme="dark"] .theme-switcher * {
+  color: var(--color-text-primary) !important;
+}
+
+html[data-theme="dark"] .theme-switcher-label {
+  color: var(--color-text-secondary) !important;
+}
+
+html[data-theme="dark"] .theme-switcher select,
+html[data-theme="dark"] .theme-switcher-select {
+  background-color: #141e2e !important;
+  color: #edf2f8 !important;
+  border-color: #34445a !important;
+  color-scheme: dark !important;
+}
+
+html[data-theme="dark"] .theme-switcher select option,
+html[data-theme="dark"] .theme-switcher-select option {
+  background-color: #141e2e !important;
+  color: #edf2f8 !important;
+}
+
+/* SYSTEM MODE — OS PREFERS DARK */
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .theme-switcher-label {
+    color: #a6b3c5 !important;
+  }
+
+  html[data-theme="system"] .theme-switcher select,
+  html[data-theme="system"] .theme-switcher-select {
+    background-color: #141e2e !important;
+    color: #edf2f8 !important;
+    border-color: #34445a !important;
+    color-scheme: dark !important;
+  }
+
+  html[data-theme="system"] .theme-switcher select option,
+  html[data-theme="system"] .theme-switcher-select option {
+    background-color: #141e2e !important;
+    color: #edf2f8 !important;
+  }
+}
+
+/* =========================================================
+   MOBILE TOPBAR — PREVENT OVERLAPPING
+========================================================= */
+
+@media (max-width: 480px) {
+  /* Keep the topbar compact */
+  .kt-topbar {
+    min-height: 60px;
+    padding: 0 10px;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .kt-topbar-left {
+    flex: 0 0 auto;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  /* Hide page title on very small screens */
+  .kt-topbar-heading {
+    display: none !important;
+  }
+
+  /* Sidebar button */
+  .kt-sidebar-toggle {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    flex-shrink: 0;
+  }
+
+  /* Right-side controls */
+  .kt-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  /* Hide Appearance text */
+  .theme-switcher-label,
+  .theme-switcher label,
+  .theme-switcher .form-label {
+    display: none !important;
+  }
+
+  /* Compact theme selector */
+  .theme-switcher {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .theme-switcher-select {
+    width: 68px;
+    min-width: 68px;
+    max-width: 68px;
+    height: 34px;
+
+    padding: 6px 22px 6px 8px;
+    font-size: 11px;
+
+    background-position: right 7px center;
+  }
+
+  /* Search icon only */
+  .kt-topbar-search {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    flex-shrink: 0;
+  }
+
+  /* Notifications */
+  .kt-notification-button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    flex-shrink: 0;
+  }
+
+  /* Profile avatar only */
+  .kt-profile-button {
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .kt-avatar {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
+
+  .kt-user-info,
+  .kt-profile-chevron {
+    display: none !important;
+  }
+}
+
+/* Extra-small screens */
+@media (max-width: 360px) {
+  .kt-topbar {
+    padding: 0 7px;
+  }
+
+  .kt-topbar-right {
+    gap: 4px;
+  }
+
+  .kt-theme-switcher-select {
+    width: 62px;
+    min-width: 62px;
+  }
+}
+/* =========================================================
+   SYSTEM THEME — THEME SWITCHER FIX
+========================================================= */
+
+/* SYSTEM + OS DARK MODE */
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .theme-switcher-label {
+    color: #a6b3c5 !important;
+  }
+
+  html[data-theme="system"] .theme-switcher-select {
+    background-color: #141e2e !important;
+    color: #edf2f8 !important;
+    border-color: #34445a !important;
+    color-scheme: dark !important;
+  }
+
+  html[data-theme="system"] .theme-switcher-select option {
+    background-color: #141e2e !important;
+    color: #edf2f8 !important;
+  }
+
+  html[data-theme="system"] .theme-switcher select {
+    background-color: #141e2e !important;
+    color: #edf2f8 !important;
+  }
+
+  html[data-theme="system"] .theme-switcher select option {
+    background-color: #141e2e !important;
+    color: #edf2f8 !important;
+  }
+}
+
+/* SYSTEM + OS LIGHT MODE */
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .theme-switcher-label {
+    color: #58677a !important;
+  }
+
+  html[data-theme="system"] .theme-switcher-select {
+    background-color: #ffffff !important;
+    color: #172438 !important;
+    border-color: #e5e9f0 !important;
+    color-scheme: light !important;
+  }
+
+  html[data-theme="system"] .theme-switcher-select option {
+    background-color: #ffffff !important;
+    color: #172438 !important;
+  }
+
+  html[data-theme="system"] .theme-switcher select {
+    background-color: #ffffff !important;
+    color: #172438 !important;
+  }
+
+  html[data-theme="system"] .theme-switcher select option {
+    background-color: #ffffff !important;
+    color: #172438 !important;
+  }
+}
+/* FIX: APPEARANCE LABEL IN SYSTEM DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .theme-switcher label,
+  html[data-theme="system"] .theme-switcher span,
+  html[data-theme="system"] .theme-switcher p,
+  html[data-theme="system"] .theme-switcher-label {
+    color: #f0f3f7 !important;
+  }
+}
+/* =========================================================
+   KILOWATCH — USER PROFILE DROPDOWN
+========================================================= */
+
+.kt-profile-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================================
+   PROFILE BUTTON
+========================================================= */
+
+.kt-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--topbar-text);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.kt-profile-button:hover {
+  background: var(--topbar-hover);
+  border-color: var(--topbar-border);
+}
+
+.kt-profile-button:focus-visible {
+  outline: 2px solid var(--topbar-accent);
+  outline-offset: 3px;
+}
+
+/* Avatar */
+
+.kt-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+
+  border-radius: 50%;
+
+  background: var(--topbar-accent-soft);
+  color: var(--topbar-accent);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* User information */
+
+.kt-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.kt-user-info strong {
+  color: var(--topbar-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.kt-user-info small {
+  color: var(--topbar-muted);
+  font-size: 11px;
+}
+
+/* Chevron */
+
+.kt-profile-chevron {
+  color: var(--topbar-muted);
+  font-size: 16px;
+
+  transition: transform 0.2s ease;
+}
+
+.kt-profile-button[aria-expanded="true"] .kt-profile-chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   DROPDOWN CONTAINER
+========================================================= */
+
+.kt-profile-dropdown {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 290px;
+  max-width: calc(100vw - 24px);
+
+  padding: 8px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  border-radius: 16px;
+
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+
+  z-index: 1200;
+
+  display: none;
+
+  opacity: 0;
+  transform: translateY(-6px);
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.kt-profile-dropdown.is-open {
+  display: block;
+
+  opacity: 1;
+  transform: translateY(0);
+
+  animation: ktProfileDropdownOpen 0.18s ease;
+}
+
+@keyframes ktProfileDropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   PROFILE HEADER
+========================================================= */
+
+.kt-profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 12px 16px;
+}
+
+.kt-profile-dropdown-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+
+  border-radius: 50%;
+
+  background: var(--topbar-accent-soft);
+  color: var(--topbar-accent);
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.kt-profile-dropdown-user {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kt-profile-dropdown-user strong {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kt-profile-dropdown-user > span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+/* Account status */
+
+.kt-profile-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 2px;
+
+  font-size: 11px !important;
+  color: var(--color-text-secondary);
+}
+
+.kt-profile-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+}
+
+/* =========================================================
+   MENU GROUPS
+========================================================= */
+
+.kt-profile-menu {
+  padding: 6px 0;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.kt-profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border-radius: 9px;
+
+  color: var(--color-text-primary);
+  text-decoration: none;
+
+  font-size: 12.5px;
+  font-weight: 500;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.kt-profile-menu-item:hover {
+  background: var(--topbar-hover);
+  color: var(--color-primary);
+
+  text-decoration: none;
+}
+
+.kt-profile-menu-item:focus-visible {
+  outline: 2px solid var(--topbar-accent);
+  outline-offset: -2px;
+}
+
+/* Menu icons */
+
+.kt-profile-menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+
+  color: var(--color-text-secondary);
+}
+
+.kt-profile-menu-icon svg {
+  width: 17px;
+  height: 17px;
+
+  stroke-width: 1.8;
+}
+
+.kt-profile-menu-item:hover .kt-profile-menu-icon {
+  color: var(--color-primary);
+}
+
+/* =========================================================
+   SUPPORT
+========================================================= */
+
+.kt-profile-support {
+  margin-top: 2px;
+}
+
+/* =========================================================
+   SIGN OUT
+========================================================= */
+
+.kt-profile-logout {
+  padding-top: 6px;
+}
+
+.kt-profile-logout .kt-profile-menu-item {
+  color: #ef4444;
+}
+
+.kt-profile-logout .kt-profile-menu-icon {
+  color: #ef4444;
+}
+
+.kt-profile-logout .kt-profile-menu-item:hover {
+  background: rgba(239, 68, 68, 0.09);
+  color: #dc2626;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .kt-profile-dropdown {
+    position: fixed;
+
+    top: 72px;
+    right: 12px;
+
+    width: 290px;
+    max-width: calc(100vw - 24px);
+
+    max-height: calc(100vh - 90px);
+
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .kt-profile-dropdown {
+    width: 280px;
+  }
+
+  .kt-profile-button {
+    padding: 4px;
+    gap: 5px;
+  }
+
+  .kt-profile-chevron {
+    font-size: 14px;
+  }
+}
+/* =========================================================
+   KILOWATCH — PROFILE DROPDOWN THEME COLORS
+========================================================= */
+
+/* LIGHT THEME */
+html[data-theme="light"] .kt-profile-dropdown,
+html:not([data-theme]) .kt-profile-dropdown {
+  background: #ffffff;
+  border-color: #e5eaf1;
+
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.1),
+    0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .kt-profile-dropdown-header,
+html:not([data-theme]) .kt-profile-dropdown-header {
+  border-color: #e8edf3;
+}
+
+html[data-theme="light"] .kt-profile-menu-item:hover,
+html:not([data-theme]) .kt-profile-menu-item:hover {
+  background: #f3f6fa;
+}
+
+html[data-theme="light"] .kt-profile-dropdown-avatar,
+html:not([data-theme]) .kt-profile-dropdown-avatar {
+  background: #fff0e5;
+  color: #e87524;
+}
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+html[data-theme="dark"] .kt-profile-dropdown {
+  background: #182334;
+  border-color: #2b394c;
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .kt-profile-dropdown-header {
+  border-color: #2b394c;
+}
+
+html[data-theme="dark"] .kt-profile-dropdown-user strong {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .kt-profile-dropdown-user > span {
+  color: #a5b4c7;
+}
+
+html[data-theme="dark"] .kt-profile-menu-item {
+  color: #dbe4ef;
+}
+
+html[data-theme="dark"] .kt-profile-menu-item:hover {
+  background: #26354a;
+  color: #f3a15b;
+}
+
+html[data-theme="dark"] .kt-profile-menu-icon {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .kt-profile-menu-item:hover .kt-profile-menu-icon {
+  color: #f3a15b;
+}
+
+html[data-theme="dark"] .kt-profile-dropdown-avatar {
+  background: #3a2d25;
+  color: #ffb16f;
+}
+
+html[data-theme="dark"] .kt-profile-logout .kt-profile-menu-item:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* =========================================================
+   SYSTEM THEME — DARK OS
+========================================================= */
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .kt-profile-dropdown {
+    background: #182334;
+    border-color: #2b394c;
+
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.4),
+      0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  html[data-theme="system"] .kt-profile-dropdown-header {
+    border-color: #2b394c;
+  }
+
+  html[data-theme="system"] .kt-profile-dropdown-user strong {
+    color: #f1f5f9;
+  }
+
+  html[data-theme="system"] .kt-profile-dropdown-user > span {
+    color: #a5b4c7;
+  }
+
+  html[data-theme="system"] .kt-profile-menu-item {
+    color: #dbe4ef;
+  }
+
+  html[data-theme="system"] .kt-profile-menu-item:hover {
+    background: #26354a;
+    color: #f3a15b;
+  }
+
+  html[data-theme="system"] .kt-profile-menu-icon {
+    color: #94a3b8;
+  }
+
+  html[data-theme="system"] .kt-profile-menu-item:hover .kt-profile-menu-icon {
+    color: #f3a15b;
+  }
+
+  html[data-theme="system"] .kt-profile-dropdown-avatar {
+    background: #3a2d25;
+    color: #ffb16f;
+  }
+
+  html[data-theme="system"] .kt-profile-logout .kt-profile-menu-item:hover {
+    background: rgba(239, 68, 68, 0.12);
+  }
+}
+
+/* =========================================================
+   SYSTEM THEME — LIGHT OS
+========================================================= */
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .kt-profile-dropdown {
+    background: #ffffff;
+    border-color: #e5eaf1;
+
+    box-shadow:
+      0 12px 32px rgba(15, 23, 42, 0.1),
+      0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  html[data-theme="system"] .kt-profile-dropdown-header {
+    border-color: #e8edf3;
+  }
+
+  html[data-theme="system"] .kt-profile-menu-item:hover {
+    background: #f3f6fa;
+  }
+
+  html[data-theme="system"] .kt-profile-dropdown-avatar {
+    background: #fff0e5;
+    color: #e87524;
+  }
+}
