@@ -1,6 +1,7 @@
-
+@model KiloWatch.Models.ViewModels.OutageIndexViewModel
 @{
     ViewData["Title"] = "Outage Advisories";
+    var current = Model.IsOutage ? Model.Active[0] : null;
 }
 
 <section class="outage-page">
@@ -29,18 +30,32 @@
         </div>
     </div>
 
-    <!-- DEMO NOTICE -->
-    <div class="outage-demo-notice">
-        <span class="outage-notice-icon">ⓘ</span>
-        <p>
-            <strong>Demonstration data.</strong>
-            Outage information and maintenance schedules are sample records
-            for frontend development. They are not live utility-provider updates.
-        </p>
-    </div>
+    @if (!Model.HasAccount)
+    {
+        <!-- NO ACCOUNT NOTICE -->
+        <div class="outage-demo-notice">
+            <span class="outage-notice-icon">ⓘ</span>
+            <p>
+                <strong>No Meralco account linked yet.</strong>
+                Link an account on the Dashboard to see advisories for your service area.
+            </p>
+        </div>
+    }
+    else
+    {
+        <!-- SAMPLE DATA NOTICE -->
+        <div class="outage-demo-notice">
+            <span class="outage-notice-icon">ⓘ</span>
+            <p>
+                <strong>Sample advisories.</strong>
+                Outage records and maintenance schedules for @Model.ServiceArea are sample data
+                stored in the database. They are not live utility-provider updates.
+            </p>
+        </div>
+    }
 
-    <!-- CURRENT OUTAGE STATUS -->
-    <section class="outage-status-card">
+    <!-- CURRENT POWER STATUS -->
+    <section class="outage-status-card @(Model.IsOutage ? "is-outage" : "")">
 
         <div class="outage-status-main">
             <div class="outage-status-icon">
@@ -49,19 +64,35 @@
 
             <div class="outage-status-information">
                 <div class="outage-status-title-row">
-                    <h2 id="outageStatusTitle">No Active Power Interruptions</h2>
+                    <h2 id="outageStatusTitle">
+                        @(current != null ? current.Title : "No Active Power Interruptions")
+                    </h2>
                     <span class="outage-status-badge" id="outageStatusBadge">
-                        <span></span> Normal
+                        <span></span> @(current != null ? "Interruption" : "Normal")
                     </span>
                 </div>
 
                 <p id="outageStatusDescription">
-                    Your registered area is currently without any reported
-                    power interruption.
+                    @if (current != null)
+                    {
+                        @current.Description
+                        @if (current.RestorationText != null)
+                        {
+                            <text> Estimated restoration: @current.RestorationText.</text>
+                        }
+                    }
+                    else if (Model.HasAccount)
+                    {
+                        <text>Your registered service area has no reported power interruption right now.</text>
+                    }
+                    else
+                    {
+                        <text>Link a Meralco account to see the power status of your service area.</text>
+                    }
                 </p>
 
                 <small id="lastChecked">
-                    Last checked: November 23, 2026
+                    Last checked: @Model.LastChecked.ToString("MMMM d, yyyy h:mm tt", System.Globalization.CultureInfo.InvariantCulture)
                 </small>
             </div>
         </div>
@@ -77,11 +108,11 @@
         <div class="outage-status-footer">
             <span>
                 <strong>Registered Area:</strong>
-                Metro Manila Service Area
+                @(Model.HasAccount ? Model.ServiceArea : "Not linked yet")
             </span>
 
             <span id="nextUpdate">
-                Sample monitoring information
+                @(Model.HasAccount && !string.IsNullOrEmpty(Model.AccountLabel) ? "Account: " + Model.AccountLabel : "Sample monitoring information")
             </span>
         </div>
 
@@ -94,8 +125,8 @@
             <div class="outage-overview-icon outage-icon-green">✓</div>
             <div>
                 <span>Active Interruptions</span>
-                <h3 id="activeOutageCount">0</h3>
-                <small>No active sample reports</small>
+                <h3 id="activeOutageCount">@Model.Active.Count</h3>
+                <small>@(Model.IsOutage ? "Service affected right now" : "No active reports")</small>
             </div>
         </article>
 
@@ -103,8 +134,8 @@
             <div class="outage-overview-icon outage-icon-orange">◷</div>
             <div>
                 <span>Scheduled Maintenance</span>
-                <h3 id="scheduledCount">2</h3>
-                <small>Upcoming sample schedules</small>
+                <h3 id="scheduledCount">@Model.Upcoming.Count</h3>
+                <small>Upcoming schedules</small>
             </div>
         </article>
 
@@ -112,8 +143,8 @@
             <div class="outage-overview-icon outage-icon-blue">▤</div>
             <div>
                 <span>Recent Incidents</span>
-                <h3 id="incidentCount">4</h3>
-                <small>Historical sample records</small>
+                <h3 id="incidentCount">@Model.History.Count</h3>
+                <small>Past records</small>
             </div>
         </article>
 
@@ -134,9 +165,41 @@
         </div>
 
         <div class="outage-maintenance-list" id="maintenanceList">
+            @if (Model.Upcoming.Count == 0)
+            {
+                <p class="outage-empty-note">
+                    No maintenance is scheduled for your service area.
+                </p>
+            }
+            else
+            {
+                foreach (var item in Model.Upcoming)
+                {
+                    <article class="outage-maintenance-item">
+                        <div class="outage-maintenance-date">
+                            <strong>@item.DateText</strong>
+                            <span>@item.TimeText</span>
+                            <small>Duration: @item.DurationText</small>
+                        </div>
 
-            <!-- Rendered by JavaScript -->
+                        <div class="outage-maintenance-details">
+                            <strong>@item.AffectedArea</strong>
+                            @if (!string.IsNullOrEmpty(item.Location))
+                            {
+                                <span>@item.Location</span>
+                            }
+                        </div>
 
+                        <div class="outage-maintenance-description">
+                            <span>@item.Description</span>
+                            @if (!string.IsNullOrEmpty(item.Reference))
+                            {
+                                <small>Work Order #@item.Reference</small>
+                            }
+                        </div>
+                    </article>
+                }
+            }
         </div>
 
         <div class="outage-maintenance-footer">
@@ -155,7 +218,7 @@
                 <p>Review previously recorded power interruption incidents.</p>
             </div>
 
-            <span class="outage-history-period">Sample historical records</span>
+            <span class="outage-history-period">Past records for your service area</span>
         </div>
 
         <!-- SEARCH AND FILTER -->
@@ -193,21 +256,36 @@
                 </thead>
 
                 <tbody id="outageHistoryBody">
-                    <!-- Rendered by JavaScript -->
+                    @foreach (var item in Model.History)
+                    {
+                        var typeClass = item.Type == "Scheduled" ? "outage-type-scheduled" : "outage-type-unscheduled";
+
+                        <tr data-type="@item.Type"
+                            data-search="@((item.AffectedArea + " " + item.Description + " " + item.Type).ToLowerInvariant())">
+                            <td>@item.DateText</td>
+                            <td>@item.DurationText</td>
+                            <td><span class="outage-type-badge @typeClass">@item.Type</span></td>
+                            <td>
+                                <strong class="outage-area-name">@item.AffectedArea</strong>
+                                <small class="outage-area-note">@item.Description</small>
+                            </td>
+                            <td><span class="outage-history-status">@item.Status</span></td>
+                        </tr>
+                    }
                 </tbody>
             </table>
 
-            <div class="outage-empty-state" id="outageEmptyState" hidden>
+            <div class="outage-empty-state" id="outageEmptyState" hidden="@(Model.History.Count > 0)">
                 <span>⌕</span>
                 <h3>No outage records found</h3>
-                <p>Try changing your search or filter.</p>
+                <p>@(Model.History.Count == 0 ? "No past incidents are recorded for your service area." : "Try changing your search or filter.")</p>
             </div>
 
         </div>
 
         <div class="outage-table-footer">
-            <span id="historyRecordCount">Showing 4 sample records</span>
-            <span>Information shown is for demonstration only.</span>
+            <span id="historyRecordCount">Showing @Model.History.Count of @Model.History.Count records</span>
+            <span>Information shown is sample data.</span>
         </div>
 
     </section>
@@ -229,7 +307,7 @@
 
     </section>
 
-    <!-- REPORT OUTAGE MODAL -->
+    <!-- REPORT OUTAGE MODAL (demonstration only) -->
     <div class="outage-modal-overlay" id="reportOutageModal" hidden>
 
         <div class="outage-modal"
@@ -299,7 +377,7 @@
                 </div>
 
                 <div class="outage-form-note">
-                    This is a frontend demonstration. Reports are not sent to
+                    This is a demonstration. Reports are not saved or sent to
                     an electricity provider.
                 </div>
 
@@ -327,370 +405,5 @@
 </section>
 
 @section Scripts {
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    // SAMPLE SCHEDULED MAINTENANCE
-    const maintenanceRecords = [
-        {
-            id: 1,
-            date: "November 28, 2026",
-            time: "9:00 AM – 2:00 PM",
-            duration: "5 hours",
-            area: "Main Avenue Feeder Line",
-            location: "Taguig Substation",
-            description: "Preventive transformer maintenance",
-            reference: "WO-2026-9042"
-        },
-        {
-            id: 2,
-            date: "December 2, 2026",
-            time: "11:00 PM – 4:00 AM",
-            duration: "5 hours",
-            area: "Barangay Central and nearby streets",
-            location: "Local Distribution Line",
-            description: "Line reconstruction and equipment replacement",
-            reference: "WO-2026-9058"
-        }
-    ];
-
-    // SAMPLE OUTAGE HISTORY
-    let outageRecords = [
-        {
-            id: 1,
-            date: "October 14, 2026",
-            duration: "42 mins",
-            type: "Unscheduled",
-            area: "Malabon Feeder 14",
-            note: "Localized tripped breaker",
-            status: "Restored"
-        },
-        {
-            id: 2,
-            date: "September 29, 2026",
-            duration: "3 hrs 15 mins",
-            type: "Scheduled",
-            area: "Brgy. Baritan and San Agustin",
-            note: "Preventive maintenance",
-            status: "Completed"
-        },
-        {
-            id: 3,
-            date: "August 11, 2026",
-            duration: "1 hr 10 mins",
-            type: "Unscheduled",
-            area: "Severe thunderstorm grid isolation",
-            note: "Weather-related interruption",
-            status: "Restored"
-        },
-        {
-            id: 4,
-            date: "July 5, 2026",
-            duration: "4 hrs",
-            type: "Scheduled",
-            area: "Substation equipment upgrade",
-            note: "Equipment upgrade",
-            status: "Completed"
-        }
-    ];
-
-    // ELEMENT REFERENCES
-    const maintenanceList = document.getElementById("maintenanceList");
-    const historyBody = document.getElementById("outageHistoryBody");
-    const searchInput = document.getElementById("outageSearch");
-    const typeFilter = document.getElementById("outageTypeFilter");
-    const emptyState = document.getElementById("outageEmptyState");
-
-    const reportModal = document.getElementById("reportOutageModal");
-    const reportForm = document.getElementById("reportOutageForm");
-
-    // FORMAT DATE
-    function formatDate(dateString) {
-        const date = new Date(dateString + "T00:00:00");
-
-        if (Number.isNaN(date.getTime())) {
-            return dateString;
-        }
-
-        return date.toLocaleDateString("en-PH", {
-            month: "short",
-            day: "numeric",
-            year: "numeric"
-        });
-    }
-
-    // RENDER MAINTENANCE
-    function renderMaintenance() {
-
-        maintenanceList.innerHTML = "";
-
-        maintenanceRecords.forEach(record => {
-
-            const item = document.createElement("article");
-            item.className = "outage-maintenance-item";
-
-            const date = document.createElement("div");
-            date.className = "outage-maintenance-date";
-
-            const dateStrong = document.createElement("strong");
-            dateStrong.textContent = record.date;
-
-            const time = document.createElement("span");
-            time.textContent = record.time;
-
-            const duration = document.createElement("small");
-            duration.textContent = "Duration: " + record.duration;
-
-            date.append(dateStrong, time, duration);
-
-            const details = document.createElement("div");
-            details.className = "outage-maintenance-details";
-
-            const area = document.createElement("strong");
-            area.textContent = record.area;
-
-            const location = document.createElement("span");
-            location.textContent = record.location;
-
-            details.append(area, location);
-
-            const description = document.createElement("div");
-            description.className = "outage-maintenance-description";
-
-            const descriptionText = document.createElement("span");
-            descriptionText.textContent = record.description;
-
-            const reference = document.createElement("small");
-            reference.textContent = "Work Order #" + record.reference;
-
-            description.append(descriptionText, reference);
-
-            item.append(date, details, description);
-            maintenanceList.appendChild(item);
-
-        });
-
-        document.getElementById("scheduledCount").textContent =
-            maintenanceRecords.length;
-
-    }
-
-    // RENDER OUTAGE HISTORY
-    function renderHistory() {
-
-        const searchTerm = searchInput.value.trim().toLowerCase();
-        const selectedType = typeFilter.value;
-
-        const filteredRecords = outageRecords.filter(record => {
-
-            const matchesSearch =
-                record.area.toLowerCase().includes(searchTerm) ||
-                record.note.toLowerCase().includes(searchTerm) ||
-                record.type.toLowerCase().includes(searchTerm);
-
-            const matchesType =
-                selectedType === "All" || record.type === selectedType;
-
-            return matchesSearch && matchesType;
-
-        });
-
-        historyBody.innerHTML = "";
-
-        filteredRecords.forEach(record => {
-
-            const row = document.createElement("tr");
-
-            const dateCell = document.createElement("td");
-            dateCell.textContent = record.date;
-
-            const durationCell = document.createElement("td");
-            durationCell.textContent = record.duration;
-
-            const typeCell = document.createElement("td");
-
-            const typeBadge = document.createElement("span");
-            typeBadge.className =
-                "outage-type-badge " +
-                (record.type === "Scheduled"
-                    ? "outage-type-scheduled"
-                    : record.type === "Reported"
-                        ? "outage-type-reported"
-                        : "outage-type-unscheduled");
-
-            typeBadge.textContent = record.type;
-            typeCell.appendChild(typeBadge);
-
-            const areaCell = document.createElement("td");
-
-            const areaStrong = document.createElement("strong");
-            areaStrong.className = "outage-area-name";
-            areaStrong.textContent = record.area;
-
-            const note = document.createElement("small");
-            note.className = "outage-area-note";
-            note.textContent = record.note;
-
-            areaCell.append(areaStrong, note);
-
-            const statusCell = document.createElement("td");
-
-            const statusBadge = document.createElement("span");
-            statusBadge.className = "outage-history-status";
-            statusBadge.textContent = record.status;
-
-            statusCell.appendChild(statusBadge);
-
-            row.append(
-                dateCell,
-                durationCell,
-                typeCell,
-                areaCell,
-                statusCell
-            );
-
-            historyBody.appendChild(row);
-
-        });
-
-        emptyState.hidden = filteredRecords.length !== 0;
-
-        document.getElementById("historyRecordCount").textContent =
-            "Showing " + filteredRecords.length +
-            " of " + outageRecords.length + " records";
-
-        document.getElementById("incidentCount").textContent =
-            outageRecords.length;
-
-    }
-
-    // UPDATE LAST CHECKED
-    function updateLastChecked() {
-
-        const now = new Date();
-
-        document.getElementById("lastChecked").textContent =
-            "Last checked: " + now.toLocaleString("en-PH", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-                hour: "numeric",
-                minute: "2-digit"
-            });
-
-    }
-
-    // REFRESH BUTTON
-    document.getElementById("refreshAdvisories")
-        .addEventListener("click", function () {
-
-            const button = this;
-            const originalText = button.innerHTML;
-
-            button.disabled = true;
-            button.innerHTML = "<span>↻</span> Refreshing...";
-
-            renderMaintenance();
-            renderHistory();
-            updateLastChecked();
-
-            setTimeout(function () {
-                button.disabled = false;
-                button.innerHTML = originalText;
-            }, 500);
-
-        });
-
-    // SEARCH AND FILTER
-    searchInput.addEventListener("input", renderHistory);
-    typeFilter.addEventListener("change", renderHistory);
-
-    // OPEN REPORT MODAL
-    document.getElementById("openReportModal")
-        .addEventListener("click", function () {
-
-            reportModal.hidden = false;
-            document.getElementById("reportArea").focus();
-
-        });
-
-    // CLOSE REPORT MODAL
-    function closeReportModal() {
-
-        reportModal.hidden = true;
-        reportForm.reset();
-
-    }
-
-    document.getElementById("closeReportModal")
-        .addEventListener("click", closeReportModal);
-
-    document.getElementById("cancelReport")
-        .addEventListener("click", closeReportModal);
-
-    reportModal.addEventListener("click", function (event) {
-
-        if (event.target === reportModal) {
-            closeReportModal();
-        }
-
-    });
-
-    document.addEventListener("keydown", function (event) {
-
-        if (event.key === "Escape" && !reportModal.hidden) {
-            closeReportModal();
-        }
-
-    });
-
-    // SUBMIT OUTAGE REPORT
-    reportForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        const area = document.getElementById("reportArea").value.trim();
-        const date = document.getElementById("reportDate").value;
-        const time = document.getElementById("reportTime").value;
-        const type = document.getElementById("reportType").value;
-        const description = document.getElementById("reportDescription").value.trim();
-
-        if (!area || !date || !time || !description) {
-            alert("Please complete all required fields.");
-            return;
-        }
-
-        outageRecords.unshift({
-            id: Date.now(),
-            date: formatDate(date) + " · " + time,
-            duration: "Pending",
-            type: "Reported",
-            area: area,
-            note: description,
-            status: "Pending Review"
-        });
-
-        closeReportModal();
-
-        // RESET FILTERS SO THE NEW REPORT IS VISIBLE
-        searchInput.value = "";
-        typeFilter.value = "All";
-
-        renderHistory();
-
-        alert(
-            "Your sample outage report has been added to the demonstration history."
-        );
-
-    });
-
-    // INITIAL RENDER
-    renderMaintenance();
-    renderHistory();
-    updateLastChecked();
-
-});
-</script>
-
+    <script src="~/js/outage.js" asp-append-version="true"></script>
 }
