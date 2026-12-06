@@ -15,6 +15,7 @@ namespace KiloWatch.Data
         public DbSet<MonthlySummary> MonthlySummaries => Set<MonthlySummary>();
         public DbSet<Appliance> Appliances => Set<Appliance>();
         public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
+        public DbSet<OutageEvent> OutageEvents => Set<OutageEvent>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

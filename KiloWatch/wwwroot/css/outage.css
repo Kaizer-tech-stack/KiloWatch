@@ -914,3 +914,37 @@
     grid-column: auto;
   }
 }
+
+/* =========================================
+   OUTAGE ADVISORIES ADDITIONS
+   Paste this at the BOTTOM of outage.css
+========================================= */
+
+/* Active power interruption (status card turns red) */
+.outage-status-card.is-outage {
+    border-color: rgba(220, 76, 76, 0.5);
+}
+
+    .outage-status-card.is-outage .outage-status-icon,
+    .outage-status-card.is-outage .outage-status-badge {
+        background: rgba(220, 76, 76, 0.14);
+        color: var(--color-danger, #dc4c4c);
+    }
+
+/* Message shown when a list has no records */
+.outage-empty-note {
+    margin: 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-slate);
+    font-size: 11px;
+}
+
+/* Rows hidden by the search or type filter */
+.outage-table tbody tr[hidden] {
+    display: none;
+}
+
+.outage-empty-state[hidden] {
+    display: none !important;
+}
