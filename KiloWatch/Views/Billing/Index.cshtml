@@ -12,6 +12,12 @@
     var distributionRate = Math.Round(rate * 1.45m / 12.00m, 2);
     var systemLossRate = Math.Round(rate * 0.55m / 12.00m, 2);
     var taxesRate = rate - generationRate - transmissionRate - distributionRate - systemLossRate;
+
+    // Refresh the bill figures every few seconds while the newest month is shown (see report-live.js).
+    var isNewestMonth = !Model.AvailableMonths.Any() || Model.SelectedMonth == Model.AvailableMonths[0].Value;
+    var liveUrl = Model.AccountId.HasValue && isNewestMonth
+        ? Url.Action("Index", "Billing", new { accountId = Model.AccountId })
+        : null;
 }
 
 <style>
@@ -27,7 +33,7 @@
     }
 </style>
 
-<section class="billing-page">
+<section class="billing-page" data-report-live data-live-url="@liveUrl" data-live-month="@Model.SelectedMonth">
 
     <!-- PAGE HEADING -->
     <div class="billing-heading">
@@ -46,6 +52,8 @@
     </div>
 
     <div class="billing-tools no-print">
+      <partial name="_AccountSwitcher"
+               model='new KiloWatch.Models.ViewModels.AccountSwitcherViewModel(Model.Accounts, Model.AccountId, "Billing", "Index")' />
       @if (Model.AvailableMonths.Any())
        {
           <form method="get" asp-controller="Billing" asp-action="Index">
@@ -77,7 +85,7 @@
     </div>
 
     <!-- BILLING SUMMARY -->
-    <div class="billing-summary-grid">
+    <div class="billing-summary-grid" data-live-part="summary">
 
         <article class="billing-summary-card billing-total-card">
             <div class="billing-summary-top">
@@ -233,13 +241,13 @@
                 </div>
             </div>
 
-            <div class="billing-info-highlight">
+            <div class="billing-info-highlight" data-live-part="info-amount">
                 <span>Estimated Amount</span>
                 <strong>₱@Model.TotalCost.ToString("N2")</strong>
                 <small>Based on current recorded consumption</small>
             </div>
 
-            <div class="billing-detail-list">
+            <div class="billing-detail-list" data-live-part="info-details">
 
                 <div>
                     <span>Previous Balance (sample)</span>
@@ -350,7 +358,7 @@
                 <p>Review your previous electricity billing records.</p>
             </div>
 
-            <span class="billing-history-count">@Model.History.Count Records</span>
+            <span class="billing-history-count" data-live-part="history-count">@Model.History.Count Records</span>
         </div>
 
         <div class="billing-table-wrapper">
@@ -363,7 +371,7 @@
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody data-live-part="history">
                     @foreach (var row in Model.History)
                     {
                         <tr>
@@ -454,4 +462,5 @@
 
     <script src="~/js/dashboard-budget.js"
         asp-append-version="true"></script>
+    <script src="~/js/report-live.js" asp-append-version="true"></script>
 }

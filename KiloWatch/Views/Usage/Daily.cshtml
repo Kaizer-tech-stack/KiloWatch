@@ -67,51 +67,82 @@
     .usage-table tr.high-usage td { background: rgba(239, 68, 68, .15); }
     .usage-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: #ef4444; color: #ffffff; }
     .usage-note { color: #94a3b8; font-size: .85rem; margin: 4px 0 12px; }
+    .usage-badge-today { background: #2563eb; }
+    .usage-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 </style>
 
-<section class="dashboard">
+@{
+    // Refresh the figures every few seconds while the newest month is shown, so the
+    // estimated cost keeps up with the meter feed. Older months don't change, so they don't refresh.
+    var isNewestMonth = !Model.AvailableMonths.Any() || Model.SelectedMonth == Model.AvailableMonths[0].Value;
+    var liveUrl = Model.AccountId.HasValue && isNewestMonth
+        ? Url.Action("Daily", "Usage", new { accountId = Model.AccountId })
+        : null;
+}
+
+<section class="dashboard" data-report-live data-live-url="@liveUrl" data-live-month="@Model.SelectedMonth">
     <article class="kt-card usage-report">
         <div class="kt-card-header">
             <div>
                 <h2 class="kt-card-title">Daily Consumption Report</h2>
                 <p class="dashboard-card-subtitle">@Model.AccountLabel · @Model.MonthLabel</p>
             </div>
-            @if (Model.AvailableMonths.Any())
-            {
-                <form method="get" asp-controller="Usage" asp-action="Daily">
-                    <input type="hidden" name="accountId" value="@Model.AccountId" />
-                    <select name="month" onchange="this.form.submit()" aria-label="Month">
-                        @foreach (var option in Model.AvailableMonths)
-                        {
-                            <option value="@option.Value" selected="@(option.Value == Model.SelectedMonth)">@option.Text</option>
-                        }
-                    </select>
-                </form>
-            }
+            <div class="usage-filters">
+                <partial name="_AccountSwitcher"
+                         model='new KiloWatch.Models.ViewModels.AccountSwitcherViewModel(Model.Accounts, Model.AccountId, "Usage", "Daily")' />
+                @if (Model.AvailableMonths.Any())
+                {
+                    <form method="get" asp-controller="Usage" asp-action="Daily">
+                        <input type="hidden" name="accountId" value="@Model.AccountId" />
+                        <select name="month" onchange="this.form.submit()" aria-label="Month">
+                            @foreach (var option in Model.AvailableMonths)
+                            {
+                                <option value="@option.Value" selected="@(option.Value == Model.SelectedMonth)">@option.Text</option>
+                            }
+                        </select>
+                    </form>
+                }
+            </div>
         </div>
 
-        @if (!Model.HasData)
+        @if (!Model.AccountId.HasValue)
+        {
+            <p>Add an electricity account on the Dashboard to see its daily usage.</p>
+        }
+        else if (!Model.HasData)
         {
             <p>No meter readings yet for this account.</p>
         }
         else
         {
-            <div class="usage-summary">
-                <div><span>Total consumption</span><strong>@Model.TotalKwh.ToString("N1") kWh</strong></div>
-                <div><span>Daily average</span><strong>@Model.AverageDailyKwh.ToString("N1") kWh</strong></div>
+            <div class="usage-summary" data-live-part="summary">
+                <div><span>Total consumption</span><strong>@Model.TotalKwh.ToString("N2") kWh</strong></div>
+                <div><span>Daily average</span><strong>@Model.AverageDailyKwh.ToString("N2") kWh</strong></div>
                 <div><span>Estimated cost</span><strong>₱@Model.TotalCost.ToString("N2")</strong></div>
-                <div><span>Peak day</span><strong>@Model.PeakDate?.ToString("MMM dd") · @Model.PeakKwh.ToString("N1") kWh</strong></div>
+                <div><span>Peak day</span><strong>@Model.PeakDate?.ToString("MMM dd") · @Model.PeakKwh.ToString("N2") kWh</strong></div>
                 <div><span>High-usage days</span><strong>@Model.HighUsageDayCount</strong></div>
             </div>
 
-            <p class="usage-note">
+            <p class="usage-note" data-live-part="note">
                 High-usage days are more than 25% above this month's average of @Model.AverageDailyKwh.ToString("N1") kWh
                 (above @Model.HighUsageThreshold.ToString("N1") kWh). They are marked in red.
+                @if (liveUrl != null)
+                {
+                    <span>Today's row is still in progress and updates automatically.</span>
+                }
             </p>
 
             <canvas id="dailyChart" height="110"></canvas>
+            <script type="application/json" id="daily-chart-data" data-live-part="chart">@Json.Serialize(new
+            {
+                labels = Model.Rows.Select(r => r.Date.Day),
+                values = Model.Rows.Select(r => r.DailyKwh),
+                colors = Model.Rows.Select(r => r.IsHighUsage ? "#ef4444" : "#fb923c"),
+                average = Math.Round(Model.AverageDailyKwh, 2),
+                threshold = Math.Round(Model.HighUsageThreshold, 2)
+            })</script>
 
-            <table class="usage-table">
+            <table class="usage-table" data-live-part="table">
                 <thead>
                     <tr><th>Date</th><th>Daily kWh</th><th>Cumulative kWh</th><th>Estimated cost</th></tr>
                 </thead>
@@ -121,6 +152,10 @@
                         <tr class="@(row.IsHighUsage ? "high-usage" : "")">
                             <td>
                                 @row.Date.ToString("MMM dd, yyyy")
+                                @if (row.IsToday)
+                                {
+                                    <span class="usage-badge usage-badge-today">Today</span>
+                                }
                                 @if (row.IsHighUsage)
                                 {
                                     <span class="usage-badge">High usage +@row.PercentAboveAverage.ToString("0.#")%</span>
@@ -150,22 +185,80 @@
     {
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script>
-            Chart.defaults.color = '#cbd5e1';
-            new Chart(document.getElementById('dailyChart'), {
-                type: 'bar',
-                data: {
-                    labels: @Json.Serialize(Model.Rows.Select(r => r.Date.Day)),
-                    datasets: [{
-                        label: 'kWh',
-                        data: @Json.Serialize(Model.Rows.Select(r => r.DailyKwh)),
-                        backgroundColor: @Json.Serialize(Model.Rows.Select(r => r.IsHighUsage ? "#ef4444" : "#fb923c"))
-                    }]
-                },
-                options: {
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true, title: { display: true, text: 'kWh' } } }
+            (function () {
+                function read() {
+                    var el = document.getElementById('daily-chart-data');
+                    return JSON.parse((el && el.textContent) || '{"labels":[],"values":[],"colors":[],"average":0,"threshold":0}');
                 }
-            });
+                var d = read();
+
+                // Level lines across the whole chart: the month's daily average and the
+                // high-usage limit (25% above it). Drawn as lines rather than a line series
+                // so they still span the chart when only one day is recorded.
+                var levels = function () {
+                    return [
+                        { value: d.average, color: '#94a3b8', text: 'Average ' + d.average.toFixed(1) + ' kWh' },
+                        { value: d.threshold, color: '#ef4444', text: 'High usage ' + d.threshold.toFixed(1) + ' kWh' }
+                    ];
+                };
+                var levelLines = {
+                    id: 'levelLines',
+                    afterDatasetsDraw: function (c) {
+                        var area = c.chartArea, y = c.scales.y, ctx = c.ctx;
+                        levels().forEach(function (level) {
+                            if (!(level.value > 0)) return;
+                            var py = y.getPixelForValue(level.value);
+                            if (py < area.top || py > area.bottom) return;
+                            ctx.save();
+                            ctx.strokeStyle = level.color;
+                            ctx.lineWidth = 1.5;
+                            ctx.setLineDash([6, 4]);
+                            ctx.beginPath();
+                            ctx.moveTo(area.left, py);
+                            ctx.lineTo(area.right, py);
+                            ctx.stroke();
+                            ctx.setLineDash([]);
+                            ctx.fillStyle = level.color;
+                            ctx.font = '600 11px sans-serif';
+                            ctx.textAlign = 'right';
+                            ctx.textBaseline = 'bottom';
+                            ctx.fillText(level.text, area.right - 4, py - 3);
+                            ctx.restore();
+                        });
+                    }
+                };
+                // Keep the high-usage line visible even when every day is below it.
+                var yMax = function () {
+                    return Math.max.apply(null, d.values.concat([d.threshold || 0])) * 1.1;
+                };
+
+                Chart.defaults.color = '#cbd5e1';
+                var chart = new Chart(document.getElementById('dailyChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: d.labels,
+                        // maxBarThickness keeps bars slim while only a few days are recorded
+                        // (one day would otherwise stretch across the whole chart).
+                        datasets: [{ label: 'kWh', data: d.values, backgroundColor: d.colors, maxBarThickness: 36, borderRadius: 4 }]
+                    },
+                    options: {
+                        animation: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, suggestedMax: yMax(), title: { display: true, text: 'kWh' } } }
+                    },
+                    plugins: [levelLines]
+                });
+                // report-live.js swaps in the new chart data; redraw from it.
+                window.addEventListener('kilowatch:report-refreshed', function () {
+                    d = read();
+                    chart.data.labels = d.labels;
+                    chart.data.datasets[0].data = d.values;
+                    chart.data.datasets[0].backgroundColor = d.colors;
+                    chart.options.scales.y.suggestedMax = yMax();
+                    chart.update();
+                });
+            })();
         </script>
     }
+    <script src="~/js/report-live.js" asp-append-version="true"></script>
 }

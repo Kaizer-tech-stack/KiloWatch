@@ -1,0 +1,19 @@
+@model KiloWatch.Models.ViewModels.AccountSwitcherViewModel
+@*
+    Switch between the signed-in user's Meralco accounts on a report page.
+    Choosing an account reloads the page for that account (its newest month).
+*@
+@if (Model.Accounts.Count > 0)
+{
+    <form method="get" asp-controller="@Model.Controller" asp-action="@Model.Action" class="kw-account-switcher">
+        <label class="visually-hidden" for="kw-report-account">Electricity account</label>
+        <select id="kw-report-account" name="accountId" onchange="this.form.submit()"
+                aria-label="Electricity account" @(Model.Accounts.Count == 1 ? "disabled" : null)>
+            @foreach (var account in Model.Accounts)
+            {
+                <option value="@account.Id" selected="@(account.Id == Model.SelectedAccountId)">@account.Label</option>
+            }
+        </select>
+        <noscript><button type="submit">Show</button></noscript>
+    </form>
+}
