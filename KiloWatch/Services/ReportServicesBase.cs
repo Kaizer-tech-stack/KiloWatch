@@ -1,6 +1,7 @@
 ﻿using KiloWatch.Data;
 using KiloWatch.Helpers;
 using KiloWatch.Models;
+using KiloWatch.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace KiloWatch.Services;
@@ -28,6 +29,16 @@ public abstract class ReportServiceBase
             ? await query.FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
             : await query.OrderBy(a => a.MeralcoAccountId).FirstOrDefaultAsync();
     }
+
+    /// <summary>The user's own accounts, for the account switcher on report pages.</summary>
+    protected async Task<List<AccountOption>> GetAccountOptionsAsync(int userId) =>
+        userId <= 0
+            ? new List<AccountOption>()
+            : await Db.MeralcoAccounts
+                .Where(a => a.UserId == userId)
+                .OrderBy(a => a.MeralcoAccountId)
+                .Select(a => new AccountOption { Id = a.MeralcoAccountId, Label = a.AccountLabel })
+                .ToListAsync();
 
     protected Task<MeterReading?> GetLatestReadingAsync(int accountId) =>
         Db.MeterReadings

@@ -12,7 +12,10 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
 
     public async Task<DailyReportViewModel> GetAsync(int userId, int? accountId, string? month)
     {
-        var model = new DailyReportViewModel();
+        var model = new DailyReportViewModel
+        {
+            Accounts = await GetAccountOptionsAsync(userId)
+        };
 
         var account = await GetAccountAsync(userId, accountId);
         if (account == null) return model;

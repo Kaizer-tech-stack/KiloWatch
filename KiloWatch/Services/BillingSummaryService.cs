@@ -10,7 +10,11 @@ public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
 
     public async Task<BillingSummaryViewModel> GetAsync(int userId, int? accountId, string? month)
     {
-        var model = new BillingSummaryViewModel { MonthlyBudget = DefaultMonthlyBudget };
+        var model = new BillingSummaryViewModel
+        {
+            MonthlyBudget = DefaultMonthlyBudget,
+            Accounts = await GetAccountOptionsAsync(userId)
+        };
 
         var account = await GetAccountAsync(userId, accountId);
         if (account == null) return model;

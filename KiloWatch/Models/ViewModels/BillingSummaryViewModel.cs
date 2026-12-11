@@ -4,6 +4,7 @@
     {
         public int? AccountId { get; set; }
         public string AccountLabel { get; set; } = string.Empty;
+        public List<AccountOption> Accounts { get; set; } = new();
         public bool HasData { get; set; }
         public string SelectedMonth { get; set; } = string.Empty;
         public string MonthLabel { get; set; } = string.Empty;
