@@ -26,10 +26,18 @@
     <div class="appliance-notice">
         <span class="appliance-notice-icon">ⓘ</span>
         <p>
-            <strong>Sample household data.</strong>
-            Appliance readings and estimated costs are illustrative.
-            Actual consumption may vary depending on appliance usage.
+            <strong>Demo appliance inventory.</strong>
+            <span id="kwAuditAccount">Loading selected account…</span>
+            Estimates use the entered power, quantity and daily hours, not live meter readings.
+            Changes are saved in this browser tab only.
         </p>
+    </div>
+
+    <div class="kw-audit-sync-tools">
+        <a asp-controller="Dashboard" asp-action="Index">Change electricity account</a>
+        <a asp-controller="Usage" asp-action="Index">View appliance consumption</a>
+        <button type="button" class="appliance-add-button" id="kwLoadSample" hidden>Load fictional sample appliances</button>
+        <p id="kwAuditSyncStatus" role="status" aria-live="polite"></p>
     </div>
 
     <!-- OVERVIEW -->
@@ -47,7 +55,7 @@
                 <span class="appliance-stat-label">Total Appliances</span>
                 <span class="appliance-stat-icon">▦</span>
             </div>
-            <h3 id="totalAppliances">6</h3>
+            <h3 id="totalAppliances">—</h3>
             <p>Registered household appliances</p>
         </article>
 
@@ -56,7 +64,7 @@
                 <span class="appliance-stat-label">Daily Consumption</span>
                 <span class="appliance-stat-icon">ϟ</span>
             </div>
-            <h3 id="dailyConsumption">15.88 <small>kWh</small></h3>
+            <h3 id="dailyConsumption">— <small>kWh</small></h3>
             <p>Estimated electricity usage per day</p>
         </article>
 
@@ -65,7 +73,7 @@
                 <span class="appliance-stat-label">Monthly Consumption</span>
                 <span class="appliance-stat-icon">▤</span>
             </div>
-            <h3 id="monthlyConsumption">476.40 <small>kWh</small></h3>
+            <h3 id="monthlyConsumption">— <small>kWh</small></h3>
             <p>Based on a 30-day estimate</p>
         </article>
 
@@ -74,7 +82,7 @@
                 <span class="appliance-stat-label">Estimated Monthly Cost</span>
                 <span class="appliance-stat-icon">₱</span>
             </div>
-            <h3 id="monthlyCost">₱5,716.80</h3>
+            <h3 id="monthlyCost">—</h3>
             <p>Calculated using ₱12.00 per kWh</p>
         </article>
 
@@ -150,7 +158,7 @@
                         <label for="applianceHours">Hours Used Per Day</label>
                         <input type="number" id="applianceHours"
                                placeholder="e.g. 8"
-                               min="0.1" max="24" step="0.1" required>
+                               min="0" max="24" step="0.1" required>
                     </div>
 
                 </div>
@@ -178,7 +186,7 @@
             </div>
 
             <span class="appliance-record-count" id="recordCount">
-                6 appliances
+                Loading appliances…
             </span>
         </div>
 
@@ -244,14 +252,14 @@
                 <div class="appliance-top-icon">ϟ</div>
                 <div>
                     <p class="appliance-top-label">TOP CONSUMER</p>
-                    <h3 id="topApplianceName">Air Conditioner</h3>
-                    <p id="topApplianceUsage">9.60 kWh per day</p>
+                    <h3 id="topApplianceName">—</h3>
+                    <p id="topApplianceUsage">—</p>
                 </div>
             </div>
 
             <div class="appliance-top-footer">
                 <span>Estimated monthly consumption</span>
-                <strong id="topApplianceMonthly">288.00 kWh</strong>
+                <strong id="topApplianceMonthly">—</strong>
             </div>
         </section>
 
@@ -353,7 +361,7 @@
                     <div class="appliance-field">
                         <label for="editHours">Hours Used Per Day</label>
                         <input type="number" id="editHours"
-                               min="0.1" max="24" step="0.1" required>
+                               min="0" max="24" step="0.1" required>
                     </div>
 
                 </div>
@@ -385,21 +393,50 @@
 </section>
 
 @section Scripts {
+<script src="~/js/appliance-store.js" asp-append-version="true"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const ELECTRICITY_RATE = 12;
+    const ELECTRICITY_RATE = 12; // Illustrative rate; shared store also uses 12.
     const DAYS_PER_MONTH = 30;
 
-    // INITIAL SAMPLE HOUSEHOLD APPLIANCES
-    let appliances = [
-        { id: 1, name: "Air Conditioner", category: "Cooling", watts: 1200, quantity: 1, hours: 8 },
-        { id: 2, name: "Refrigerator", category: "Kitchen", watts: 150, quantity: 1, hours: 24 },
-        { id: 3, name: "Television", category: "Entertainment", watts: 100, quantity: 1, hours: 5 },
-        { id: 4, name: "LED Lights", category: "Lighting", watts: 10, quantity: 8, hours: 6 },
-        { id: 5, name: "Electric Fan", category: "Cooling", watts: 60, quantity: 2, hours: 10 },
-        { id: 6, name: "Washing Machine", category: "Laundry", watts: 500, quantity: 1, hours: 1 }
-    ];
+    // One shared inventory for the selected demo account.
+    const store = window.KiloWatchApplianceStore;
+    const syncStatus = document.getElementById("kwAuditSyncStatus");
+    if (!store) {
+        syncStatus.textContent = "Appliance store unavailable. Check script imports.";
+        document.getElementById("showAddForm").disabled = true;
+        return;
+    }
+    const context = store.context();
+    let loaded = store.load(context);
+    let appliances = loaded.records;
+    const sampleButton = document.getElementById("kwLoadSample");
+    document.getElementById("kwAuditAccount").textContent = context.label + " — fictional data only.";
+    function refreshStorageStatus() {
+        sampleButton.hidden = !loaded.ok || appliances.length !== 0;
+        document.getElementById("showAddForm").disabled = !loaded.ok;
+        if (!loaded.ok) syncStatus.textContent = loaded.message;
+    }
+    function persistInventory() {
+        const result = store.save(context, appliances);
+        if (!result.ok) {
+            loaded = store.load(context);
+            appliances = loaded.records;
+            syncStatus.textContent = result.message;
+        } else {
+            loaded = store.load(context);
+            appliances = loaded.records;
+            syncStatus.textContent = "Demo inventory saved. Real-Time Usage will use these estimates.";
+        }
+        refreshStorageStatus();
+    }
+    sampleButton.addEventListener("click", () => {
+        if (!loaded.ok || appliances.length) return;
+        appliances = store.samples();
+        persistInventory();
+        updateDashboard();
+    });
 
     // GENERAL ELEMENTS
     const tableBody = document.getElementById("applianceTableBody");
@@ -445,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // CALCULATIONS
     function getDailyUsage(appliance) {
-        return (appliance.watts * appliance.quantity * appliance.hours) / 1000;
+        return store.daily(appliance);
     }
 
     function getMonthlyUsage(appliance) {
@@ -656,6 +693,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // REFRESH DASHBOARD
     function updateDashboard() {
+        if (!loaded.ok) {
+            for (const id of ["totalAppliances", "dailyConsumption", "monthlyConsumption", "monthlyCost", "topApplianceName", "topApplianceUsage", "topApplianceMonthly"]) {
+                document.getElementById(id).textContent = "—";
+            }
+            tableBody.replaceChildren();
+            document.getElementById("consumptionBreakdown").textContent = loaded.message || "Inventory unavailable.";
+            document.getElementById("recordCount").textContent = "Inventory unavailable";
+            return;
+        }
         updateOverview();
         renderTable();
         renderBreakdown();
@@ -682,7 +728,7 @@ document.addEventListener("DOMContentLoaded", function () {
             updatedQuantity < 1 ||
             updatedQuantity > 100 ||
             !Number.isFinite(updatedHours) ||
-            updatedHours <= 0 ||
+            updatedHours < 0 ||
             updatedHours > 24
         ) {
             alert("Please enter valid appliance information.");
@@ -707,6 +753,7 @@ document.addEventListener("DOMContentLoaded", function () {
         appliance.quantity = updatedQuantity;
         appliance.hours = updatedHours;
 
+        persistInventory();
         closeEditModal();
         updateDashboard();
     });
@@ -730,6 +777,7 @@ document.addEventListener("DOMContentLoaded", function () {
             appliance => appliance.id !== pendingDeleteId
         );
 
+        persistInventory();
         closeDeleteModal();
         updateDashboard();
     });
@@ -785,14 +833,14 @@ document.addEventListener("DOMContentLoaded", function () {
             !category ||
             !Number.isFinite(watts) || watts <= 0 || watts > 100000 ||
             !Number.isInteger(quantity) || quantity < 1 || quantity > 100 ||
-            !Number.isFinite(hours) || hours <= 0 || hours > 24
+            !Number.isFinite(hours) || hours < 0 || hours > 24
         ) {
             alert("Please enter valid appliance details. Hours used must be between 0 and 24.");
             return;
         }
 
         appliances.push({
-            id: Date.now(),
+            id: store.newId(),
             name,
             category,
             watts,
@@ -800,6 +848,7 @@ document.addEventListener("DOMContentLoaded", function () {
             hours
         });
 
+        persistInventory();
         closeForm();
         updateDashboard();
     });
@@ -808,7 +857,9 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.addEventListener("input", renderTable);
 
     // INITIAL PAGE RENDER
+    refreshStorageStatus();
     updateDashboard();
+    window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 
 });
 </script>

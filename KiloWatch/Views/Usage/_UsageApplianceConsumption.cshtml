@@ -1,0 +1,31 @@
+<section class="kt-card kw-appliance-card kw-dynamic-usage" data-kw-dynamic-usage aria-labelledby="kw-dynamic-usage-title">
+    <div class="kw-appliance-header">
+        <div>
+            <h2 id="kw-dynamic-usage-title" class="kw-appliance-title">Appliance Consumption</h2>
+            <p class="kw-appliance-subtitle">Estimated energy usage from your Appliance Audit inventory.</p>
+        </div>
+        <span class="kw-appliance-badge">Estimated · Demo</span>
+    </div>
+    <div class="kw-du-context">
+        <span data-kw-du-account>Loading account…</span>
+        <a asp-controller="Dashboard" asp-action="Index">Change account</a>
+    </div>
+    <div class="kw-appliance-total">
+        <div><span class="kw-total-label">Total estimated consumption</span><strong data-kw-du-total>—</strong></div>
+        <span class="kw-total-caption" data-kw-du-count>—</span>
+        <div class="kw-du-composition" data-kw-du-composition aria-hidden="true"></div>
+    </div>
+    <div class="kw-du-controls" data-kw-du-controls>
+        <label>Estimate period<select data-kw-du-period><option value="1">Daily</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
+        <label>Sort by<select data-kw-du-sort><option value="highest">Highest usage</option><option value="lowest">Lowest usage</option><option value="name">Name</option></select></label>
+        <label class="kw-du-check"><input type="checkbox" data-kw-du-group /> Group appliances below 5%</label>
+    </div>
+    <p data-kw-du-note class="kw-du-note">Estimates assume the same daily schedule throughout the selected period.</p>
+    <div class="kw-appliance-list" data-kw-du-list></div>
+    <p data-kw-du-empty role="status" hidden></p>
+    <div class="kw-appliance-footer">
+        <span>Calculated from watts × quantity × hours. Costs use an illustrative ₱12/kWh rate. Not actual meter readings or historical data.</span>
+        <a asp-controller="Appliance" asp-action="Index" class="kw-du-link">Manage appliances in Appliance Audit <span aria-hidden="true">→</span></a>
+    </div>
+    <noscript>Enable JavaScript to display the local demonstration inventory.</noscript>
+</section>
