@@ -1,3 +1,8 @@
+@{
+    int? usageAccountId = int.TryParse(Context.Request.Query["accountId"], out var parsedUsageAccountId)
+        ? parsedUsageAccountId
+        : null;
+}
 <section class="kt-card kw-appliance-card kw-dynamic-usage" data-kw-dynamic-usage aria-labelledby="kw-dynamic-usage-title">
     <div class="kw-appliance-header">
         <div>
@@ -9,6 +14,8 @@
     <div class="kw-du-context">
         <span data-kw-du-account>Loading account…</span>
         <a asp-controller="Dashboard" asp-action="Index">Change account</a>
+        <a class="kw-du-link" asp-controller="Usage" asp-action="Daily"
+           asp-route-accountId="@usageAccountId">Open daily consumption report</a>
     </div>
     <div class="kw-appliance-total">
         <div><span class="kw-total-label">Total estimated consumption</span><strong data-kw-du-total>—</strong></div>
