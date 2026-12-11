@@ -2,6 +2,7 @@
 {
     public class BillingSummaryViewModel
     {
+        public int? AccountId { get; set; }
         public string AccountLabel { get; set; } = string.Empty;
         public bool HasData { get; set; }
         public string SelectedMonth { get; set; } = string.Empty;

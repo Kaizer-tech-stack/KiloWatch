@@ -857,22 +857,29 @@
 
             const response = await fetch(actionUrl, {
                 method: "POST",
-                headers: token ? { RequestVerificationToken: token } : {},
+                headers: {
+                    Accept: "application/json",
+                    "X-Requested-With": "XMLHttpRequest",
+                    ...(token ? { RequestVerificationToken: token } : {}),
+                },
                 body: formData,
             });
 
-            if (!response.ok) {
+            const result = await response.json();
+            if (!response.ok || !result.success || !result.accountId) {
                 busy = false;
                 failed = true;
-                showError("Could not save account to the server.");
+                showError(result.message || "Could not save account to the server.");
                 update();
                 return;
             }
 
+            const accountId = Number(result.accountId);
             const r = {
-                id: id(),
+                id: String(accountId),
+                dbId: accountId,
                 demoCAN: digits,
-                label: label.value.trim() || `Meter ${records.length + 1}`,
+                label: result.label || label.value.trim() || `Meter ${records.length + 1}`,
                 members: [],
             };
 
@@ -895,12 +902,10 @@
 
             emit();
 
-            setTimeout(() => {
-                if (dialog.open && saved) {
-                    dialog.close();
-                    dashboardResume();
-                }
-            }, 350);
+            dialog.close();
+            const dashboardUrl = new URL("/Dashboard/Index", window.location.origin);
+            dashboardUrl.searchParams.set("accountId", String(accountId));
+            window.location.assign(dashboardUrl.toString());
         } catch {
             busy = false;
             failed = true;

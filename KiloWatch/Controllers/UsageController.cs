@@ -1,8 +1,10 @@
 using KiloWatch.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace KiloWatch.Controllers;
 
+[Authorize]
 public class UsageController : Controller
 {
     private readonly IDailyReportService _dailyReport;

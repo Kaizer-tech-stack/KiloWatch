@@ -25,6 +25,7 @@ namespace KiloWatch.Controllers
             string? label,
             string? accountName)
         {
+            var wantsJson = Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!int.TryParse(userIdClaim, out int userId))
             {
@@ -35,12 +36,14 @@ namespace KiloWatch.Controllers
 
             if (!Regex.IsMatch(cleanedCan, @"^\d{10}$"))
             {
+                if (wantsJson) return BadRequest(new { success = false, message = "Please enter a valid 10-digit Meralco Account Number (CAN)." });
                 TempData["AccountError"] = "Please enter a valid 10-digit Meralco Account Number (CAN).";
                 return RedirectToAction("Index", "Dashboard");
             }
 
             if (string.IsNullOrWhiteSpace(accountName))
             {
+                if (wantsJson) return BadRequest(new { success = false, message = "Please enter a sample registered account name." });
                 TempData["AccountError"] = "Please enter a sample registered account name.";
                 return RedirectToAction("Index", "Dashboard");
             }
@@ -50,6 +53,7 @@ namespace KiloWatch.Controllers
 
             if (alreadyExists)
             {
+                if (wantsJson) return Conflict(new { success = false, message = "This Meralco Account Number is already registered." });
                 TempData["AccountError"] = "This Meralco Account Number is already registered.";
                 return RedirectToAction("Index", "Dashboard");
             }
@@ -71,13 +75,15 @@ namespace KiloWatch.Controllers
             {
                 ReadingDate = now,
                 SyncedAt = now,
-                CumulativeKwh = Random.Shared.Next(1_000, 10_001),
+                CumulativeKwh = 0m,
                 IntervalKwh = 0m,
                 EstimatedCost = 0m
             });
 
             await _context.MeralcoAccounts.AddAsync(newAccount);
             await _context.SaveChangesAsync();
+
+            if (wantsJson) return Json(new { success = true, accountId = newAccount.MeralcoAccountId, label = newAccount.AccountLabel });
 
             TempData["AccountSuccess"] = "Demo Meralco account saved!";
             return RedirectToAction("Index", "Dashboard");

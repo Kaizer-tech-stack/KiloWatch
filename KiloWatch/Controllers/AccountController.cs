@@ -26,8 +26,24 @@ public class AccountController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Register(string fullName, string email, string password)
+    public async Task<IActionResult> Register(string fullName, string email, string password, string confirmPassword, bool agreeToTerms)
     {
+        if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email) || password.Length < 8)
+        {
+            ViewBag.Error = "Enter your name, a valid email, and a password of at least 8 characters.";
+            return View();
+        }
+        if (!string.Equals(password, confirmPassword, StringComparison.Ordinal))
+        {
+            ViewBag.Error = "Passwords do not match.";
+            return View();
+        }
+        if (!agreeToTerms)
+        {
+            ViewBag.Error = "You must agree to the Terms and Conditions and Privacy Policy.";
+            return View();
+        }
+        email = email.Trim();
         if (await _context.Users.AnyAsync(u => u.Email == email))
         {
             ViewBag.Error = "An account with this email already exists.";
@@ -84,7 +100,7 @@ public class AccountController : Controller
         var authProperties = new AuthenticationProperties
         {
             IsPersistent = rememberMe,
-            ExpiresUtc = rememberMe ? DateTimeOffset.UtcNow.AddDays(7) : DateTimeOffset.UtcNow.AddSeconds(5)
+            ExpiresUtc = rememberMe ? DateTimeOffset.UtcNow.AddDays(7) : DateTimeOffset.UtcNow.AddHours(12)
         };
 
         // Pass authProperties here so IsPersistent and ExpiresUtc take effect

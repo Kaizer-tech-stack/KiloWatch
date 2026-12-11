@@ -9,7 +9,7 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
 {
     // A day is "high usage" when it is more than 25% above the month's average.
     private const decimal SpikeFactor = 1.25m;
-    public DailyReportService(ApplicationDbContext db) : base(db) { }
+    public DailyReportService(ApplicationDbContext db, IHttpContextAccessor httpContextAccessor) : base(db, httpContextAccessor) { }
 
     public async Task<DailyReportViewModel> GetAsync(int? accountId, string? month)
     {
@@ -17,6 +17,7 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
 
         var account = await GetAccountAsync(accountId);
         if (account == null) return model;
+        model.AccountId = account.MeralcoAccountId;
         model.AccountLabel = account.AccountLabel;
 
         // Months that have readings, newest first

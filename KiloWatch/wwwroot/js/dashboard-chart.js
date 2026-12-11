@@ -117,10 +117,10 @@
   render();
 
   window.KiloWatchDashboardChart = {
-    updateMonthly(next) {
+    updatePeriod(name, next) {
       if (!next || !next.labels?.length) return;
-      data.monthly = { ...next, isSample: false };
-      if (period === "monthly") render();
+      data[name] = { ...next, isSample: false };
+      if (period === name) render();
     },
   };
 })();

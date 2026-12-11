@@ -8,7 +8,7 @@ public class BudgetAlertService : ReportServiceBase, IBudgetAlertService
     private const decimal WarningPercent = 80m;
     private const decimal LimitPercent = 100m;
 
-    public BudgetAlertService(ApplicationDbContext db) : base(db) { }
+    public BudgetAlertService(ApplicationDbContext db, IHttpContextAccessor httpContextAccessor) : base(db, httpContextAccessor) { }
 
     public async Task<BudgetAlertViewModel> GetAsync(int? accountId)
     {

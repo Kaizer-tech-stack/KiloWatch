@@ -5,7 +5,7 @@ namespace KiloWatch.Services;
 
 public class MonthComparisonService : ReportServiceBase, IMonthComparisonService
 {
-    public MonthComparisonService(ApplicationDbContext db) : base(db) { }
+    public MonthComparisonService(ApplicationDbContext db, IHttpContextAccessor httpContextAccessor) : base(db, httpContextAccessor) { }
 
     public async Task<MonthComparisonViewModel> GetAsync(int? accountId)
     {

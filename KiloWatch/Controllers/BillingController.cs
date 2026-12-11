@@ -1,9 +1,11 @@
 using System.Text;
 using KiloWatch.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace KiloWatch.Controllers;
 
+[Authorize]
 public class BillingController : Controller
 {
     private readonly IBillingSummaryService _billing;

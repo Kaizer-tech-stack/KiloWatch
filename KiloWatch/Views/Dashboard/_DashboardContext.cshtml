@@ -1,6 +1,6 @@
 @model KiloWatch.Models.ViewModels.DashboardViewModel
 
-<section class="kw-context" data-kw-dashboard-context aria-labelledby="kw-context-title">
+<section class="kw-context" data-kw-dashboard-context data-selected-account-id="@Model.SelectedAccountId" aria-labelledby="kw-context-title">
     <div class="kw-context-header">
         <div>
             <span class="kw-context-kicker">HOUSEHOLD / ENERGY PROFILE</span>
@@ -29,7 +29,7 @@
                                 ? can.Substring(can.Length - 4)
                                 : can;
 
-                            <option value="@acct.MeralcoAccountId"
+                            <option value="@acct.MeralcoAccountId" selected="@(acct.MeralcoAccountId == Model.SelectedAccountId ? "selected" : null)"
                                     data-can="@can"
                                     data-last4="@last4">
                                 @acct.AccountLabel (••••••@last4)

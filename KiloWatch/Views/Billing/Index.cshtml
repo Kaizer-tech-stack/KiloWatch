@@ -40,6 +40,7 @@
       @if (Model.AvailableMonths.Any())
        {
           <form method="get" asp-controller="Billing" asp-action="Index">
+              <input type="hidden" name="accountId" value="@Model.AccountId" />
               <select name="month" onchange="this.form.submit()" aria-label="Billing month">
                   @foreach (var option in Model.AvailableMonths)
                   {
@@ -50,7 +51,7 @@
         }
       @if (Model.HasData)
        {
-           <a class="billing-tool-btn" asp-controller="Billing" asp-action="ExportCsv" asp-route-month="@Model.SelectedMonth">Download CSV</a>
+           <a class="billing-tool-btn" asp-controller="Billing" asp-action="ExportCsv" asp-route-accountId="@Model.AccountId" asp-route-month="@Model.SelectedMonth">Download CSV</a>
            <button type="button" class="billing-tool-btn" onclick="window.print()">Print</button>
        }
     </div>    

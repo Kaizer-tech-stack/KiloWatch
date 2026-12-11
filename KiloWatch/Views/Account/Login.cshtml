@@ -68,6 +68,8 @@
                   method="post"
                   class="auth-form">
 
+                @if (ViewBag.Error != null) { <p class="auth-error" role="alert">@ViewBag.Error</p> }
+
                 <div class="auth-form-group">
                     <label for="email">Email address</label>
                     <input
@@ -82,7 +84,7 @@
                 <div class="auth-form-group">
                     <div class="auth-label-row">
                         <label for="password">Password</label>
-                        <a href="#" class="auth-text-link">Forgot password?</a>
+                        <span class="auth-text-link" aria-label="Password recovery is not available yet">Password recovery unavailable</span>
                     </div>
 
                     <input

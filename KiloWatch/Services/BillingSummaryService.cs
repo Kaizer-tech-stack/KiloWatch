@@ -7,7 +7,7 @@ namespace KiloWatch.Services;
 
 public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
 {
-    public BillingSummaryService(ApplicationDbContext db) : base(db) { }
+    public BillingSummaryService(ApplicationDbContext db, IHttpContextAccessor httpContextAccessor) : base(db, httpContextAccessor) { }
 
     public async Task<BillingSummaryViewModel> GetAsync(int? accountId, string? month)
     {
@@ -15,6 +15,7 @@ public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
 
         var account = await GetAccountAsync(accountId);
         if (account == null) return model;
+        model.AccountId = account.MeralcoAccountId;
         model.AccountLabel = account.AccountLabel;
         model.RatePerKwh = account.RatePerKwh;
 

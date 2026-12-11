@@ -128,6 +128,22 @@ public class DashboardController : Controller
         var billing = await _billing.GetAsync(account.MeralcoAccountId, null);
         var comparison = await _monthComparison.GetAsync(account.MeralcoAccountId);
         var alerts = await _alerts.GetAsync(account.MeralcoAccountId);
+        var chartReadings = await _context.MeterReadings
+            .Where(r => r.MeralcoAccountId == account.MeralcoAccountId
+                     && r.ReadingDate >= latest.ReadingDate.AddDays(-55))
+            .ToListAsync();
+        var latestDay = latest.ReadingDate.Date;
+        var dailyLabels = Enumerable.Range(0, 7)
+            .Select(offset => latestDay.AddDays(offset - 6)).ToList();
+        var dailyCurrent = dailyLabels.Select(day => chartReadings
+            .Where(r => r.ReadingDate.Date == day).Sum(r => r.IntervalKwh)).ToList();
+        var dailyPrevious = Enumerable.Range(7, 7)
+            .Select(offset => latestDay.AddDays(-offset))
+            .Select(day => chartReadings.Where(r => r.ReadingDate.Date == day).Sum(r => r.IntervalKwh)).ToList();
+        var weeklyCurrent = Enumerable.Range(0, 4).Reverse().Select(week => Enumerable.Range(0, 7)
+            .Sum(day => chartReadings.Where(r => r.ReadingDate.Date == latestDay.AddDays(-(week * 7 + day))).Sum(r => r.IntervalKwh))).ToList();
+        var weeklyPrevious = Enumerable.Range(4, 4).Reverse().Select(week => Enumerable.Range(0, 7)
+            .Sum(day => chartReadings.Where(r => r.ReadingDate.Date == latestDay.AddDays(-(week * 7 + day))).Sum(r => r.IntervalKwh))).ToList();
         var latestReadingDateUtc = DateTime.SpecifyKind(latest.ReadingDate, DateTimeKind.Utc);
 
         return Json(new
@@ -157,6 +173,22 @@ public class DashboardController : Controller
                 comparison.Labels,
                 comparison.Current,
                 comparison.Previous
+            },
+            daily = new
+            {
+                labels = dailyLabels.Select(day => day.ToString("ddd")),
+                current = dailyCurrent,
+                previous = dailyPrevious,
+                period = "Last 7 days",
+                average = "Daily average"
+            },
+            weekly = new
+            {
+                labels = new[] { "Week 1", "Week 2", "Week 3", "Week 4" },
+                current = weeklyCurrent,
+                previous = weeklyPrevious,
+                period = "Last 4 weeks",
+                average = "Weekly average"
             },
             alerts = alerts.Alerts.Select(a => new { a.Level, a.Title, a.Message })
         });

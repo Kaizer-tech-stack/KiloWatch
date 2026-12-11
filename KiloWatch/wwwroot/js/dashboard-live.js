@@ -62,6 +62,16 @@
   }
 
   function updateLiveValues(data) {
+    window.KiloWatchDashboardChart?.updatePeriod("daily", data.daily);
+    window.KiloWatchDashboardChart?.updatePeriod("weekly", data.weekly);
+    window.KiloWatchDashboardChart?.updatePeriod("monthly", data.comparison ? {
+      labels: data.comparison.labels,
+      current: data.comparison.current,
+      previous: data.comparison.previous,
+      period: `${data.comparison.currentLabel} vs ${data.comparison.previousLabel}`,
+      average: "Daily average",
+    } : null);
+    window.dispatchEvent(new CustomEvent("kilowatch:dashboard-live-update", { detail: data }));
     if (data.latestReadingToken && data.latestReadingToken === root.dataset.lastReadingToken) {
       return;
     }
@@ -82,14 +92,6 @@
     }
 
     updateBill(data.billing);
-    window.KiloWatchDashboardChart?.updateMonthly({
-      labels: data.comparison.labels,
-      current: data.comparison.current,
-      previous: data.comparison.previous,
-      period: `${data.comparison.currentLabel} vs ${data.comparison.previousLabel}`,
-      average: "Daily average",
-    });
-
     const alertList = root.querySelector("[data-live-alert-list]");
     if (alertList) {
       const alerts = data.alerts || [];
@@ -129,5 +131,5 @@
     window.setTimeout(poll, intervalMs);
   }
 
-  window.setTimeout(poll, intervalMs);
+  poll();
 })();

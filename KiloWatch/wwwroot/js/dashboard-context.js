@@ -115,57 +115,14 @@
       function render() {
         if (!select || !detail) return;
 
-        // Always retrieve the latest account adapter
         const api = window.KiloWatchDemoAccounts;
-
-        const snapshot = api?.getSnapshot();
-
-        const accounts = snapshot?.accounts || [];
-
-        select.replaceChildren();
-
-        /* NO AVAILABLE ACCOUNTS */
-
-        if (!accounts.length) {
-          const option = new Option("No demo account selected", "");
-
-          select.add(option);
-
-          select.disabled = true;
-
-          detail.textContent = api
+        select.disabled = select.options.length === 0 || !select.value;
+        const option = select.selectedOptions[0];
+        detail.textContent = option?.dataset.last4
+          ? `Account ending in ${option.dataset.last4} · Demo account`
+          : api
             ? "Add a fictional account to get started."
-            : "Account manager unavailable. Check the v4 script order.";
-        } else {
-          /* POPULATE ACCOUNT DROPDOWN */
-
-          for (const account of accounts) {
-            select.add(
-              new Option(
-                `${account.label} · ${account.maskedCAN}${
-                  account.id === snapshot.defaultId ? " (Default)" : ""
-                }`,
-                account.id,
-              ),
-            );
-          }
-
-          select.value = snapshot.activeId || "";
-
-          select.disabled = false;
-
-          const selected = accounts.find(
-            (account) => account.id === snapshot.activeId,
-          );
-
-          /* ACTIVE ACCOUNT DETAILS */
-
-          detail.textContent = selected
-            ? `${selected.maskedCAN} · Unverified demo${
-                selected.id === snapshot.defaultId ? " · Default" : ""
-              }`
-            : "Choose an account reference.";
-        }
+            : "No saved electricity account.";
 
         /* LINK ACCOUNT BUTTONS */
 
@@ -182,15 +139,12 @@
             ============================================= */
 
       select?.addEventListener("change", () => {
-        const selected = window.KiloWatchDemoAccounts?.select(select.value);
-
-        if (status) {
-          status.textContent = selected
-            ? "Account reference selected. Electricity readings remain shared sample data."
-            : "Unable to change the account reference.";
-        }
-
-        render();
+        const accountId = Number(select.value);
+        if (!Number.isInteger(accountId) || accountId <= 0) return;
+        if (status) status.textContent = "Loading the selected account…";
+        const url = new URL(window.location.href);
+        url.searchParams.set("accountId", String(accountId));
+        window.location.assign(url.toString());
       });
 
       /* =============================================

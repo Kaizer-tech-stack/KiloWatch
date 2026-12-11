@@ -4,9 +4,8 @@
   const root = document.querySelector("[data-energy-insights]");
   const data = window.KiloWatchDashboardData;
   if (!root || !data) return;
-  const { current, previous, labels } = data.consumption.daily;
-  const { monthlyConsumption, averageRate, monthlyBudget, projectedBill } =
-    data.billing;
+  let daily = data.consumption.daily;
+  let billingData = data.billing;
   const sum = (values) => values.reduce((a, b) => a + b, 0);
   const fmt = (value, digits = 1) =>
     value.toLocaleString("en-PH", {
@@ -17,7 +16,10 @@
   const set = (key, value) => {
     root.querySelector(`[data-insight="${key}"]`).textContent = value;
   };
-  const peak = Math.max(...current);
+  function render() {
+  const { current, previous, labels } = daily;
+  const { monthlyConsumption, averageRate, monthlyBudget, projectedBill } = billingData;
+  const peak = current.length ? Math.max(...current) : 0;
   const day =
     {
       Mon: "Monday",
@@ -112,4 +114,19 @@
   }
   reduction.addEventListener("change", updateSavings);
   updateSavings();
+  }
+  render();
+  window.addEventListener("kilowatch:dashboard-live-update", (event) => {
+    const live = event.detail;
+    if (live?.daily && live?.billing) {
+      daily = live.daily;
+      billingData = {
+        monthlyConsumption: live.billing.totalKwh,
+        averageRate: live.billing.ratePerKwh,
+        monthlyBudget: live.billing.monthlyBudget,
+        projectedBill: live.billing.projectedCost,
+      };
+      render();
+    }
+  });
 })();

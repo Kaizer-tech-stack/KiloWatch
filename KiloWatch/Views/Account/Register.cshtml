@@ -67,6 +67,8 @@
             <form asp-controller="Account" asp-action="Register"
                   method="post" class="auth-form">
 
+                @if (ViewBag.Error != null) { <p class="auth-error" role="alert">@ViewBag.Error</p> }
+
                 <div class="auth-form-group">
                     <label for="fullName">Full name</label>
                     <input
