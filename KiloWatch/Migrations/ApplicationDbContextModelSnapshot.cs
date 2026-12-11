@@ -22,6 +22,45 @@ namespace KiloWatch.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("KiloWatch.Models.AnomalyReport", b =>
+                {
+                    b.Property<int>("AnomalyReportId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AnomalyReportId"));
+
+                    b.Property<string>("AffectedArea")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("IncidentType")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<DateTime>("ObservedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AnomalyReportId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AnomalyReports");
+                });
+
             modelBuilder.Entity("KiloWatch.Models.ContactMessage", b =>
                 {
                     b.Property<int>("ContactMessageId")
@@ -119,13 +158,13 @@ namespace KiloWatch.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReadingId"));
 
                     b.Property<decimal>("CumulativeKwh")
-                        .HasColumnType("decimal(10,2)");
-
-                    b.Property<decimal>("IntervalKwh")
-                        .HasColumnType("decimal(10,2)");
+                        .HasColumnType("decimal(18,8)");
 
                     b.Property<decimal>("EstimatedCost")
-                        .HasColumnType("decimal(10,2)");
+                        .HasColumnType("decimal(18,8)");
+
+                    b.Property<decimal>("IntervalKwh")
+                        .HasColumnType("decimal(18,8)");
 
                     b.Property<int>("MeralcoAccountId")
                         .HasColumnType("int");
@@ -207,6 +246,17 @@ namespace KiloWatch.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.AnomalyReport", b =>
+                {
+                    b.HasOne("KiloWatch.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>

@@ -84,14 +84,15 @@
                 Describe an electricity-related incident in your area.
             </p>
 
-            <form id="reportOutageForm">
+            <form id="reportOutageForm" asp-controller="Outage" asp-action="SubmitAnomaly" method="post">
+                @Html.AntiForgeryToken()
 
                 <div class="outage-form-grid">
 
                     <div class="outage-form-field">
                         <label for="reportArea">Affected Area</label>
                         <input type="text"
-                               id="reportArea"
+                               id="reportArea" name="area"
                                placeholder="e.g. Barangay San Isidro"
                                maxlength="100"
                                required>
@@ -100,20 +101,20 @@
                     <div class="outage-form-field">
                         <label for="reportDate">Date Observed</label>
                         <input type="date"
-                               id="reportDate"
+                               id="reportDate" name="date"
                                required>
                     </div>
 
                     <div class="outage-form-field">
                         <label for="reportTime">Time Observed</label>
                         <input type="time"
-                               id="reportTime"
+                               id="reportTime" name="time"
                                required>
                     </div>
 
                     <div class="outage-form-field">
                         <label for="reportType">Incident Type</label>
-                        <select id="reportType" required>
+                        <select id="reportType" name="incidentType" required>
                             <option value="Unscheduled">Unscheduled power interruption</option>
                             <option value="Scheduled">Scheduled interruption</option>
                             <option value="Flickering">Flickering lights</option>
@@ -124,7 +125,7 @@
 
                     <div class="outage-form-field outage-form-full">
                         <label for="reportDescription">Description</label>
-                        <textarea id="reportDescription"
+                        <textarea id="reportDescription" name="description"
                                   rows="3"
                                   maxlength="300"
                                   placeholder="Describe the anomaly you observed..."
@@ -245,7 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ];
 
-    let outageRecords = []; // Local reports only; never treated as utility records.
+    let outageRecords = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.SavedAnomalyReports)); // Persisted local reports only.
     let showExamples = false;
 
     // ELEMENT REFERENCES
@@ -626,7 +627,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // SUBMIT OUTAGE REPORT
-    reportForm.addEventListener("submit", function (event) {
+    reportForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -634,7 +635,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const date = document.getElementById("reportDate").value;
         const time = document.getElementById("reportTime").value;
         const typeSelect = document.getElementById("reportType");
-        const incidentType = typeSelect.selectedOptions[0]?.textContent;
+        const incidentType = typeSelect.value;
         if (checkingImage) return;
         const description = document.getElementById("reportDescription").value.trim();
 
@@ -643,7 +644,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        outageRecords.unshift({
+        /* Local history is populated only after the server confirms the database save. */
+        /*
             id: Date.now(),
             date: formatDate(date) + " · " + time,
             duration: "Pending",
@@ -653,9 +655,29 @@ document.addEventListener("DOMContentLoaded", function () {
             status: "Local preview",
             incidentType: incidentType,
             attachment: attachment ? { url: attachment.url, name: attachment.name } : null
-        });
+        */
 
-        clearAttachment(true); // The local history record now owns this object URL.
+        const token = reportForm.querySelector('input[name="__RequestVerificationToken"]')?.value;
+        const submitButton = reportForm.querySelector('[type="submit"]');
+        submitButton.disabled = true;
+        try {
+            const response = await fetch(reportForm.action, {
+                method: "POST",
+                headers: { Accept: "application/json", ...(token ? { RequestVerificationToken: token } : {}) },
+                body: new FormData(reportForm),
+                cache: "no-store"
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || "Unable to save the report.");
+            outageRecords.unshift(result.report);
+        } catch (error) {
+            alert(error.message || "Could not save your report. Please retry.");
+            return;
+        } finally {
+            submitButton.disabled = false;
+        }
+
+        clearAttachment(); // Attachments are preview-only; report fields are saved.
         closeReportModal();
 
         // RESET FILTERS SO THE NEW REPORT IS VISIBLE
@@ -664,9 +686,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         renderHistory();
 
-        alert(
-            "Your anomaly report was added locally for preview only. It has not been sent."
-        );
+        alert("Your anomaly report was saved to your account. It has not been sent to Meralco.");
 
     });
 

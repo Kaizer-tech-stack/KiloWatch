@@ -14,6 +14,7 @@ namespace KiloWatch.Data
         public DbSet<MeterReading> MeterReadings => Set<MeterReading>();
         public DbSet<MonthlySummary> MonthlySummaries => Set<MonthlySummary>();
         public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
+        public DbSet<AnomalyReport> AnomalyReports => Set<AnomalyReport>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
