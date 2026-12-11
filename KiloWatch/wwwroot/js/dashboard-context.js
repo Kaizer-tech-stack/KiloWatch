@@ -115,14 +115,18 @@
       function render() {
         if (!select || !detail) return;
 
+        // The options come from the database (rendered by _DashboardContext.cshtml),
+        // and the server has already marked the account it is showing as selected.
         const api = window.KiloWatchDemoAccounts;
-        select.disabled = select.options.length === 0 || !select.value;
         const option = select.selectedOptions[0];
-        detail.textContent = option?.dataset.last4
-          ? `Account ending in ${option.dataset.last4} · Demo account`
-          : api
-            ? "Add a fictional account to get started."
-            : "No saved electricity account.";
+
+        if (!option || !option.value) {
+          select.disabled = true;
+          detail.textContent = "Add a demo meter to start the hourly simulation.";
+        } else {
+          select.disabled = false;
+          detail.textContent = `CAN ••••••${option.dataset.last4 || ""} · Simulated hourly readings`;
+        }
 
         /* LINK ACCOUNT BUTTONS */
 
@@ -138,12 +142,15 @@
                ACCOUNT SWITCHER
             ============================================= */
 
+      // Reload the dashboard for the chosen account, so the server reports
+      // (bill, charts, alerts) and the sidebar links all use that account.
       select?.addEventListener("change", () => {
-        const accountId = Number(select.value);
-        if (!Number.isInteger(accountId) || accountId <= 0) return;
-        if (status) status.textContent = "Loading the selected account…";
+        if (!select.value) return;
+
+        if (status) status.textContent = "Loading account…";
+
         const url = new URL(window.location.href);
-        url.searchParams.set("accountId", String(accountId));
+        url.searchParams.set("accountId", select.value);
         window.location.assign(url.toString());
       });
 

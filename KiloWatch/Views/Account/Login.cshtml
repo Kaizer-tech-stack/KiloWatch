@@ -63,12 +63,19 @@
                 <p>Enter your details to access your energy dashboard.</p>
             </div>
 
+            @if (ViewBag.Error is string authError && authError.Length > 0)
+            {
+                <p class="auth-message auth-message-error" role="alert">@authError</p>
+            }
+            @if (TempData["AuthSuccess"] is string authSuccess)
+            {
+                <p class="auth-message auth-message-success" role="status">@authSuccess</p>
+            }
+
             <form asp-controller="Account"
                   asp-action="Login"
                   method="post"
                   class="auth-form">
-
-                @if (ViewBag.Error != null) { <p class="auth-error" role="alert">@ViewBag.Error</p> }
 
                 <div class="auth-form-group">
                     <label for="email">Email address</label>
@@ -76,6 +83,7 @@
                         type="email"
                         id="email"
                         name="Email"
+                        value="@ViewBag.Email"
                         placeholder="name@example.com"
                         autocomplete="email"
                         required />
@@ -84,7 +92,8 @@
                 <div class="auth-form-group">
                     <div class="auth-label-row">
                         <label for="password">Password</label>
-                        <span class="auth-text-link" aria-label="Password recovery is not available yet">Password recovery unavailable</span>
+                        @* No password reset flow yet (it needs email sending). *@
+                        <span class="auth-text-link" title="Password reset is not available yet.">Forgot password? Ask the KiloWatch team to reset it.</span>
                     </div>
 
                     <input

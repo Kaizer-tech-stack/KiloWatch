@@ -4,5 +4,5 @@ namespace KiloWatch.Services;
 
 public interface IMonthComparisonService
 {
-    Task<MonthComparisonViewModel> GetAsync(int? accountId);
+    Task<MonthComparisonViewModel> GetAsync(int userId, int? accountId);
 }

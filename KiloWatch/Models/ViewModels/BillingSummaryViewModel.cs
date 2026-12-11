@@ -20,6 +20,8 @@
         public decimal BudgetRemaining { get; set; }
         public decimal ProjectedCost { get; set; }
         public decimal ProjectedPercent { get; set; }
+        public decimal ElapsedDays { get; set; }
+        public int DaysInPeriod { get; set; }
     }
 
     public class BillingHistoryRow

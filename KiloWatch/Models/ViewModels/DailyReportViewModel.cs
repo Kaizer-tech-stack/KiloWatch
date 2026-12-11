@@ -33,5 +33,6 @@
         public decimal Cost { get; set; }
         public bool IsHighUsage { get; set; }
         public decimal PercentAboveAverage { get; set; }
+        public bool IsToday { get; set; }
     }
 }

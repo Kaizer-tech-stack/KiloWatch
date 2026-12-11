@@ -64,6 +64,11 @@
                 <p>Fill in your details to get started with KiloWatch.</p>
             </div>
 
+            @if (ViewBag.Error is string authError && authError.Length > 0)
+            {
+                <p class="auth-message auth-message-error" role="alert">@authError</p>
+            }
+
             <form asp-controller="Account" asp-action="Register"
                   method="post" class="auth-form">
 
@@ -75,8 +80,10 @@
                         type="text"
                         id="fullName"
                         name="FullName"
+                        value="@ViewBag.FullName"
                         placeholder="Enter your full name"
                         autocomplete="name"
+                        maxlength="120"
                         required />
                 </div>
 
@@ -86,6 +93,8 @@
                         type="email"
                         id="email"
                         name="Email"
+                        value="@ViewBag.Email"
+                        maxlength="150"
                         placeholder="name@example.com"
                         autocomplete="email"
                         required />

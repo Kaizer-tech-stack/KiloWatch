@@ -3,6 +3,15 @@
     ViewData["Title"] = "Billing & Rates";
     var inv = System.Globalization.CultureInfo.InvariantCulture;
     var dueDate = Model.PeriodEnd.AddDays(10);
+
+    // Rate breakdown: a typical split of a ₱12.00/kWh bill, scaled to this account's rate
+    // so the parts always add up to the rate used in the bill estimate.
+    var rate = Model.RatePerKwh;
+    var generationRate = Math.Round(rate * 6.20m / 12.00m, 2);
+    var transmissionRate = Math.Round(rate * 1.15m / 12.00m, 2);
+    var distributionRate = Math.Round(rate * 1.45m / 12.00m, 2);
+    var systemLossRate = Math.Round(rate * 0.55m / 12.00m, 2);
+    var taxesRate = rate - generationRate - transmissionRate - distributionRate - systemLossRate;
 }
 
 <style>
@@ -112,7 +121,7 @@
 
         <article class="billing-summary-card">
             <div class="billing-summary-top">
-                <span>Payment Due Date</span>
+                <span>Payment Due Date (sample)</span>
                 <span class="billing-summary-icon">◷</span>
             </div>
 
@@ -150,7 +159,7 @@
                             <span>Cost of electricity production</span>
                         </div>
                     </div>
-                    <strong class="billing-rate-value">₱6.20</strong>
+                    <strong class="billing-rate-value">₱@generationRate.ToString("N2")</strong>
                 </div>
 
                 <div class="billing-rate-row">
@@ -161,7 +170,7 @@
                             <span>Electricity delivery through the grid</span>
                         </div>
                     </div>
-                    <strong class="billing-rate-value">₱1.15</strong>
+                    <strong class="billing-rate-value">₱@transmissionRate.ToString("N2")</strong>
                 </div>
 
                 <div class="billing-rate-row">
@@ -172,7 +181,7 @@
                             <span>Local electricity distribution services</span>
                         </div>
                     </div>
-                    <strong class="billing-rate-value">₱1.45</strong>
+                    <strong class="billing-rate-value">₱@distributionRate.ToString("N2")</strong>
                 </div>
 
                 <div class="billing-rate-row">
@@ -183,7 +192,7 @@
                             <span>Allowable system energy losses</span>
                         </div>
                     </div>
-                    <strong class="billing-rate-value">₱0.55</strong>
+                    <strong class="billing-rate-value">₱@systemLossRate.ToString("N2")</strong>
                 </div>
 
                 <div class="billing-rate-row">
@@ -194,7 +203,7 @@
                             <span>Illustrative taxes and adjustments</span>
                         </div>
                     </div>
-                    <strong class="billing-rate-value">₱2.65</strong>
+                    <strong class="billing-rate-value">₱@taxesRate.ToString("N2")</strong>
                 </div>
 
             </div>
@@ -202,9 +211,9 @@
             <div class="billing-rate-total">
                 <div>
                     <span>Total Estimated Rate</span>
-                    <small>Combined illustrative charges</small>
+                    <small>Your account rate, split into illustrative charges</small>
                 </div>
-                <strong>₱12.00 <small>/ kWh</small></strong>
+                <strong>₱@rate.ToString("N2") <small>/ kWh</small></strong>
             </div>
 
             <p class="billing-disclaimer">
@@ -233,7 +242,7 @@
             <div class="billing-detail-list">
 
                 <div>
-                    <span>Previous Balance</span>
+                    <span>Previous Balance (sample)</span>
                     <strong>₱0.00</strong>
                 </div>
 
@@ -248,7 +257,7 @@
                 </div>
 
                 <div>
-                    <span>Billing Status</span>
+                    <span>Billing Status (sample)</span>
                     <span class="billing-status-upcoming">Upcoming</span>
                 </div>
 
@@ -256,7 +265,7 @@
 
             <div class="billing-due-panel">
                 <div>
-                    <span>Payment Due Date</span>
+                    <span>Payment Due Date (sample)</span>
                     <strong>@dueDate.ToString("MMMM dd, yyyy")</strong>
                 </div>
                 <span class="billing-calendar-icon">▦</span>
@@ -419,6 +428,29 @@
 
     <script src="~/js/dashboard-data.js"
         asp-append-version="true"></script>
+
+    @if (Model.HasData)
+    {
+        @* The budget forecast uses this account's readings and saved budget instead of the sample values. *@
+        <script type="application/json" id="billing-forecast-data">@Json.Serialize(new
+        {
+            monthlyConsumption = Model.TotalKwh,
+            averageRate = Model.RatePerKwh,
+            monthlyBudget = Model.MonthlyBudget,
+            projectedBill = Model.ProjectedCost,
+            elapsedDays = Model.ElapsedDays,
+            periodDays = Model.DaysInPeriod,
+            monthLabel = Model.MonthLabel,
+            isSample = false
+        })</script>
+        <script>
+            (function () {
+                var el = document.getElementById("billing-forecast-data");
+                var dashboard = /** @@type {any} */ (window).KiloWatchDashboardData;
+                if (el && dashboard) dashboard.billing = JSON.parse(el.textContent || "{}");
+            })();
+        </script>
+    }
 
     <script src="~/js/dashboard-budget.js"
         asp-append-version="true"></script>

@@ -1,5 +1,7 @@
 using System.Text;
+using KiloWatch.Helpers;
 using KiloWatch.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 
@@ -20,13 +22,13 @@ public class BillingController : Controller
     public async Task<IActionResult> Index(int? accountId, string? month)
     {
         ViewData["Title"] = "Billing & Rates";
-        var model = await _billing.GetAsync(accountId, month);
+        var model = await _billing.GetAsync(User.GetUserId(), accountId, month);
         return View(model);
     }
 
     public async Task<IActionResult> ExportCsv(int? accountId, string? month)
     {
-        var report = await _dailyReport.GetAsync(accountId, month);
+        var report = await _dailyReport.GetAsync(User.GetUserId(), accountId, month);
         if (!report.HasData) return NotFound();
 
         var sb = new StringBuilder();

@@ -4,5 +4,5 @@ namespace KiloWatch.Services;
 
 public interface IBillingSummaryService
 {
-    Task<BillingSummaryViewModel> GetAsync(int? accountId, string? month);
+    Task<BillingSummaryViewModel> GetAsync(int userId, int? accountId, string? month);
 }

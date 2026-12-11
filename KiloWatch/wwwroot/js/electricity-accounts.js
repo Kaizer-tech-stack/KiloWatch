@@ -134,16 +134,22 @@
         persistent = false;
     }
 
-    if (!records.length) {
+    /* The database is the source of truth for accounts. The dashboard renders the
+       user's saved accounts into the account <select>; rebuild the list from it on
+       every page load so ids always match the server. Only demo-only extras
+       (household members, the "default" choice) are kept from session storage. */
+    {
         const selectEl = document.querySelector("[data-kw-account-select]");
-        const seedOptions = [...(selectEl?.querySelectorAll("option[value]") || [])]
+        const serverOptions = [...(selectEl?.querySelectorAll("option[value]") || [])]
             .filter((opt) => opt.value);
 
-        if (seedOptions.length) {
+        if (selectEl) {
+            const stored = new Map(records.map((r) => [r.id, r]));
             const seenCans = new Set();
+            const fromServer = [];
 
-            for (let i = 0; i < seedOptions.length && records.length < 10; i++) {
-                const opt = seedOptions[i];
+            for (let i = 0; i < serverOptions.length && fromServer.length < 10; i++) {
+                const opt = serverOptions[i];
                 const digits = normalized(opt.dataset.can || "");
                 const cleanLabel = (opt.textContent || "")
                     .replace(/\s*\(•+[^)]*\)\s*$/, "")
@@ -153,19 +159,35 @@
                 if (seenCans.has(safeCAN)) continue;
                 seenCans.add(safeCAN);
 
-                records.push({
-                    id: String(opt.value),
-                    dbId: Number(opt.value) || opt.value,
+                const id = String(opt.value);
+                fromServer.push({
+                    id,
+                    dbId: Number(opt.value),
                     demoCAN: safeCAN,
                     label: cleanLabel.slice(0, 40),
-                    members: [],
+                    members: stored.get(id)?.members || [],
                 });
             }
 
-            preferred = records[0]?.id || null;
-            active = preferred;
+            records = fromServer;
+
+            preferred = records.some((r) => r.id === preferred)
+                ? preferred
+                : records[0]?.id || null;
+
+            // The account the server is showing is the active one.
+            const shown = selectEl.selectedOptions[0]?.value;
+            active = records.some((r) => r.id === shown) ? shown : preferred;
+
             save();
         }
+    }
+
+    // Opens the dashboard for a saved account so every server report uses it.
+    function openAccount(dbId) {
+        const url = new URL("/Dashboard", window.location.origin);
+        if (dbId) url.searchParams.set("accountId", String(dbId));
+        window.location.assign(url.toString());
     }
 
     function save() {
@@ -360,12 +382,21 @@
       ===================================================== */
 
     function selectRecord(r, { focus = true } = {}) {
+        const changed = r.id !== active;
         active = r.id;
 
         save();
+
+        // Load the dashboard for this account so the readings, bill and charts match it.
+        if (changed && r.dbId) {
+            announce(`Opening ${r.label}…`);
+            openAccount(r.dbId);
+            return;
+        }
+
         render();
 
-        announce(`${r.label} selected. Dashboard readings remain sample data.`);
+        announce(`${r.label} selected.`);
 
         emit();
         dashboardResume();
@@ -859,25 +890,25 @@
                 method: "POST",
                 headers: {
                     Accept: "application/json",
-                    "X-Requested-With": "XMLHttpRequest",
                     ...(token ? { RequestVerificationToken: token } : {}),
                 },
                 body: formData,
             });
 
-            const result = await response.json();
-            if (!response.ok || !result.success || !result.accountId) {
+            const result = await response.json().catch(() => null);
+
+            if (!response.ok || !result?.id) {
                 busy = false;
                 failed = true;
-                showError(result.message || "Could not save account to the server.");
+                showError(result?.error || "Could not save account to the server.");
                 update();
                 return;
             }
 
-            const accountId = Number(result.accountId);
+            // Use the database id, so this account matches the server everywhere.
             const r = {
-                id: String(accountId),
-                dbId: accountId,
+                id: String(result.id),
+                dbId: result.id,
                 demoCAN: digits,
                 label: result.label || label.value.trim() || `Meter ${records.length + 1}`,
                 members: [],
@@ -898,14 +929,17 @@
 
             update();
 
-            announce(`${r.label} saved.`);
+            announce(`${r.label} saved. Opening its readings…`);
 
             emit();
 
-            dialog.close();
-            const dashboardUrl = new URL("/Dashboard/Index", window.location.origin);
-            dashboardUrl.searchParams.set("accountId", String(accountId));
-            window.location.assign(dashboardUrl.toString());
+            // Open the new account so the dashboard shows its 60 days of simulated history.
+            setTimeout(() => {
+                if (dialog.open && saved) {
+                    dialog.close();
+                }
+                openAccount(r.dbId);
+            }, 350);
         } catch {
             busy = false;
             failed = true;
@@ -1047,6 +1081,9 @@
         manage.close();
 
         announce("Demo account renamed.");
+
+        // Reload so the account dropdown and page headings show the new name.
+        window.location.reload();
     });
 
     /* =====================================================
@@ -1107,6 +1144,11 @@
         if (!records.length) {
             dashboardDisconnect();
         }
+
+        // Reload the dashboard from the database. If the deleted account was the one
+        // on screen, fall back to the next saved account.
+        const shownId = new URLSearchParams(window.location.search).get("accountId");
+        openAccount(shownId && shownId !== String(dbId) ? shownId : active ? records.find((r) => r.id === active)?.dbId : null);
     });
     /* =====================================================
          HOUSEHOLD SHARING — DEMO ONLY

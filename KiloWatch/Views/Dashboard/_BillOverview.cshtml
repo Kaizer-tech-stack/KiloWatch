@@ -14,7 +14,7 @@
         <span class="kw-bill-status">Estimated</span>
     </div>
 
-    <!-- Demonstration values match the Dashboard KPI cards. -->
+    <!-- Values come from this account's readings (BillingSummaryService). -->
     <div class="kw-bill-total">
         <div class="kw-bill-total-copy">
             <span class="kw-bill-label">Estimated total bill</span>
@@ -54,7 +54,7 @@
         <div><dt>Average rate</dt><dd><dd>₱@Model.RatePerKwh.ToString("N2") / kWh</dd></dd></div>
     </dl>
 
-    <p class="kw-bill-note"><i data-lucide="info" aria-hidden="true"></i><span>Sample estimate only. Actual utility charges may vary.</span></p>
+    <p class="kw-bill-note"><i data-lucide="info" aria-hidden="true"></i><span>Estimate from simulated readings. Actual utility charges may vary.</span></p>
 
     <a class="kw-bill-link" asp-controller="Billing" asp-action="Index">
         View Billing &amp; Rates <i data-lucide="arrow-right" aria-hidden="true"></i>
