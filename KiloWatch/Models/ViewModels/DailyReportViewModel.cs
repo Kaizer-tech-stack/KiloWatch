@@ -2,6 +2,7 @@
 {
     public class DailyReportViewModel
     {
+        public int? AccountId { get; set; }
         public string AccountLabel { get; set; } = string.Empty;
         public bool HasData { get; set; }
         public string SelectedMonth { get; set; } = string.Empty;
@@ -32,5 +33,6 @@
         public decimal Cost { get; set; }
         public bool IsHighUsage { get; set; }
         public decimal PercentAboveAverage { get; set; }
+        public bool IsToday { get; set; }
     }
 }

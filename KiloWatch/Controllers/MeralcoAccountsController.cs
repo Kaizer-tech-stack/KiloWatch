@@ -2,6 +2,7 @@
 using System.Text.RegularExpressions;
 using KiloWatch.Data;
 using KiloWatch.Models;
+using KiloWatch.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,10 +13,28 @@ namespace KiloWatch.Controllers
     public class MeralcoAccountsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IMeterFeed _meterFeed;
+        private readonly ILogger<MeralcoAccountsController> _logger;
 
-        public MeralcoAccountsController(ApplicationDbContext context)
+        public MeralcoAccountsController(ApplicationDbContext context, IMeterFeed meterFeed,
+            ILogger<MeralcoAccountsController> logger)
         {
             _context = context;
+            _meterFeed = meterFeed;
+            _logger = logger;
+        }
+
+        // The account manager on the dashboard posts with fetch and asks for JSON,
+        // so it can show the error or open the new account. A normal form post gets a redirect.
+        private bool WantsJson =>
+            Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
+
+        private IActionResult AccountError(string message)
+        {
+            if (WantsJson) return BadRequest(new { error = message });
+
+            TempData["AccountError"] = message;
+            return RedirectToAction("Index", "Dashboard");
         }
 
         [HttpPost]
@@ -35,14 +54,12 @@ namespace KiloWatch.Controllers
 
             if (!Regex.IsMatch(cleanedCan, @"^\d{10}$"))
             {
-                TempData["AccountError"] = "Please enter a valid 10-digit Meralco Account Number (CAN).";
-                return RedirectToAction("Index", "Dashboard");
+                return AccountError("Please enter a valid 10-digit Meralco Account Number (CAN).");
             }
 
             if (string.IsNullOrWhiteSpace(accountName))
             {
-                TempData["AccountError"] = "Please enter a sample registered account name.";
-                return RedirectToAction("Index", "Dashboard");
+                return AccountError("Please enter a sample registered account name.");
             }
 
             bool alreadyExists = await _context.MeralcoAccounts
@@ -50,8 +67,7 @@ namespace KiloWatch.Controllers
 
             if (alreadyExists)
             {
-                TempData["AccountError"] = "This Meralco Account Number is already registered.";
-                return RedirectToAction("Index", "Dashboard");
+                return AccountError("This Meralco Account Number is already registered.");
             }
 
             var newAccount = new MeralcoAccount
@@ -66,21 +82,30 @@ namespace KiloWatch.Controllers
                 RatePerKwh = 20.55m
             };
 
-            var now = DateTime.UtcNow;
-            newAccount.MeterReadings.Add(new MeterReading
-            {
-                ReadingDate = now,
-                SyncedAt = now,
-                CumulativeKwh = Random.Shared.Next(1_000, 10_001),
-                IntervalKwh = 0m,
-                EstimatedCost = 0m
-            });
-
             await _context.MeralcoAccounts.AddAsync(newAccount);
             await _context.SaveChangesAsync();
 
+            // Give the new meter its simulated history right away, so charts aren't empty.
+            // The account is already saved; if this step fails, the background feed creates
+            // the history on its next tick, so don't turn it into an error for the user.
+            try
+            {
+                await _meterFeed.SeedHistoryAsync(newAccount);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                    "Could not create simulated readings for new account {AccountId}: {Reason}",
+                    newAccount.MeralcoAccountId, ex.GetBaseException().Message);
+            }
+
+            if (WantsJson)
+            {
+                return Ok(new { id = newAccount.MeralcoAccountId, label = newAccount.AccountLabel });
+            }
+
             TempData["AccountSuccess"] = "Demo Meralco account saved!";
-            return RedirectToAction("Index", "Dashboard");
+            return RedirectToAction("Index", "Dashboard", new { accountId = newAccount.MeralcoAccountId });
         }
 
         [HttpPost]

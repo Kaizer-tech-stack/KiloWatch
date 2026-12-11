@@ -73,16 +73,23 @@
 
     const readingTime = root.querySelector("[data-live-reading-time]");
     if (readingTime && data.latestReadingDate) {
-      readingTime.textContent = new Date(data.latestReadingDate).toLocaleString(undefined, {
-        dateStyle: "medium",
-        timeStyle: "medium",
-        timeZone: "UTC",
-        timeZoneName: "short",
-      });
+      // Same format as the server-rendered value: Philippine time.
+      readingTime.textContent = `${new Date(data.latestReadingDate).toLocaleString("en-US", {
+        month: "short",
+        day: "2-digit",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: "Asia/Manila",
+      })} (PH time)`;
     }
 
     updateBill(data.billing);
-    window.KiloWatchDashboardChart?.updateMonthly({
+
+    const chart = window.KiloWatchDashboardChart;
+    chart?.update?.("daily", data.daily);
+    chart?.update?.("weekly", data.weekly);
+    chart?.updateMonthly({
       labels: data.comparison.labels,
       current: data.comparison.current,
       previous: data.comparison.previous,

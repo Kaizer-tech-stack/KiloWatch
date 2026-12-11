@@ -1,10 +1,10 @@
-/* KiloWatch — isolated, non-persistent demonstration budget planner. */
+/* KiloWatch — budget planner. Uses the account's readings and saved budget when the
+   Billing page provides them (billing.isSample === false), otherwise sample values.
+   Changing the scenario budget here never saves anything. */
 (() => {
   "use strict";
   const min = 500,
     max = 20000;
-  const periodDays = 30,
-    elapsedDays = 27; // explicitly illustrative, not today's date
   const money = (n) =>
     new Intl.NumberFormat("en-PH", {
       style: "currency",
@@ -33,9 +33,21 @@
       el(key).textContent = value;
     };
     const bill = window.KiloWatchDashboardData?.billing;
+    const isLive = bill?.isSample === false;
     const current = bill?.monthlyConsumption * bill?.averageRate;
     const projected = bill?.projectedBill;
-    const baseline = bill?.monthlyBudget;
+    // Real data: the actual length of the month and how far into it the readings go.
+    // Sample data: an illustrative day 27 of a 30-day period.
+    const periodDays = isLive ? Number(bill.periodDays) : 30;
+    const elapsedDays = isLive
+      ? Math.min(periodDays, Math.max(0, Number(bill.elapsedDays)))
+      : 27;
+    const remainingDays = Math.max(0, periodDays - elapsedDays);
+    const dayText = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+    // The planner accepts whole pesos from ₱500 to ₱20,000; a saved budget outside that is clamped.
+    const baseline = Number.isFinite(bill?.monthlyBudget)
+      ? Math.min(max, Math.max(min, Math.round(bill.monthlyBudget)))
+      : NaN;
     if (
       !Number.isFinite(current) ||
       current < 0 ||
@@ -97,14 +109,14 @@
         [0, "Start"],
         [10, "Day 10"],
         [20, "Day 20"],
-        [30, "Day 30"],
+        [periodDays, `Day ${periodDays}`],
       ]) {
         draw(
           "text",
           {
             x: x(day),
             y: 207,
-            "text-anchor": day === 0 ? "start" : day === 30 ? "end" : "middle",
+            "text-anchor": day === 0 ? "start" : day === periodDays ? "end" : "middle",
             class: "kw-bf-axis",
           },
           label,
@@ -140,7 +152,9 @@
       });
       write(
         "description",
-        `Illustrative cost path from zero to ${money(current)} on assumed day ${elapsedDays}, with projected ${money(projected)} on day ${periodDays}. Scenario budget ${money(budget)}. No observed daily readings.`,
+        isLive
+          ? `Cost path from zero to ${money(current)} on day ${dayText(elapsedDays)} of ${bill.monthLabel || "this month"}, with projected ${money(projected)} on day ${periodDays}. Scenario budget ${money(budget)}.`
+          : `Illustrative cost path from zero to ${money(current)} on assumed day ${elapsedDays}, with projected ${money(projected)} on day ${periodDays}. Scenario budget ${money(budget)}. No observed daily readings.`,
       );
     }
     function render() {
@@ -148,7 +162,7 @@
         current,
         projected,
         budget,
-        periodDays - elapsedDays,
+        remainingDays,
       );
       write("current", money(current));
       write("projected", money(projected));
@@ -216,8 +230,11 @@
     el("reset").addEventListener("click", () => setBudget(baseline));
     write(
       "period",
-      `Assumed day ${elapsedDays} of ${periodDays} · ${periodDays - elapsedDays} days remaining.`,
+      isLive
+        ? `Day ${dayText(elapsedDays)} of ${periodDays} · ${dayText(remainingDays)} days remaining in ${bill.monthLabel || "this month"}.`
+        : `Assumed day ${elapsedDays} of ${periodDays} · ${periodDays - elapsedDays} days remaining.`,
     );
+    root.dataset.bfSource = isLive ? "live" : "sample";
     setBudget(baseline);
     el("unavailable").hidden = true;
     el("content").hidden = false;

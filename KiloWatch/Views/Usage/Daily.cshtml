@@ -79,6 +79,7 @@
             @if (Model.AvailableMonths.Any())
             {
                 <form method="get" asp-controller="Usage" asp-action="Daily">
+                    <input type="hidden" name="accountId" value="@Model.AccountId" />
                     <select name="month" onchange="this.form.submit()" aria-label="Month">
                         @foreach (var option in Model.AvailableMonths)
                         {

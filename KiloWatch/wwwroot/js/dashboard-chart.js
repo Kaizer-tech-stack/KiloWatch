@@ -1,4 +1,4 @@
-/* KiloWatch — demonstration consumption chart. No live meter data. */
+/* KiloWatch — consumption chart. Uses database readings when the page provides them, otherwise sample data (labelled as such). */
 (() => {
   "use strict";
   const chart = document.querySelector("[data-consumption-chart]");
@@ -41,9 +41,9 @@
         ),
       );
     const max = Math.max(...d.current, ...(showPrevious ? d.previous : []));
-    const scale =
-      Math.ceil(max / (period === "daily" ? 4 : 20)) *
-      (period === "daily" ? 4 : 20);
+    const step = period === "weekly" ? 20 : 4;
+    // At least one step, so an all-zero period doesn't divide by zero.
+    const scale = Math.max(step, Math.ceil(max / step) * step);
     axis.replaceChildren();
     plot.replaceChildren();
     plot.style.setProperty("--kw-chart-count", d.labels.length);
@@ -116,11 +116,17 @@
   compare.addEventListener("change", render);
   render();
 
+  // Live updates from dashboard-live.js. name is "daily", "weekly" or "monthly".
+  function updatePeriod(name, next) {
+    if (!next || !next.labels?.length || !data[name]) return;
+    data[name] = { ...data[name], ...next, isSample: false };
+    if (period === name) render();
+  }
+
   window.KiloWatchDashboardChart = {
+    update: updatePeriod,
     updateMonthly(next) {
-      if (!next || !next.labels?.length) return;
-      data.monthly = { ...next, isSample: false };
-      if (period === "monthly") render();
+      updatePeriod("monthly", next);
     },
   };
 })();

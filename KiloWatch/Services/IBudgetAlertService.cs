@@ -4,6 +4,6 @@ namespace KiloWatch.Services;
 
 public interface IBudgetAlertService
 {
-    Task<BudgetAlertViewModel> GetAsync(int? accountId);
-    Task<bool> SaveAsync(int? accountId, BudgetSettingsForm form);
+    Task<BudgetAlertViewModel> GetAsync(int userId, int? accountId);
+    Task<bool> SaveAsync(int userId, int? accountId, BudgetSettingsForm form);
 }

@@ -1,4 +1,5 @@
 ﻿using KiloWatch.Data;
+using KiloWatch.Helpers;
 using KiloWatch.Models.ViewModels;
 
 namespace KiloWatch.Services;
@@ -10,11 +11,11 @@ public class BudgetAlertService : ReportServiceBase, IBudgetAlertService
 
     public BudgetAlertService(ApplicationDbContext db) : base(db) { }
 
-    public async Task<BudgetAlertViewModel> GetAsync(int? accountId)
+    public async Task<BudgetAlertViewModel> GetAsync(int userId, int? accountId)
     {
         var model = new BudgetAlertViewModel();
 
-        var account = await GetAccountAsync(accountId);
+        var account = await GetAccountAsync(userId, accountId);
         if (account == null) return model;
 
         model.HasAccount = true;
@@ -29,8 +30,9 @@ public class BudgetAlertService : ReportServiceBase, IBudgetAlertService
         var latest = await GetLatestReadingAsync(account.MeralcoAccountId);
         if (latest == null) return model;
 
-        var year = latest.ReadingDate.Year;
-        var month = latest.ReadingDate.Month;
+        var latestDay = ManilaTime.UsageDay(latest.ReadingDate);
+        var year = latestDay.Year;
+        var month = latestDay.Month;
         var readings = await GetMonthReadingsAsync(account.MeralcoAccountId, year, month);
         if (readings.Count == 0) return model;
 
@@ -53,9 +55,9 @@ public class BudgetAlertService : ReportServiceBase, IBudgetAlertService
         return model;
     }
 
-    public async Task<bool> SaveAsync(int? accountId, BudgetSettingsForm form)
+    public async Task<bool> SaveAsync(int userId, int? accountId, BudgetSettingsForm form)
     {
-        var account = await GetAccountAsync(accountId);
+        var account = await GetAccountAsync(userId, accountId);
         if (account == null) return false;
 
         account.MonthlyBudgetPesos = form.MonthlyBudgetPesos;
