@@ -7,7 +7,7 @@
   let daily = data.consumption.daily;
   let billingData = data.billing;
   const sum = (values) => values.reduce((a, b) => a + b, 0);
-  const fmt = (value, digits = 1) =>
+  const fmt = (value, digits = 3) =>
     value.toLocaleString("en-PH", {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,

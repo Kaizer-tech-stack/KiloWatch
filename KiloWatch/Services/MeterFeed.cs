@@ -21,6 +21,9 @@ public interface IMeterFeed
     /// <summary>Brings every account's readings up to the current time.</summary>
     Task AdvanceAllAsync(CancellationToken ct = default);
 
+    /// <summary>Clears demo readings and gives every account a zero meter baseline for accelerated-clock testing.</summary>
+    Task ResetForAcceleratedTestAsync(CancellationToken ct = default);
+
     /// <summary>
     /// Deletes simulated readings that aren't this feed's hourly readings (history shorter
     /// than two days, or old whole-day rows), so they are regenerated with full hourly history.
@@ -32,8 +35,11 @@ public sealed class MeterFeed : IMeterFeed
 {
     public const int HistoryDays = 60;
 
-    // The busiest hour in HourlyKwh (0.75) × weekend (1.15) × +20% is about 1.04 kWh.
-    private const decimal MaxHourlyKwh = 2m;
+    // Generous guard so the accelerated demo profile isn't mistaken for legacy daily rows.
+    private const decimal MaxHourlyKwh = 20m;
+    // Deliberately amplified for short-interval classroom testing; production mock values
+    // can return to a typical household profile by setting this back to 1.
+    private const decimal TestUsageMultiplier = 10m;
 
     // Typical PH household (~8.6 kWh/day): low overnight, morning bump,
     // quiet while people are out, aircon/TV peak from 6–11 PM. Index = Manila hour.
@@ -71,7 +77,7 @@ public sealed class MeterFeed : IMeterFeed
                 return;
             }
 
-            Seed(account, DateTime.UtcNow);
+            SeedBaseline(account, DateTime.UtcNow);
             await _db.SaveChangesAsync(ct);
         }
         finally
@@ -97,11 +103,11 @@ public sealed class MeterFeed : IMeterFeed
 
                 if (latest == null)
                 {
-                    Seed(account, now);
+                    SeedBaseline(account, now);
                 }
                 else
                 {
-                    AdvanceTo(account, latest, now);
+                    AdvanceOneSimulatedHour(account, latest, now);
                 }
             }
 
@@ -111,6 +117,32 @@ public sealed class MeterFeed : IMeterFeed
         {
             WriteLock.Release();
         }
+    }
+
+    public async Task ResetForAcceleratedTestAsync(CancellationToken ct = default)
+    {
+        await WriteLock.WaitAsync(ct);
+        try
+        {
+            await _db.MeterReadings.ExecuteDeleteAsync(ct);
+            var now = DateTime.UtcNow;
+            var localMidnightUtc = ManilaTime.DayStartUtc(ManilaTime.TodayLocal);
+            var accounts = await _db.MeralcoAccounts.ToListAsync(ct);
+            foreach (var account in accounts)
+            {
+                _db.MeterReadings.Add(new MeterReading
+                {
+                    MeralcoAccountId = account.MeralcoAccountId,
+                    ReadingDate = localMidnightUtc,
+                    SyncedAt = now,
+                    CumulativeKwh = 0m,
+                    IntervalKwh = 0m,
+                    EstimatedCost = 0m
+                });
+            }
+            await _db.SaveChangesAsync(ct);
+        }
+        finally { WriteLock.Release(); }
     }
 
     public async Task RebuildShortHistoriesAsync(CancellationToken ct = default)
@@ -150,61 +182,34 @@ public sealed class MeterFeed : IMeterFeed
     // ---------- helpers ----------
 
     // Baseline at Manila midnight HistoryDays ago, then every hour up to now.
-    private void Seed(MeralcoAccount account, DateTime now)
+    private void SeedBaseline(MeralcoAccount account, DateTime now)
     {
-        var startLocal = ManilaTime.ToLocal(now).Date.AddDays(-HistoryDays);
         var baseline = new MeterReading
         {
             MeralcoAccountId = account.MeralcoAccountId,
-            ReadingDate = ManilaTime.DayStartUtc(startLocal),
+            ReadingDate = now,
             SyncedAt = now,
-            CumulativeKwh = Random.Shared.Next(1_000, 10_001),
+            CumulativeKwh = 0m,
             IntervalKwh = 0m,
             EstimatedCost = 0m
         };
-
         _db.MeterReadings.Add(baseline);
-        AdvanceTo(account, baseline, now);
     }
 
-    private void AdvanceTo(MeralcoAccount account, MeterReading row, DateTime now)
+    private void AdvanceOneSimulatedHour(MeralcoAccount account, MeterReading previous, DateTime now)
     {
-        // Guard: at most HistoryDays + 1 days of hours per call (a fresh history starts at midnight
-        // HistoryDays ago, plus today so far); a longer gap continues on the next tick.
-        for (var steps = 0; row.ReadingDate < now && steps <= (HistoryDays + 1) * 24; steps++)
+        var hourStart = previous.ReadingDate;
+        var hourKwh = KwhForHour(account.MeralcoAccountId, hourStart);
+        var next = new MeterReading
         {
-            var t = row.ReadingDate;
-            var hourStart = StartOfHour(t);
-            var hourEnd = hourStart.AddHours(1);
-            var end = now < hourEnd ? now : hourEnd;
-
-            var hourKwh = KwhForHour(account.MeralcoAccountId, hourStart);
-            var usedThisHour = Math.Round(hourKwh * (decimal)(end - hourStart).TotalHours, 2);
-
-            if (t != hourStart)
-            {
-                // Open hour: recompute this row's usage from the start of the hour up to `end`.
-                var before = row.CumulativeKwh - row.IntervalKwh;
-                row.IntervalKwh = usedThisHour;
-                row.CumulativeKwh = before + usedThisHour;
-                row.ReadingDate = end;
-            }
-            else
-            {
-                var next = new MeterReading
-                {
-                    MeralcoAccountId = account.MeralcoAccountId,
-                    ReadingDate = end,
-                    IntervalKwh = usedThisHour,
-                    CumulativeKwh = row.CumulativeKwh + usedThisHour
-                };
-                _db.MeterReadings.Add(next);
-                row = next;
-            }
-
-            row.EstimatedCost = Math.Round(row.IntervalKwh * account.RatePerKwh, 2);
-            row.SyncedAt = now;
-        }
+            MeralcoAccountId = account.MeralcoAccountId,
+            ReadingDate = hourStart.AddHours(1),
+            SyncedAt = now,
+            IntervalKwh = hourKwh,
+            CumulativeKwh = previous.CumulativeKwh + hourKwh,
+            EstimatedCost = hourKwh * account.RatePerKwh
+        };
+        _db.MeterReadings.Add(next);
     }
 
     private static DateTime StartOfHour(DateTime t) =>
@@ -224,6 +229,6 @@ public sealed class MeterFeed : IMeterFeed
 
         var seed = unchecked((int)(accountId * 1_000_003L + hourStartUtc.Ticks / TimeSpan.TicksPerHour));
         kwh *= new Random(seed).Next(80, 121) / 100m;
-        return kwh;
+        return kwh * TestUsageMultiplier;
     }
 }

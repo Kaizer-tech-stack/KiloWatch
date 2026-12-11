@@ -1,15 +1,15 @@
 namespace KiloWatch.Services;
 
 /// <summary>
-/// Runs the simulated meter feed on a timer. The default interval is one hour; shorter
-/// intervals (MeterSimulation:IntervalSeconds) only make the current hour update more often,
-/// they never add extra hours of usage.
+/// Runs the accelerated demo clock on a timer. In accelerated mode each timer tick records
+/// one simulated hour, allowing 24 ticks per day and 720 ticks per 30-day month.
 /// </summary>
 public sealed class MockMeterSimulationService : BackgroundService
 {
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<MockMeterSimulationService> _logger;
     private readonly TimeSpan _interval;
+    private readonly bool _resetOnStart;
 
     public MockMeterSimulationService(
         IServiceScopeFactory scopeFactory,
@@ -18,6 +18,7 @@ public sealed class MockMeterSimulationService : BackgroundService
     {
         _scopeFactory = scopeFactory;
         _logger = logger;
+        _resetOnStart = configuration.GetValue<bool>("MeterSimulation:ResetOnStart");
         var seconds = configuration.GetValue<int?>("MeterSimulation:IntervalSeconds");
         if (seconds.HasValue)
         {
@@ -32,10 +33,15 @@ public sealed class MockMeterSimulationService : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // On startup: replace leftover short histories, give new accounts their history,
-        // and fill any hours that passed while the app was stopped.
-        await RunAsync(feed => feed.RebuildShortHistoriesAsync(stoppingToken), stoppingToken);
-        await RunAsync(feed => feed.AdvanceAllAsync(stoppingToken), stoppingToken);
+        if (_resetOnStart)
+        {
+            await RunAsync(feed => feed.ResetForAcceleratedTestAsync(stoppingToken), stoppingToken);
+        }
+        else
+        {
+            await RunAsync(feed => feed.RebuildShortHistoriesAsync(stoppingToken), stoppingToken);
+            await RunAsync(feed => feed.AdvanceAllAsync(stoppingToken), stoppingToken);
+        }
 
         using var timer = new PeriodicTimer(_interval);
         while (await timer.WaitForNextTickAsync(stoppingToken))
