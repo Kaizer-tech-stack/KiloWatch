@@ -8,12 +8,20 @@
 <header class="kw-navbar">
     <div class="kw-container kw-nav-inner">
 
-        <a asp-controller="Home" asp-action="Index" class="kw-brand">
-            <span class="kw-brand-icon">
-                <i class="bi bi-lightning-charge-fill"></i>
-            </span>
-            <span>Kilo<span class="kw-brand-highlight">Watch</span></span>
-        </a>
+        
+<a asp-controller="Home" asp-action="Index" class="kw-brand">
+
+    <span class="kw-brand-icon kw-brand-image-frame">
+        <img class="kw-brand-image"
+             src="~/images/branding/kilowatch-logo.webp"
+             asp-append-version="true"
+             alt="" />
+    </span>
+
+    <span>Kilo<span class="kw-brand-highlight">Watch</span></span>
+
+</a>
+
 
         <nav class="kw-nav-links">
             <a href="#about">About</a>
