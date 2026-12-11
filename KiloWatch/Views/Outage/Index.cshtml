@@ -1,6 +1,6 @@
 
 @{
-    ViewData["Title"] = "Outage Advisories";
+    ViewData["Title"] = "Report Anomaly";
 }
 
 <section class="outage-page">
@@ -9,7 +9,7 @@
     <div class="outage-heading">
         <div>
             <p class="outage-eyebrow">ENERGY MANAGEMENT</p>
-            <h1>Outage Advisories</h1>
+            <h1>Report Anomaly</h1>
             <p class="outage-subtitle">
                 Stay informed about power interruptions, scheduled maintenance,
                 and electricity service updates in your area.
@@ -24,7 +24,7 @@
 
             <button type="button" class="outage-report-button" id="openReportModal">
                 <span>＋</span>
-                Report Outage
+                Report Anomaly
             </button>
         </div>
     </div>
@@ -151,7 +151,7 @@
 
         <div class="outage-section-heading outage-history-heading">
             <div>
-                <h2>Recent Outage History</h2>
+                <h2>Recent Incidents &amp; Anomaly Reports</h2>
                 <p>Review previously recorded power interruption incidents.</p>
             </div>
 
@@ -229,7 +229,7 @@
 
     </section>
 
-    <!-- REPORT OUTAGE MODAL -->
+    <!-- REPORT ANOMALY MODAL -->
     <div class="outage-modal-overlay" id="reportOutageModal" hidden>
 
         <div class="outage-modal"
@@ -246,10 +246,10 @@
 
             <div class="outage-modal-icon">ϟ</div>
 
-            <h2 id="reportModalTitle">Report a Power Outage</h2>
+            <h2 id="reportModalTitle">Report Anomaly</h2>
 
             <p class="outage-modal-description">
-                Provide the details of the power interruption in your area.
+                Describe an electricity-related incident in your area.
             </p>
 
             <form id="reportOutageForm">
@@ -282,8 +282,11 @@
                     <div class="outage-form-field">
                         <label for="reportType">Incident Type</label>
                         <select id="reportType" required>
-                            <option value="Unscheduled">Unscheduled</option>
-                            <option value="Scheduled">Scheduled</option>
+                            <option value="Unscheduled">Unscheduled power interruption</option>
+                            <option value="Scheduled">Scheduled interruption</option>
+                            <option value="Flickering">Flickering lights</option>
+                            <option value="VoltageConcern">Voltage concern</option>
+                            <option value="Other">Other electricity concern</option>
                         </select>
                     </div>
 
@@ -292,15 +295,30 @@
                         <textarea id="reportDescription"
                                   rows="3"
                                   maxlength="300"
-                                  placeholder="Describe what happened..."
+                                  placeholder="Describe the anomaly you observed..."
                                   required></textarea>
+                        <div class="outage-attachment">
+                            <label for="reportImage">Picture or screenshot (optional)</label>
+                            <input type="file" id="reportImage" name="image"
+                                   accept="image/jpeg,image/png,image/webp"
+                                   aria-describedby="reportImageHelp reportImageError">
+                            <small id="reportImageHelp">Choose an existing JPG, PNG or WEBP image (up to 5 MB), or paste a screenshot into the description. Avoid personal information. Never approach electrical hazards to take photos.</small>
+                            <div id="reportImagePreview" class="outage-attachment-preview" hidden>
+                                <img id="reportImageThumbnail" alt="Selected attachment preview">
+                                <div class="outage-attachment-meta">
+                                    <span id="reportImageName"></span>
+                                    <button type="button" id="removeReportImage" class="outage-attachment-remove">Remove image</button>
+                                </div>
+                            </div>
+                            <p id="reportImageError" class="outage-attachment-error" role="status" aria-live="polite"></p>
+                        </div>
                     </div>
 
                 </div>
 
                 <div class="outage-form-note">
-                    This is a frontend demonstration. Reports are not sent to
-                    an electricity provider.
+                    Local preview only. Reports and images are not sent to an electricity
+                    provider or saved after reloading this page. Use fictional details.
                 </div>
 
                 <div class="outage-modal-actions">
@@ -313,7 +331,7 @@
 
                     <button type="submit"
                             class="outage-submit-button">
-                        Submit Report
+                        Submit Anomaly Report
                     </button>
 
                 </div>
@@ -404,6 +422,85 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const reportModal = document.getElementById("reportOutageModal");
     const reportForm = document.getElementById("reportOutageForm");
+    const imageInput = document.getElementById("reportImage");
+    const descriptionInput = document.getElementById("reportDescription");
+    const imagePreview = document.getElementById("reportImagePreview");
+    const imageThumbnail = document.getElementById("reportImageThumbnail");
+    const imageName = document.getElementById("reportImageName");
+    const imageError = document.getElementById("reportImageError");
+    const submitButton = reportForm.querySelector('button[type="submit"]');
+    const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const maxImageBytes = 5 * 1024 * 1024;
+    let attachment = null;
+    let candidateUrl = null;
+    let imageVersion = 0;
+    let checkingImage = false;
+
+    function clearAttachment(keepUrl = false) {
+        imageVersion++;
+        if (candidateUrl) URL.revokeObjectURL(candidateUrl);
+        candidateUrl = null;
+        if (attachment && !keepUrl) URL.revokeObjectURL(attachment.url);
+        attachment = null;
+        checkingImage = false;
+        submitButton.disabled = false;
+        imageInput.value = "";
+        imageThumbnail.removeAttribute("src");
+        imageName.textContent = "";
+        imagePreview.hidden = true;
+        imageError.textContent = "";
+    }
+
+    function selectAttachment(file) {
+        if (!file) return;
+        clearAttachment();
+        if (!allowedImageTypes.has(file.type) || file.size === 0 || file.size > maxImageBytes) {
+            imageError.textContent = "Choose a non-empty JPG, PNG or WEBP image up to 5 MB.";
+            return;
+        }
+        const version = imageVersion;
+        const url = URL.createObjectURL(file);
+        candidateUrl = url;
+        checkingImage = true;
+        submitButton.disabled = true;
+        imageError.textContent = "Checking image…";
+        const probe = new Image();
+        probe.onload = () => {
+            if (version !== imageVersion) return;
+            if (!probe.naturalWidth || !probe.naturalHeight || probe.naturalWidth * probe.naturalHeight > 25000000) {
+                clearAttachment();
+                imageError.textContent = "Image dimensions are too large (maximum 25 megapixels).";
+                return;
+            }
+            candidateUrl = null;
+            attachment = { file, url, name: file.name || "Screenshot" };
+            imageThumbnail.src = url;
+            imageName.textContent = attachment.name;
+            imagePreview.hidden = false;
+            imageError.textContent = "";
+            checkingImage = false;
+            submitButton.disabled = false;
+        };
+        probe.onerror = () => {
+            if (version !== imageVersion) return;
+            clearAttachment();
+            imageError.textContent = "This image could not be opened. Choose another image.";
+        };
+        probe.src = url;
+    }
+
+    imageInput.addEventListener("change", () => selectAttachment(imageInput.files[0]));
+    descriptionInput.addEventListener("paste", event => {
+        const imageItem = Array.from(event.clipboardData?.items || []).find(item => item.kind === "file" && item.type.startsWith("image/"));
+        if (!imageItem) return; // Ordinary text paste remains unchanged.
+        const file = imageItem.getAsFile();
+        if (file) {
+            event.preventDefault();
+            selectAttachment(file);
+        }
+    });
+    document.getElementById("removeReportImage").addEventListener("click", () => clearAttachment());
+
 
     // FORMAT DATE
     function formatDate(dateString) {
@@ -533,6 +630,27 @@ document.addEventListener("DOMContentLoaded", function () {
             note.textContent = record.note;
 
             areaCell.append(areaStrong, note);
+            if (record.incidentType) {
+                const incident = document.createElement("small");
+                incident.className = "outage-area-note";
+                incident.textContent = record.incidentType;
+                areaCell.appendChild(incident);
+            }
+            if (record.attachment) {
+                const link = document.createElement("a");
+                link.className = "outage-history-attachment";
+                link.href = record.attachment.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                const image = document.createElement("img");
+                image.src = record.attachment.url;
+                image.alt = "Attached image";
+                image.loading = "lazy";
+                const label = document.createElement("span");
+                label.textContent = "View attached image";
+                link.append(image, label);
+                areaCell.appendChild(link);
+            }
 
             const statusCell = document.createElement("td");
 
@@ -620,6 +738,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         reportModal.hidden = true;
         reportForm.reset();
+        clearAttachment();
+        document.getElementById("openReportModal").focus();
 
     }
 
@@ -653,10 +773,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const area = document.getElementById("reportArea").value.trim();
         const date = document.getElementById("reportDate").value;
         const time = document.getElementById("reportTime").value;
-        const type = document.getElementById("reportType").value;
+        const typeSelect = document.getElementById("reportType");
+        const incidentType = typeSelect.selectedOptions[0]?.textContent;
+        if (checkingImage) return;
         const description = document.getElementById("reportDescription").value.trim();
 
-        if (!area || !date || !time || !description) {
+        if (!area || !date || !time || !description || !incidentType) {
             alert("Please complete all required fields.");
             return;
         }
@@ -668,9 +790,12 @@ document.addEventListener("DOMContentLoaded", function () {
             type: "Reported",
             area: area,
             note: description,
-            status: "Pending Review"
+            status: "Local preview",
+            incidentType: incidentType,
+            attachment: attachment ? { url: attachment.url, name: attachment.name } : null
         });
 
+        clearAttachment(true); // The local history record now owns this object URL.
         closeReportModal();
 
         // RESET FILTERS SO THE NEW REPORT IS VISIBLE
@@ -680,9 +805,18 @@ document.addEventListener("DOMContentLoaded", function () {
         renderHistory();
 
         alert(
-            "Your sample outage report has been added to the demonstration history."
+            "Your anomaly report was added locally for preview only. It has not been sent."
         );
 
+    });
+
+    // Release in-memory previews on real navigation (not back/forward cache).
+    window.addEventListener("pagehide", event => {
+        if (event.persisted) return;
+        clearAttachment();
+        outageRecords.forEach(record => {
+            if (record.attachment) URL.revokeObjectURL(record.attachment.url);
+        });
     });
 
     // INITIAL RENDER
