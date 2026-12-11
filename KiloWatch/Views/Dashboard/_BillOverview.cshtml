@@ -5,7 +5,7 @@
     var forecastWidth = Math.Max(0m, Math.Min(Model.ProjectedPercent, 100m) - Math.Min(Model.BudgetUsedPercent, 100m)).ToString("0.#", inv);
 }
 
-<article class="kt-card bill-card kw-bill-overview" aria-labelledby="kw-bill-title">
+<article class="kt-card bill-card kw-bill-overview" aria-labelledby="kw-bill-title" data-live-bill-card>
     <div class="kt-card-header">
         <div>
             <h2 class="kt-card-title" id="kw-bill-title">Bill Overview</h2>

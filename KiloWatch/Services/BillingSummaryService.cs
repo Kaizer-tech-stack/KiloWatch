@@ -25,7 +25,7 @@ public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
         var monthly = await Db.MeterReadings
             .Where(r => r.MeralcoAccountId == account.MeralcoAccountId)
             .GroupBy(r => new { r.ReadingDate.Year, r.ReadingDate.Month })
-            .Select(g => new { g.Key.Year, g.Key.Month, Kwh = g.Sum(x => x.DailyKwh) })
+            .Select(g => new { g.Key.Year, g.Key.Month, Kwh = g.Sum(x => x.IntervalKwh) })
             .ToListAsync();
         if (monthly.Count == 0) return model;
 
@@ -64,8 +64,9 @@ public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
         model.PeriodStart = new DateTime(year, mon, 1);
         model.PeriodEnd = new DateTime(year, mon, daysInMonth);
 
-        model.TotalKwh = readings.Sum(r => r.DailyKwh);
-        model.AverageDailyKwh = model.TotalKwh / readings.Count;
+        model.TotalKwh = readings.Sum(r => r.IntervalKwh);
+        var daysWithReadings = readings.Select(r => r.ReadingDate.Date).Distinct().Count();
+        model.AverageDailyKwh = daysWithReadings == 0 ? 0 : model.TotalKwh / daysWithReadings;
         model.TotalCost = model.TotalKwh * account.RatePerKwh;
 
         // Forecast: average daily use for the whole month

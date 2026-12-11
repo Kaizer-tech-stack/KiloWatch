@@ -63,8 +63,18 @@ namespace KiloWatch.Controllers
                     : label.Trim(),
                 ServiceArea = "Metro Manila",
                 RegisteredName = accountName.Trim(),
-                RatePerKwh = 11.50m
+                RatePerKwh = 20.55m
             };
+
+            var now = DateTime.UtcNow;
+            newAccount.MeterReadings.Add(new MeterReading
+            {
+                ReadingDate = now,
+                SyncedAt = now,
+                CumulativeKwh = Random.Shared.Next(1_000, 10_001),
+                IntervalKwh = 0m,
+                EstimatedCost = 0m
+            });
 
             await _context.MeralcoAccounts.AddAsync(newAccount);
             await _context.SaveChangesAsync();

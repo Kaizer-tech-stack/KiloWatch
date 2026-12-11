@@ -115,4 +115,12 @@
   );
   compare.addEventListener("change", render);
   render();
+
+  window.KiloWatchDashboardChart = {
+    updateMonthly(next) {
+      if (!next || !next.labels?.length) return;
+      data.monthly = { ...next, isSample: false };
+      if (period === "monthly") render();
+    },
+  };
 })();

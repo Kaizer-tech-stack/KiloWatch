@@ -33,12 +33,10 @@ public class DashboardController : Controller
         int.TryParse(userIdClaim, out int userId);
 
         // 1. Pick the account: the one in the URL, or the first one
+        var accountQuery = _context.MeralcoAccounts.Where(a => a.UserId == userId);
         var account = accountId.HasValue
-            ? await _context.MeralcoAccounts
-                .FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
-            : await _context.MeralcoAccounts
-                .OrderBy(a => a.MeralcoAccountId)
-                .FirstOrDefaultAsync();
+            ? await accountQuery.FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
+            : await accountQuery.OrderBy(a => a.MeralcoAccountId).FirstOrDefaultAsync();
 
         var model = new DashboardViewModel();
 
@@ -51,14 +49,17 @@ public class DashboardController : Controller
                 .ToListAsync();
         }
 
-        model.MonthComparison = await _monthComparison.GetAsync(accountId);
-        model.Billing = await _billing.GetAsync(accountId, null);
-        model.Alerts = await _alerts.GetAsync(accountId);
-
         if (account == null)
         {
             return View(model);
         }
+
+        var selectedAccountId = account.MeralcoAccountId;
+        model.SelectedAccountId = selectedAccountId;
+
+        model.MonthComparison = await _monthComparison.GetAsync(selectedAccountId);
+        model.Billing = await _billing.GetAsync(selectedAccountId, null);
+        model.Alerts = await _alerts.GetAsync(selectedAccountId);
 
         model.AccountLabel = account.AccountLabel;
         model.RatePerKwh = account.RatePerKwh;
@@ -74,6 +75,8 @@ public class DashboardController : Controller
             return View(model);
         }
 
+        model.LatestReadingDate = latest.ReadingDate;
+
         // 3. Get all readings in the same month as the newest reading
         var monthReadings = await _context.MeterReadings
             .Where(r => r.MeralcoAccountId == account.MeralcoAccountId
@@ -82,14 +85,80 @@ public class DashboardController : Controller
             .ToListAsync();
 
         // 4. Compute the three KPI values
-        var totalKwh = monthReadings.Sum(r => r.DailyKwh);
+        var totalKwh = monthReadings.Sum(r => r.IntervalKwh);
 
         model.HasData = true;
         model.MonthlyKwh = totalKwh;
         model.LatestReadingKwh = latest.CumulativeKwh;
-        model.AverageDailyKwh = monthReadings.Average(r => r.DailyKwh);
+        var daysWithReadings = monthReadings.Select(r => r.ReadingDate.Date).Distinct().Count();
+        model.AverageDailyKwh = daysWithReadings == 0 ? 0 : totalKwh / daysWithReadings;
         model.EstimatedTotalCost = totalKwh * account.RatePerKwh;
 
         return View(model);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> LiveData(int? accountId)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+        {
+            return Unauthorized();
+        }
+
+        var accounts = _context.MeralcoAccounts.Where(a => a.UserId == userId);
+        var account = accountId.HasValue
+            ? await accounts.FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
+            : await accounts.OrderBy(a => a.MeralcoAccountId).FirstOrDefaultAsync();
+
+        if (account == null)
+        {
+            return NoContent();
+        }
+
+        var latest = await _context.MeterReadings
+            .Where(r => r.MeralcoAccountId == account.MeralcoAccountId)
+            .OrderByDescending(r => r.ReadingDate)
+            .FirstOrDefaultAsync();
+
+        if (latest == null)
+        {
+            return NoContent();
+        }
+
+        var billing = await _billing.GetAsync(account.MeralcoAccountId, null);
+        var comparison = await _monthComparison.GetAsync(account.MeralcoAccountId);
+        var alerts = await _alerts.GetAsync(account.MeralcoAccountId);
+        var latestReadingDateUtc = DateTime.SpecifyKind(latest.ReadingDate, DateTimeKind.Utc);
+
+        return Json(new
+        {
+            accountId = account.MeralcoAccountId,
+            latestReadingDate = latestReadingDateUtc,
+            latestReadingToken = latest.ReadingDate.ToString("O"),
+            latestCumulativeKwh = latest.CumulativeKwh,
+            billing = new
+            {
+                billing.TotalKwh,
+                billing.TotalCost,
+                billing.RatePerKwh,
+                billing.MonthlyBudget,
+                billing.BudgetUsedPercent,
+                billing.ProjectedPercent,
+                billing.BudgetRemaining,
+                billing.ProjectedCost,
+                billing.MonthLabel,
+                periodText = $"{billing.PeriodStart:MMM dd} - {billing.PeriodEnd:MMM dd}"
+            },
+            comparison = new
+            {
+                comparison.HasData,
+                comparison.CurrentLabel,
+                comparison.PreviousLabel,
+                comparison.Labels,
+                comparison.Current,
+                comparison.Previous
+            },
+            alerts = alerts.Alerts.Select(a => new { a.Level, a.Title, a.Message })
+        });
     }
 }

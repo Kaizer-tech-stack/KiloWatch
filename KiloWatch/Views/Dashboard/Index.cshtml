@@ -1,11 +1,17 @@
 @model KiloWatch.Models.ViewModels.DashboardViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
 @{
     ViewData["Title"] = "Overview";
+    var refreshSeconds = Configuration.GetValue<int?>("MeterSimulation:IntervalSeconds")
+        ?? (Configuration.GetValue<int?>("MeterSimulation:IntervalMinutes") ?? 60) * 60;
 }
 
 
-<section class="dashboard" data-dashboard-root>
+<section class="dashboard" data-dashboard-root
+         data-live-url="@Url.Action("LiveData", "Dashboard", new { accountId = Model.SelectedAccountId })"
+         data-refresh-seconds="@refreshSeconds"
+         data-last-reading-token="@(Model.LatestReadingDate?.ToString("O"))">
     @await Html.PartialAsync("_DashboardWelcome")
     @await Html.PartialAsync("_DashboardContext")
     @await Html.PartialAsync("_DashboardStates")
@@ -14,8 +20,7 @@
     <div class="kw-dashboard-content" data-dashboard-content tabindex="-1">
         <div class="dashboard-notice">
             <span aria-hidden="true"><i data-lucide="info"></i></span>
-            <p>You're viewing sample data for demonstration.
-                Actual consumption will appear once your account is connected.</p>
+            <p>You're viewing simulated meter data. New readings update automatically without reloading the page.</p>
         </div>
 
         @await Html.PartialAsync("_UsageAlerts", Model.Alerts)
@@ -51,6 +56,7 @@
     <script src="~/js/electricity-accounts.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-context.js" asp-append-version="true"></script>
     <script src="~/js/dashboard-energy-score.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-live.js" asp-append-version="true"></script>
     <script src="~/js/appliance-store.js" asp-append-version="true"></script>
     <script src="~/js/usage-appliances.js"asp-append-version="true"></script>
     

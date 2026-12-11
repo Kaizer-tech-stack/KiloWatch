@@ -11,14 +11,16 @@ namespace KiloWatch.Models
         [Required]
         public int MeralcoAccountId { get; set; }
 
-        [Column(TypeName = "date")]
+        // UTC timestamp for this cumulative meter snapshot.
+        [Column(TypeName = "datetime2")]
         public DateTime ReadingDate { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]
         public decimal CumulativeKwh { get; set; }
 
+        // Energy consumed since the previous snapshot. Zero for the initial baseline.
         [Column(TypeName = "decimal(10,2)")]
-        public decimal DailyKwh { get; set; }
+        public decimal IntervalKwh { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]
         public decimal EstimatedCost { get; set; }

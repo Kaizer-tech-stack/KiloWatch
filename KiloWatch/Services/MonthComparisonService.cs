@@ -27,8 +27,8 @@ public class MonthComparisonService : ReportServiceBase, IMonthComparisonService
         for (var day = 1; day <= latest.ReadingDate.Day; day++)
         {
             model.Labels.Add(day.ToString());
-            model.Current.Add(current.Where(r => r.ReadingDate.Day == day).Sum(r => r.DailyKwh));
-            model.Previous.Add(previous.Where(r => r.ReadingDate.Day == day).Sum(r => r.DailyKwh));
+            model.Current.Add(current.Where(r => r.ReadingDate.Day == day).Sum(r => r.IntervalKwh));
+            model.Previous.Add(previous.Where(r => r.ReadingDate.Day == day).Sum(r => r.IntervalKwh));
         }
 
         model.HasData = true;

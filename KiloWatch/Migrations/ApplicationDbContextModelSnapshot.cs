@@ -121,7 +121,7 @@ namespace KiloWatch.Migrations
                     b.Property<decimal>("CumulativeKwh")
                         .HasColumnType("decimal(10,2)");
 
-                    b.Property<decimal>("DailyKwh")
+                    b.Property<decimal>("IntervalKwh")
                         .HasColumnType("decimal(10,2)");
 
                     b.Property<decimal>("EstimatedCost")
@@ -131,7 +131,7 @@ namespace KiloWatch.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("ReadingDate")
-                        .HasColumnType("date");
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("SyncedAt")
                         .HasColumnType("datetime2");

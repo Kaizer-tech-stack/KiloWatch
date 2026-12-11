@@ -49,13 +49,18 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
 
         model.SelectedMonth = PeriodHelper.ToValue(year, mon);
         model.MonthLabel = new DateTime(year, mon, 1).ToString("MMMM yyyy");
-        model.Rows = readings.Select(r => new DailyReportRow
-        {
-            Date = r.ReadingDate,
-            DailyKwh = r.DailyKwh,
-            CumulativeKwh = r.CumulativeKwh,
-            Cost = r.DailyKwh * account.RatePerKwh
-        }).ToList();
+        // Hourly meter snapshots are rolled up here so the existing page remains a daily report.
+        model.Rows = readings
+            .GroupBy(r => r.ReadingDate.Date)
+            .Select(day => new DailyReportRow
+            {
+                Date = day.Key,
+                DailyKwh = day.Sum(r => r.IntervalKwh),
+                CumulativeKwh = day.OrderBy(r => r.ReadingDate).Last().CumulativeKwh,
+                Cost = day.Sum(r => r.IntervalKwh) * account.RatePerKwh
+            })
+            .OrderBy(row => row.Date)
+            .ToList();
 
         model.HasData = model.Rows.Count > 0;
         if (!model.HasData) return model;

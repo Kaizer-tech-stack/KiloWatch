@@ -5,7 +5,7 @@
         <div>
             <span class="kw-context-kicker">HOUSEHOLD / ENERGY PROFILE</span>
             <h2 id="kw-context-title">Your electricity account</h2>
-            <p>Choose the household reference you want to manage.</p>
+            <p>Choose the simulated household meter you want to view.</p>
         </div>
     </div>
     <div class="kw-context-grid">
@@ -18,7 +18,7 @@
                     @(Model.MeralcoAccounts.Count > 0 ? null : "disabled")>
                     @if (Model.MeralcoAccounts.Count == 0)
                     {
-                        <option value="">No demo account selected</option>
+                        <option value="">No meter selected</option>
                     }
                     else
                     {
@@ -37,17 +37,18 @@
                         }
                     }
                 </select>
-                <p data-kw-account-detail>Link a fictional account to get started.</p>
+                <p data-kw-account-detail>Add a demo meter to start the hourly simulation.</p>
             </div>
         </div>
         <div class="kw-context-source">
-            <div class="kw-context-source-title"><i data-lucide="database" aria-hidden="true"></i><strong>Data source</strong><span class="kw-context-tag">Sample data</span></div>
+            <div class="kw-context-source-title"><i data-lucide="database" aria-hidden="true"></i><strong>Data source</strong><span class="kw-context-tag">Hourly simulation</span></div>
             <dl>
-                <div><dt>Last utility reading</dt><dd>Not available</dd></div>
+                <div><dt>Current meter total</dt><dd data-live-cumulative>@Model.LatestReadingKwh.ToString("N2") kWh</dd></div>
+                <div><dt>Last simulated reading</dt><dd data-live-reading-time>@(Model.LatestReadingDate?.ToString("MMM dd, yyyy HH:mm 'UTC'") ?? "Waiting for first reading")</dd></div>
                 <div><dt>Page opened (local time)</dt><dd><time data-kw-page-opened>—</time></dd></div>
                 <div><dt>Browser connection</dt><dd data-kw-connectivity>Checking…</dd></div>
             </dl>
-            <p>These are demonstration readings, not live or account-specific utility data.</p>
+            <p>Readings are randomly generated for this demo and are not fetched from Meralco.</p>
         </div>
     </div>
     @await Html.PartialAsync("_ElectricityAccounts", Model)

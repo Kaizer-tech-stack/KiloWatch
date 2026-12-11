@@ -36,7 +36,7 @@ public class BudgetAlertService : ReportServiceBase, IBudgetAlertService
 
         model.HasData = true;
         model.MonthLabel = new DateTime(year, month, 1).ToString("MMMM yyyy");
-        model.UsedKwh = readings.Sum(r => r.DailyKwh);
+        model.UsedKwh = readings.Sum(r => r.IntervalKwh);
         model.UsedPesos = model.UsedKwh * account.RatePerKwh;
 
         model.BudgetPercent = Math.Round(model.UsedPesos / model.MonthlyBudgetPesos * 100, 1);

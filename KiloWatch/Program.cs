@@ -28,6 +28,7 @@ builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<IBillingSummaryService, BillingSummaryService>();
 builder.Services.AddScoped<IMonthComparisonService, MonthComparisonService>();
 builder.Services.AddScoped<IBudgetAlertService, BudgetAlertService>();
+builder.Services.AddHostedService<MockMeterSimulationService>();
 
 var app = builder.Build();
 
@@ -54,4 +55,4 @@ app.MapControllerRoute(
 
 
 app.Run();
-            
+
