@@ -14,7 +14,12 @@
        asp-action="Index"
        asp-route-accountId="@selectedAccountId">
 
-        <span class="kt-brand-icon">ϟ</span>
+        <span class="kt-brand-icon kw-brand-image-frame">
+        <img class="kw-brand-image"
+         src="~/images/branding/kilowatch-logo.webp"
+         asp-append-version="true"
+         alt="" />
+        </span>
 
         <span class="kt-brand-name">
             Kilo<span>Watch</span>
@@ -117,98 +122,12 @@
                class="kt-nav-link @(currentController == "Outage" ? "active" : "")">
 
                 <span class="kt-nav-icon">⚡</span>
-                <span class="kt-nav-text">Outage Advisories</span>
+                <span class="kt-nav-text">Report Anomaly</span>
 
             </a>
 
-            <!-- Future module -->
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">▧</span>
-                <span class="kt-nav-text">Reports</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
         </div>
 
-
-        <!-- INTELLIGENCE -->
-        <div class="kt-nav-group">
-
-            <span class="kt-sidebar-label">INTELLIGENCE</span>
-
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">✦</span>
-                <span class="kt-nav-text">Energy Advisor</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">◈</span>
-                <span class="kt-nav-text">Energy Health</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">♧</span>
-                <span class="kt-nav-text">Notifications</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">◷</span>
-                <span class="kt-nav-text">Activity Timeline</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
-        </div>
-
-
-        <!-- ACCOUNT -->
-        <div class="kt-nav-group">
-
-            <span class="kt-sidebar-label">ACCOUNT</span>
-
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">⚙</span>
-                <span class="kt-nav-text">Settings</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
-            <div class="kt-nav-link kt-nav-disabled"
-                 aria-disabled="true"
-                 title="Coming soon">
-
-                <span class="kt-nav-icon">♙</span>
-                <span class="kt-nav-text">My Profile</span>
-                <span class="kt-nav-badge">Soon</span>
-
-            </div>
-
-        </div>
 
     </nav>
 

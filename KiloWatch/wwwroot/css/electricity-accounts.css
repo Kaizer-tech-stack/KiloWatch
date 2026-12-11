@@ -419,7 +419,7 @@
   border-color: var(--color-primary);
 }
 .kw-meter-steps span[data-complete="true"]::after {
-  content: " âœ“";
+  content: " \2713";
   font-weight: 800;
 }
 .kw-meter-field {
