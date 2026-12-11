@@ -1,233 +1,65 @@
-
 @{
     ViewData["Title"] = "Report Anomaly";
 }
 
-<section class="outage-page">
-
-    <!-- PAGE HEADER -->
-    <div class="outage-heading">
+<section class="outage-page anomaly-v2">
+    <header class="outage-heading">
         <div>
-            <p class="outage-eyebrow">ENERGY MANAGEMENT</p>
+            <p class="outage-eyebrow">ENERGY MANAGEMENT / INCIDENT CENTER</p>
             <h1>Report Anomaly</h1>
-            <p class="outage-subtitle">
-                Stay informed about power interruptions, scheduled maintenance,
-                and electricity service updates in your area.
-            </p>
+            <p class="outage-subtitle">Stay informed, review maintenance, and document electricity-related concerns.</p>
         </div>
-
         <div class="outage-header-actions">
-            <button type="button" class="outage-refresh-button" id="refreshAdvisories">
-                <span>↻</span>
-                <span>Refresh Advisories</span>
-            </button>
-
-            <button type="button" class="outage-report-button" id="openReportModal">
-                <span>＋</span>
-                Report Anomaly
-            </button>
+            <button type="button" class="outage-refresh-button" id="refreshAdvisories"><span aria-hidden="true">↻</span> Refresh view</button>
+            <button type="button" class="outage-report-button" id="openReportModal"><span aria-hidden="true">＋</span> Report Anomaly</button>
         </div>
+    </header>
+    <div class="anomaly-mode" role="group" aria-label="Advisory data source">
+        <div><strong id="anomalyModeTitle">Utility data not connected</strong><p id="anomalyModeDescription">Reports stay in this page only. No information is sent to your provider.</p></div>
+        <button type="button" id="anomalyDemoToggle" aria-pressed="false">Show fictional examples</button>
     </div>
-
-    <!-- DEMO NOTICE -->
-    <div class="outage-demo-notice">
-        <span class="outage-notice-icon">ⓘ</span>
-        <p>
-            <strong>Demonstration data.</strong>
-            Outage information and maintenance schedules are sample records
-            for frontend development. They are not live utility-provider updates.
-        </p>
+    <section class="outage-status-card anomaly-status" aria-labelledby="outageStatusTitle">
+        <div class="anomaly-hero-main">
+            <div class="anomaly-signal" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="41"/><circle cx="60" cy="60" r="28"/><path d="M66 31 43 63h18l-7 26 23-34H59z" class="anomaly-bolt"/></svg></div>
+            <div class="anomaly-status-copy">
+                <span class="anomaly-kicker">ELECTRICITY SERVICE STATUS</span>
+                <h2 id="outageStatusTitle">Service status unavailable</h2>
+                <p id="outageStatusDescription">No verified utility feed is connected. Check official advisories for your area.</p>
+                <span class="outage-status-badge" id="outageStatusBadge"><span></span> Unavailable</span>
+            </div>
+            <div class="anomaly-source"><span class="anomaly-kicker">DATA SOURCE</span><strong id="anomalyDataSource">Not connected</strong><span id="lastChecked">View not refreshed</span></div>
+        </div>
+        <div class="outage-status-footer"><span><strong>Service area:</strong> <span id="anomalyServiceArea">Not available</span></span><span id="nextUpdate">No live monitoring</span></div>
+    </section>
+    <div class="outage-overview-grid" aria-label="Incident summary">
+        <article class="outage-overview-card"><div class="outage-overview-icon outage-icon-green" aria-hidden="true">ϟ</div><div><span>Active interruptions</span><h3 id="activeOutageCount">—</h3><small id="activeOutageHint">Awaiting verified data</small></div></article>
+        <article class="outage-overview-card"><div class="outage-overview-icon outage-icon-orange" aria-hidden="true">◷</div><div><span>Maintenance records</span><h3 id="scheduledCount">—</h3><small id="scheduledHint">No connected schedule</small></div></article>
+        <article class="outage-overview-card"><div class="outage-overview-icon outage-icon-blue" aria-hidden="true">▤</div><div><span>Utility incident history</span><h3 id="incidentCount">—</h3><small id="incidentHint">Awaiting verified data</small></div></article>
+        <article class="outage-overview-card"><div class="outage-overview-icon anomaly-icon-local" aria-hidden="true">＋</div><div><span>My local reports</span><h3 id="localReportCount">0</h3><small>Not sent to provider</small></div></article>
     </div>
-
-    <!-- CURRENT OUTAGE STATUS -->
-    <section class="outage-status-card">
-
-        <div class="outage-status-main">
-            <div class="outage-status-icon">
-                <span>ϟ</span>
-            </div>
-
-            <div class="outage-status-information">
-                <div class="outage-status-title-row">
-                    <h2 id="outageStatusTitle">No Active Power Interruptions</h2>
-                    <span class="outage-status-badge" id="outageStatusBadge">
-                        <span></span> Normal
-                    </span>
-                </div>
-
-                <p id="outageStatusDescription">
-                    Your registered area is currently without any reported
-                    power interruption.
-                </p>
-
-                <small id="lastChecked">
-                    Last checked: November 23, 2026
-                </small>
-            </div>
-        </div>
-
-        <div class="outage-telemetry">
-            <span class="outage-telemetry-label">FEEDER TELEMETRY</span>
-            <strong>230.4 V · 60.0 Hz</strong>
-            <span class="outage-telemetry-status">
-                <span></span> Sample readings
-            </span>
-        </div>
-
-        <div class="outage-status-footer">
-            <span>
-                <strong>Registered Area:</strong>
-                Metro Manila Service Area
-            </span>
-
-            <span id="nextUpdate">
-                Sample monitoring information
-            </span>
-        </div>
-
-    </section>
-
-    <!-- OVERVIEW CARDS -->
-    <div class="outage-overview-grid">
-
-        <article class="outage-overview-card">
-            <div class="outage-overview-icon outage-icon-green">✓</div>
-            <div>
-                <span>Active Interruptions</span>
-                <h3 id="activeOutageCount">0</h3>
-                <small>No active sample reports</small>
-            </div>
-        </article>
-
-        <article class="outage-overview-card">
-            <div class="outage-overview-icon outage-icon-orange">◷</div>
-            <div>
-                <span>Scheduled Maintenance</span>
-                <h3 id="scheduledCount">2</h3>
-                <small>Upcoming sample schedules</small>
-            </div>
-        </article>
-
-        <article class="outage-overview-card">
-            <div class="outage-overview-icon outage-icon-blue">▤</div>
-            <div>
-                <span>Recent Incidents</span>
-                <h3 id="incidentCount">4</h3>
-                <small>Historical sample records</small>
-            </div>
-        </article>
-
+    <div class="anomaly-middle">
+        <section class="outage-section-card anomaly-maintenance">
+            <div class="outage-section-heading"><div><span class="anomaly-kicker">SERVICE PLANNING</span><h2>Scheduled maintenance</h2><p>Planned interruptions and maintenance notices.</p></div><span class="outage-section-tag" id="maintenanceTag">Unavailable</span></div>
+            <div class="outage-maintenance-list" id="maintenanceList"></div>
+            <div class="anomaly-empty" id="maintenanceEmpty"><span aria-hidden="true">◷</span><strong>No connected maintenance schedule</strong><p>Official schedules will appear when a verified data source is available.</p></div>
+            <div class="outage-maintenance-footer"><span id="maintenanceFooter">Verify schedules with your electricity provider.</span></div>
+        </section>
+        <aside class="outage-section-card anomaly-guide">
+            <div class="outage-section-heading"><div><span class="anomaly-kicker">REPORTING GUIDE</span><h2>What to report</h2><p>Document what you safely observed.</p></div></div>
+            <div class="anomaly-guide-list"><div><span aria-hidden="true">ϟ</span><div><strong>Power interruption</strong><p>Unexpected or scheduled loss of service.</p></div></div><div><span aria-hidden="true">∿</span><div><strong>Flickering or voltage concern</strong><p>Describe the symptoms without inspecting wiring.</p></div></div><div><span aria-hidden="true">▧</span><div><strong>Supporting picture</strong><p>Attach an existing image or screenshot if helpful.</p></div></div></div>
+            <div class="anomaly-guide-note">Never approach damaged electrical equipment to take a picture. Contact your provider for hazards.</div>
+        </aside>
     </div>
-
-    <!-- UPCOMING MAINTENANCE -->
-    <section class="outage-section-card">
-
-        <div class="outage-section-heading">
-            <div>
-                <h2>Upcoming Scheduled Maintenance</h2>
-                <p>
-                    Planned service interruptions and preventive maintenance activities.
-                </p>
-            </div>
-
-            <span class="outage-section-tag">Upcoming</span>
+    <section class="outage-section-card outage-history-card" aria-labelledby="anomalyHistoryTitle">
+        <div class="outage-section-heading outage-history-heading"><div><span class="anomaly-kicker">INCIDENT LOG</span><h2 id="anomalyHistoryTitle">Incident &amp; report history</h2><p>Search and review local reports and optional fictional examples.</p></div><span class="outage-history-period" id="anomalyHistorySource">Local reports only</span></div>
+        <div class="outage-toolbar"><div class="outage-search"><span aria-hidden="true">⌕</span><input type="search" id="outageSearch" placeholder="Search area, description or incident…" aria-label="Search incident history"></div><select id="outageTypeFilter" aria-label="Filter incident type"><option value="All">All records</option><option value="Reported">My local reports</option><option value="Unscheduled">Unscheduled</option><option value="Scheduled">Scheduled</option></select></div>
+        <div class="outage-table-wrapper" tabindex="0" role="region" aria-label="Incident history table">
+            <table class="outage-table"><thead><tr><th scope="col">DATE</th><th scope="col">DURATION</th><th scope="col">TYPE</th><th scope="col">AFFECTED AREA / NOTE</th><th scope="col">STATUS</th></tr></thead><tbody id="outageHistoryBody"></tbody></table>
+            <div class="outage-empty-state" id="outageEmptyState" hidden><span aria-hidden="true">⌕</span><h3 id="anomalyEmptyTitle">No reports yet</h3><p id="anomalyEmptyText">Use Report Anomaly to document a concern locally.</p></div>
         </div>
-
-        <div class="outage-maintenance-list" id="maintenanceList">
-
-            <!-- Rendered by JavaScript -->
-
-        </div>
-
-        <div class="outage-maintenance-footer">
-            <span>Schedules are illustrative and subject to change.</span>
-            <span>Always verify official utility announcements.</span>
-        </div>
-
+        <div class="outage-table-footer"><span id="historyRecordCount" aria-live="polite">Showing 0 records</span><span>Local previews are cleared on reload.</span></div>
     </section>
-
-    <!-- RECENT OUTAGE HISTORY -->
-    <section class="outage-section-card outage-history-card">
-
-        <div class="outage-section-heading outage-history-heading">
-            <div>
-                <h2>Recent Incidents &amp; Anomaly Reports</h2>
-                <p>Review previously recorded power interruption incidents.</p>
-            </div>
-
-            <span class="outage-history-period">Sample historical records</span>
-        </div>
-
-        <!-- SEARCH AND FILTER -->
-        <div class="outage-toolbar">
-
-            <div class="outage-search">
-                <span>⌕</span>
-                <input type="search"
-                       id="outageSearch"
-                       placeholder="Search affected areas or notes..."
-                       aria-label="Search outage history">
-            </div>
-
-            <select id="outageTypeFilter" aria-label="Filter outage type">
-                <option value="All">All Types</option>
-                <option value="Unscheduled">Unscheduled</option>
-                <option value="Scheduled">Scheduled</option>
-                <option value="Reported">Reported</option>
-            </select>
-
-        </div>
-
-        <!-- HISTORY TABLE -->
-        <div class="outage-table-wrapper">
-
-            <table class="outage-table">
-                <thead>
-                    <tr>
-                        <th>DATE</th>
-                        <th>DURATION</th>
-                        <th>TYPE</th>
-                        <th>AFFECTED AREA / NOTE</th>
-                        <th>STATUS</th>
-                    </tr>
-                </thead>
-
-                <tbody id="outageHistoryBody">
-                    <!-- Rendered by JavaScript -->
-                </tbody>
-            </table>
-
-            <div class="outage-empty-state" id="outageEmptyState" hidden>
-                <span>⌕</span>
-                <h3>No outage records found</h3>
-                <p>Try changing your search or filter.</p>
-            </div>
-
-        </div>
-
-        <div class="outage-table-footer">
-            <span id="historyRecordCount">Showing 4 sample records</span>
-            <span>Information shown is for demonstration only.</span>
-        </div>
-
-    </section>
-
-    <!-- SAFETY REMINDERS -->
-    <section class="outage-safety-card">
-
-        <div class="outage-safety-icon">!</div>
-
-        <div>
-            <h3>Power Interruption Safety Reminders</h3>
-            <p>
-                Unplug sensitive electronics during an interruption.
-                Keep refrigerators closed to preserve food temperature.
-                Stay away from fallen power lines and report hazards to
-                your electricity provider.
-            </p>
-        </div>
-
-    </section>
+    <section class="outage-safety-card"><div class="outage-safety-icon" aria-hidden="true">!</div><div><h3>Safety comes first</h3><p>Stay away from fallen power lines, damaged meters and exposed wiring. Report electrical hazards directly to your electricity provider or emergency services. This local reporting tool does not contact them.</p></div></section>
 
     <!-- REPORT ANOMALY MODAL -->
     <div class="outage-modal-overlay" id="reportOutageModal" hidden>
@@ -374,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     // SAMPLE OUTAGE HISTORY
-    let outageRecords = [
+    const sampleOutageRecords = [
         {
             id: 1,
             date: "October 14, 2026",
@@ -412,6 +244,9 @@ document.addEventListener("DOMContentLoaded", function () {
             status: "Completed"
         }
     ];
+
+    let outageRecords = []; // Local reports only; never treated as utility records.
+    let showExamples = false;
 
     // ELEMENT REFERENCES
     const maintenanceList = document.getElementById("maintenanceList");
@@ -522,7 +357,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         maintenanceList.innerHTML = "";
 
-        maintenanceRecords.forEach(record => {
+        const records = showExamples ? maintenanceRecords : [];
+        document.getElementById("maintenanceEmpty").hidden = records.length > 0;
+        records.forEach(record => {
 
             const item = document.createElement("article");
             item.className = "outage-maintenance-item";
@@ -569,7 +406,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         document.getElementById("scheduledCount").textContent =
-            maintenanceRecords.length;
+            showExamples ? records.length : "—";
 
     }
 
@@ -579,12 +416,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const searchTerm = searchInput.value.trim().toLowerCase();
         const selectedType = typeFilter.value;
 
-        const filteredRecords = outageRecords.filter(record => {
+        const visibleRecords = showExamples ? [...outageRecords, ...sampleOutageRecords] : outageRecords;
+        const filteredRecords = visibleRecords.filter(record => {
 
             const matchesSearch =
                 record.area.toLowerCase().includes(searchTerm) ||
                 record.note.toLowerCase().includes(searchTerm) ||
-                record.type.toLowerCase().includes(searchTerm);
+                record.type.toLowerCase().includes(searchTerm) ||
+                (record.incidentType || "").toLowerCase().includes(searchTerm);
 
             const matchesType =
                 selectedType === "All" || record.type === selectedType;
@@ -655,8 +494,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const statusCell = document.createElement("td");
 
             const statusBadge = document.createElement("span");
-            statusBadge.className = "outage-history-status";
-            statusBadge.textContent = record.status;
+            statusBadge.className = "outage-history-status" + (record.type === "Reported" ? " anomaly-local-status" : "");
+            statusBadge.textContent = record.type === "Reported" ? record.status : record.status + " · Example";
 
             statusCell.appendChild(statusBadge);
 
@@ -674,12 +513,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         emptyState.hidden = filteredRecords.length !== 0;
 
-        document.getElementById("historyRecordCount").textContent =
-            "Showing " + filteredRecords.length +
-            " of " + outageRecords.length + " records";
-
-        document.getElementById("incidentCount").textContent =
-            outageRecords.length;
+        document.getElementById("anomalyEmptyTitle").textContent = visibleRecords.length ? "No matching records" : "No reports yet";
+        document.getElementById("anomalyEmptyText").textContent = visibleRecords.length ? "Try another search or filter." : "Use Report Anomaly to document a concern locally.";
+        document.getElementById("historyRecordCount").textContent = "Showing " + filteredRecords.length + " of " + visibleRecords.length + " records";
+        document.getElementById("incidentCount").textContent = showExamples ? sampleOutageRecords.length : "—";
+        document.getElementById("localReportCount").textContent = outageRecords.length;
 
     }
 
@@ -689,7 +527,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const now = new Date();
 
         document.getElementById("lastChecked").textContent =
-            "Last checked: " + now.toLocaleString("en-PH", {
+            "View refreshed: " + now.toLocaleString("en-PH", {
                 month: "long",
                 day: "numeric",
                 year: "numeric",
@@ -707,7 +545,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const originalText = button.innerHTML;
 
             button.disabled = true;
-            button.innerHTML = "<span>↻</span> Refreshing...";
+            button.innerHTML = "<span aria-hidden='true'>↻</span> Refreshing view…";
 
             renderMaintenance();
             renderHistory();
@@ -719,6 +557,28 @@ document.addEventListener("DOMContentLoaded", function () {
             }, 500);
 
         });
+
+    // Example mode is explicit and resets on reload. It never changes local reports.
+    const demoToggle = document.getElementById("anomalyDemoToggle");
+    function renderSource() {
+        const set = (id, value) => { document.getElementById(id).textContent = value; };
+        demoToggle.setAttribute("aria-pressed", String(showExamples));
+        demoToggle.textContent = showExamples ? "Hide fictional examples" : "Show fictional examples";
+        set("anomalyModeTitle", showExamples ? "Fictional examples enabled" : "Utility data not connected");
+        set("anomalyModeDescription", showExamples ? "Sample schedules and incidents only; not current utility advisories." : "Reports stay in this page only. No information is sent to your provider.");
+        set("outageStatusTitle", "Service status unavailable");
+        set("anomalyDataSource", showExamples ? "Fictional examples + local reports" : "Not connected");
+        set("anomalyServiceArea", showExamples ? "Illustrative service areas" : "Not available");
+        set("activeOutageHint", "Awaiting verified data");
+        set("scheduledHint", showExamples ? "Fictional schedule records" : "No connected schedule");
+        set("incidentHint", showExamples ? "Fictional historical records" : "Awaiting verified data");
+        set("maintenanceTag", showExamples ? "Examples" : "Unavailable");
+        set("maintenanceFooter", showExamples ? "Fictional dates for demonstration only; not upcoming notices." : "Verify schedules with your electricity provider.");
+        set("anomalyHistorySource", showExamples ? "Local reports + fictional records" : "Local reports only");
+        renderMaintenance();
+        renderHistory();
+    }
+    demoToggle.addEventListener("click", () => { showExamples = !showExamples; renderSource(); });
 
     // SEARCH AND FILTER
     searchInput.addEventListener("input", renderHistory);
@@ -820,9 +680,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // INITIAL RENDER
-    renderMaintenance();
-    renderHistory();
-    updateLastChecked();
+    renderSource();
 
 });
 </script>
