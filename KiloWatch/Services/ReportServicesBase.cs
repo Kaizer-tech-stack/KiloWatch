@@ -1,7 +1,7 @@
 ﻿using KiloWatch.Data;
+using KiloWatch.Helpers;
 using KiloWatch.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace KiloWatch.Services;
 
@@ -10,19 +10,20 @@ public abstract class ReportServiceBase
     // Used when the account has no saved monthly budget.
     protected const decimal DefaultMonthlyBudget = 6000m;
     protected readonly ApplicationDbContext Db;
-    private readonly IHttpContextAccessor _httpContextAccessor;
-    protected ReportServiceBase(ApplicationDbContext db, IHttpContextAccessor httpContextAccessor)
+    protected ReportServiceBase(ApplicationDbContext db)
     {
         Db = db;
-        _httpContextAccessor = httpContextAccessor;
     }
 
-    // The account in the URL, or the first account.
-    protected async Task<MeralcoAccount?> GetAccountAsync(int? accountId)
+    /// <summary>
+    /// The requested account if it belongs to <paramref name="userId"/>, otherwise null.
+    /// With no account id, the user's first account. Never returns another user's account.
+    /// </summary>
+    protected async Task<MeralcoAccount?> GetAccountAsync(int userId, int? accountId)
     {
-        var userIdValue = _httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!int.TryParse(userIdValue, out var userId)) return null;
-        var query = Db.MeralcoAccounts.Where(account => account.UserId == userId);
+        if (userId <= 0) return null;
+
+        var query = Db.MeralcoAccounts.Where(a => a.UserId == userId);
         return accountId.HasValue
             ? await query.FirstOrDefaultAsync(a => a.MeralcoAccountId == accountId.Value)
             : await query.OrderBy(a => a.MeralcoAccountId).FirstOrDefaultAsync();
@@ -30,15 +31,54 @@ public abstract class ReportServiceBase
 
     protected Task<MeterReading?> GetLatestReadingAsync(int accountId) =>
         Db.MeterReadings
-            .Where(r => r.MeralcoAccountId == accountId)
+            .Where(r => r.MeralcoAccountId == accountId && r.IntervalKwh > 0)
             .OrderByDescending(r => r.ReadingDate)
             .FirstOrDefaultAsync();
 
-    protected Task<List<MeterReading>> GetMonthReadingsAsync(int accountId, int year, int month) =>
-        Db.MeterReadings
+    /// <summary>Readings whose usage falls in the given Manila calendar month.</summary>
+    protected Task<List<MeterReading>> GetMonthReadingsAsync(int accountId, int year, int month)
+    {
+        var (from, to) = ManilaTime.MonthRangeUtc(year, month);
+        return Db.MeterReadings
             .Where(r => r.MeralcoAccountId == accountId
-                     && r.ReadingDate.Year == year
-                     && r.ReadingDate.Month == month)
+                     && r.IntervalKwh > 0
+                     && r.ReadingDate > from
+                     && r.ReadingDate <= to)
             .OrderBy(r => r.ReadingDate)
             .ToListAsync();
+    }
+
+    /// <summary>Total kWh per Manila calendar month, newest month first.</summary>
+    protected async Task<List<MonthTotal>> GetMonthlyTotalsAsync(int accountId)
+    {
+        var readings = await Db.MeterReadings
+            .Where(r => r.MeralcoAccountId == accountId && r.IntervalKwh > 0)
+            .Select(r => new { r.ReadingDate, r.IntervalKwh })
+            .ToListAsync();
+
+        return readings
+            .GroupBy(r =>
+            {
+                var day = ManilaTime.UsageDay(r.ReadingDate);
+                return (day.Year, day.Month);
+            })
+            .Select(g => new MonthTotal(g.Key.Year, g.Key.Month, g.Sum(r => r.IntervalKwh)))
+            .OrderByDescending(m => m.Year)
+            .ThenByDescending(m => m.Month)
+            .ToList();
+    }
+
+    /// <summary>Usage per Manila day for the given readings, oldest first.</summary>
+    protected static List<DayTotal> GroupByDay(IEnumerable<MeterReading> readings) =>
+        readings
+            .GroupBy(r => ManilaTime.UsageDay(r.ReadingDate))
+            .Select(g => new DayTotal(
+                g.Key,
+                g.Sum(r => r.IntervalKwh),
+                g.OrderBy(r => r.ReadingDate).Last().CumulativeKwh))
+            .OrderBy(d => d.Date)
+            .ToList();
+
+    protected record MonthTotal(int Year, int Month, decimal Kwh);
+    protected record DayTotal(DateTime Date, decimal Kwh, decimal EndCumulativeKwh);
 }

@@ -1,3 +1,8 @@
+@model KiloWatch.Models.ViewModels.DashboardViewModel
+@{
+    // With readings, the insights are calculated from this account's last 7 days.
+    var live = Model.Daily.HasData;
+}
 @await Html.PartialAsync("_DashboardEnergyScore")
 <section class="dashboard-insights kw-insights" data-energy-insights aria-labelledby="kw-insights-heading">
     <div class="dashboard-section-heading kw-insights-heading">
@@ -5,7 +10,7 @@
             <h2 id="kw-insights-heading">Energy Insights</h2>
             <p>Understand your usage. Make smarter energy decisions.</p>
         </div>
-        <span class="kw-insights-source">Sample data</span>
+        <span class="kw-insights-source">@(live ? "From your readings" : "Sample data")</span>
     </div>
     <div class="dashboard-insight-grid kw-insights-grid">
         <article class="kt-card kw-insight-card kw-insight-peak">
@@ -13,7 +18,7 @@
             <h3>Peak consumption</h3>
             <strong class="kw-insight-value" data-insight="peak">—</strong>
             <p class="kw-insight-status" data-insight="peak-day">Last 7 days</p>
-            <p data-insight="peak-description">Highest daily usage in the sample period.</p>
+            <p data-insight="peak-description">Highest daily usage in the last 7 days.</p>
             <div class="kw-insight-action">
                 <p data-insight="peak-action">Review your daily consumption history.</p>
                 <a asp-controller="Usage" asp-action="Index">View usage <i data-lucide="arrow-right" aria-hidden="true"></i></a>
@@ -24,7 +29,7 @@
             <h3>Consumption trend</h3>
             <strong class="kw-insight-value" data-insight="trend">—</strong>
             <p class="kw-insight-status" data-insight="trend-status">Previous 7 days comparison</p>
-            <p data-insight="trend-description">Comparison of two seven-day sample periods.</p>
+            <p data-insight="trend-description">@(live ? "Last 7 days compared with the 7 days before." : "Comparison of two seven-day sample periods.")</p>
             <div class="kw-insight-action">
                 <p data-insight="trend-action">Review your energy habits.</p>
                 <a asp-controller="Usage" asp-action="Index">Explore consumption <i data-lucide="arrow-right" aria-hidden="true"></i></a>
@@ -52,13 +57,13 @@
                 <option value="10" selected>10% reduction</option>
                 <option value="15">15% reduction</option>
             </select>
-            <p data-insight="savings-detail">Estimate based on sample consumption and rate.</p>
+            <p data-insight="savings-detail">@(live ? "Estimate based on this month's consumption and your rate." : "Estimate based on sample consumption and rate.")</p>
             <div class="kw-insight-action">
                 <p>Review high-consumption appliances and avoid unnecessary use.</p>
                 <a asp-controller="Appliance" asp-action="Index">Open Appliance Audit <i data-lucide="arrow-right" aria-hidden="true"></i></a>
             </div>
         </article>
     </div>
-    <p class="kw-insights-note"><i data-lucide="info" aria-hidden="true"></i><span>All cards in this section use demonstration data and fixed example assumptions. They are not account analytics or guaranteed savings.</span></p>
-    <noscript><p>Enable JavaScript to calculate these sample insights.</p></noscript>
+    <p class="kw-insights-note"><i data-lucide="info" aria-hidden="true"></i><span>@(live ? "Insights use this account's simulated readings. Savings scenarios are illustrative, not guaranteed reductions in your actual bill." : "Insights use demonstration data. Savings scenarios are illustrative, not guaranteed reductions in your actual bill.")</span></p>
+    <noscript><p>Enable JavaScript to calculate these insights.</p></noscript>
 </section>

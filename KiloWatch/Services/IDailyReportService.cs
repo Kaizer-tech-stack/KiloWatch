@@ -4,5 +4,5 @@ namespace KiloWatch.Services;
 
 public interface IDailyReportService
 {
-    Task<DailyReportViewModel> GetAsync(int? accountId, string? month);
+    Task<DailyReportViewModel> GetAsync(int userId, int? accountId, string? month);
 }

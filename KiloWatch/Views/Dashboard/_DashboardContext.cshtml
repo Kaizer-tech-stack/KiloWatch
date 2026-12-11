@@ -5,7 +5,7 @@
         <div>
             <span class="kw-context-kicker">HOUSEHOLD / ENERGY PROFILE</span>
             <h2 id="kw-context-title">Your electricity account</h2>
-            <p>Choose the simulated household meter you want to view.</p>
+            <p>Choose the simulated household meter you want to view. Every page uses the account you pick here.</p>
         </div>
     </div>
     <div class="kw-context-grid">
@@ -31,7 +31,8 @@
 
                             <option value="@acct.MeralcoAccountId" selected="@(acct.MeralcoAccountId == Model.SelectedAccountId ? "selected" : null)"
                                     data-can="@can"
-                                    data-last4="@last4">
+                                    data-last4="@last4"
+                                    selected="@(acct.MeralcoAccountId == Model.SelectedAccountId)">
                                 @acct.AccountLabel (••••••@last4)
                             </option>
                         }
@@ -44,7 +45,7 @@
             <div class="kw-context-source-title"><i data-lucide="database" aria-hidden="true"></i><strong>Data source</strong><span class="kw-context-tag">Hourly simulation</span></div>
             <dl>
                 <div><dt>Current meter total</dt><dd data-live-cumulative>@Model.LatestReadingKwh.ToString("N2") kWh</dd></div>
-                <div><dt>Last simulated reading</dt><dd data-live-reading-time>@(Model.LatestReadingDate?.ToString("MMM dd, yyyy HH:mm 'UTC'") ?? "Waiting for first reading")</dd></div>
+                <div><dt>Last simulated reading</dt><dd data-live-reading-time>@(Model.LatestReadingDate.HasValue ? KiloWatch.Helpers.ManilaTime.ToLocal(Model.LatestReadingDate.Value).ToString("MMM dd, yyyy h:mm tt") + " (PH time)" : "Waiting for first reading")</dd></div>
                 <div><dt>Page opened (local time)</dt><dd><time data-kw-page-opened>—</time></dd></div>
                 <div><dt>Browser connection</dt><dd data-kw-connectivity>Checking…</dd></div>
             </dl>

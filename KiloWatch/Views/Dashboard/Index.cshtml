@@ -20,7 +20,10 @@
     <div class="kw-dashboard-content" data-dashboard-content tabindex="-1">
         <div class="dashboard-notice">
             <span aria-hidden="true"><i data-lucide="info"></i></span>
-            <p>Meter readings and bill totals use the selected account's database data. Daily and weekly charts, energy insights, and score are illustrative sample data; they are not calculated from that account. New simulated readings update automatically without reloading the page.</p>
+            <p>
+                You're viewing simulated meter data for this account. The consumption chart, bill overview, alerts and
+                insights come from its readings and update automatically. Savings scenarios and the 10% reduction goal are examples.
+            </p>
         </div>
 
         @await Html.PartialAsync("_UsageAlerts", Model.Alerts)
@@ -37,17 +40,79 @@
 
 @section Scripts {
     <script src="~/js/dashboard-data.js" asp-append-version="true"></script>
-        @if (Model.MonthComparison.HasData)
-    {
-        <script>
-            window.KiloWatchDashboardData.consumption.monthly = {
-                labels: @Json.Serialize(Model.MonthComparison.Labels),
-                current: @Json.Serialize(Model.MonthComparison.Current),
-                previous: @Json.Serialize(Model.MonthComparison.Previous),
-                period: "@Model.MonthComparison.CurrentLabel vs @Model.MonthComparison.PreviousLabel",
-                average: "Daily average",
-                isSample: false
+    @{
+        // Real chart data from the database. Views left out keep the sample numbers
+        // from dashboard-data.js, which the chart labels as "Sample data".
+        var chartData = new Dictionary<string, object>();
+
+        if (Model.Daily.HasData)
+        {
+            chartData["daily"] = new
+            {
+                labels = Model.Daily.Labels,
+                current = Model.Daily.Current,
+                previous = Model.Daily.Previous,
+                period = "Last 7 days",
+                average = "Daily average",
+                isSample = false
             };
+        }
+
+        if (Model.Weekly.HasData)
+        {
+            chartData["weekly"] = new
+            {
+                labels = Model.Weekly.Labels,
+                current = Model.Weekly.Current,
+                previous = Model.Weekly.Previous,
+                period = "Last 4 weeks",
+                average = "Weekly average",
+                isSample = false
+            };
+        }
+
+        if (Model.MonthComparison.HasData)
+        {
+            chartData["monthly"] = new
+            {
+                labels = Model.MonthComparison.Labels,
+                current = Model.MonthComparison.Current,
+                previous = Model.MonthComparison.Previous,
+                period = $"{Model.MonthComparison.CurrentLabel} vs {Model.MonthComparison.PreviousLabel}",
+                average = "Daily average",
+                isSample = false
+            };
+        }
+    }
+
+    @if (chartData.Count > 0)
+    {
+        var pageData = new Dictionary<string, object> { ["consumption"] = chartData };
+        if (Model.Billing.HasData)
+        {
+            // Same shape as the sample "billing" object in dashboard-data.js (used by the insights).
+            pageData["billing"] = new
+            {
+                monthlyConsumption = Model.Billing.TotalKwh,
+                averageRate = Model.Billing.RatePerKwh,
+                monthlyBudget = Model.Billing.MonthlyBudget,
+                projectedBill = Model.Billing.ProjectedCost,
+                isSample = false
+            };
+        }
+
+        @* type="application/json" is data, not code, so Visual Studio's JS checker skips it. *@
+        <script type="application/json" id="dashboard-page-data">@Json.Serialize(pageData)</script>
+        <script>
+            (function () {
+                var el = document.getElementById("dashboard-page-data");
+                var dashboard = /** @@type {any} */ (window).KiloWatchDashboardData;
+                if (!el || !dashboard) return;
+
+                var data = JSON.parse(el.textContent || "{}");
+                Object.assign(dashboard.consumption, data.consumption || {});
+                if (data.billing) dashboard.billing = data.billing;
+            })();
         </script>
     }
     <script src="~/js/dashboard-chart.js" asp-append-version="true"></script>
