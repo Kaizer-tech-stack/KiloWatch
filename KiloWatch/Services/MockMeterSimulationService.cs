@@ -9,7 +9,6 @@ public sealed class MockMeterSimulationService : BackgroundService
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<MockMeterSimulationService> _logger;
     private readonly TimeSpan _interval;
-    private readonly bool _resetOnStart;
 
     public MockMeterSimulationService(
         IServiceScopeFactory scopeFactory,
@@ -18,7 +17,6 @@ public sealed class MockMeterSimulationService : BackgroundService
     {
         _scopeFactory = scopeFactory;
         _logger = logger;
-        _resetOnStart = configuration.GetValue<bool>("MeterSimulation:ResetOnStart");
         var seconds = configuration.GetValue<int?>("MeterSimulation:IntervalSeconds");
         if (seconds.HasValue)
         {
@@ -33,15 +31,9 @@ public sealed class MockMeterSimulationService : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        if (_resetOnStart)
-        {
-            await RunAsync(feed => feed.ResetForAcceleratedTestAsync(stoppingToken), stoppingToken);
-        }
-        else
-        {
-            await RunAsync(feed => feed.RebuildShortHistoriesAsync(stoppingToken), stoppingToken);
-            await RunAsync(feed => feed.AdvanceAllAsync(stoppingToken), stoppingToken);
-        }
+        // Preserve stored readings on restart. Cleanup/reset is intentionally left out of
+        // startup because accelerated timestamps look like short/stale histories to the old cleanup.
+        await RunAsync(feed => feed.AdvanceAllAsync(stoppingToken), stoppingToken);
 
         using var timer = new PeriodicTimer(_interval);
         while (await timer.WaitForNextTickAsync(stoppingToken))
