@@ -16,7 +16,16 @@
             <button type="button" class="kw-meter-close" aria-label="Close account dialog" data-kw-meter-close>×</button>
         </div>
         <p id="kw-meter-intro">Enter a 10-digit sample Customer Account Number (CAN) to set up a demo meter reference.</p>
-        <div class="kw-meter-demo"><strong>Prototype mode</strong><p>No Meralco connection or identity verification. Use fictional details only. Fictional CANs and labels are saved in this tab’s session storage for duplicate detection; never enter real account information. The sample account name is not saved.</p><button type="button" class="kw-meter-button" data-kw-meter-sample>Use sample details</button></div>
+            <div class="kw-meter-demo">
+            <strong>Account Linking</strong>
+            <p>
+                Account verification is pending backend integration.
+                Please use fictional account details for now.
+            </p>
+            <button type="button" class="kw-meter-button" data-kw-meter-sample>
+                Fill test details
+            </button>
+        </div>
         <form data-kw-meter-form novalidate autocomplete="off">
             <div class="kw-meter-energy" data-kw-energy data-ready="false" data-stage="can" data-status="typing">
                 <div class="kw-meter-energy-top">
