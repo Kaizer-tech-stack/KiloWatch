@@ -13,7 +13,9 @@
   const axis = get("axis");
   const detail = get("detail");
   const sum = (values) => values.reduce((a, b) => a + b, 0);
-  const fmt = (value) => value.toFixed(1);
+  // The simulator advances fractional usage every few seconds. Show enough
+  // precision for those small live changes to be visible in chart values.
+  const fmt = (value) => Number(value).toLocaleString(undefined, { maximumFractionDigits: 8 });
   function render() {
     const d = data[period];
     const showPrevious = compare.checked;

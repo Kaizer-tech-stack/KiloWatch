@@ -15,14 +15,14 @@ namespace KiloWatch.Models
         [Column(TypeName = "datetime2")]
         public DateTime ReadingDate { get; set; }
 
-        [Column(TypeName = "decimal(10,2)")]
+        [Column(TypeName = "decimal(18,8)")]
         public decimal CumulativeKwh { get; set; }
 
         // Energy consumed since the previous snapshot. Zero for the initial baseline.
-        [Column(TypeName = "decimal(10,2)")]
+        [Column(TypeName = "decimal(18,8)")]
         public decimal IntervalKwh { get; set; }
 
-        [Column(TypeName = "decimal(10,2)")]
+        [Column(TypeName = "decimal(18,8)")]
         public decimal EstimatedCost { get; set; }
 
         public DateTime SyncedAt { get; set; } = DateTime.UtcNow;
