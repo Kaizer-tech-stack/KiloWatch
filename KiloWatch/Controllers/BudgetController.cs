@@ -1,4 +1,5 @@
-﻿using KiloWatch.Models.ViewModels;
+﻿using KiloWatch.Helpers;
+using KiloWatch.Models.ViewModels;
 using KiloWatch.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -19,7 +20,7 @@ public class BudgetController : Controller
     public async Task<IActionResult> Index(int? accountId)
     {
         ViewData["Title"] = "Budgets";
-        var model = await _alerts.GetAsync(accountId);
+        var model = await _alerts.GetAsync(User.GetUserId(), accountId);
         return View(model);
     }
 
@@ -34,8 +35,17 @@ public class BudgetController : Controller
             return RedirectToAction(nameof(Index), new { accountId });
         }
 
-        await _alerts.SaveAsync(accountId, form);
-        TempData["BudgetSaved"] = "Your limits have been saved.";
+        // SaveAsync only changes an account that belongs to the signed-in user.
+        var saved = await _alerts.SaveAsync(User.GetUserId(), accountId, form);
+        if (saved)
+        {
+            TempData["BudgetSaved"] = "Your limits have been saved.";
+        }
+        else
+        {
+            TempData["BudgetError"] = "That electricity account was not found, so nothing was saved.";
+        }
+
         return RedirectToAction(nameof(Index), new { accountId });
     }
 }

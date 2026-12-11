@@ -1,4 +1,4 @@
-/* KiloWatch — rule-based sample energy insights. */
+/* KiloWatch — rule-based energy insights from the daily chart data (real readings when available). */
 (() => {
   "use strict";
   const root = document.querySelector("[data-energy-insights]");

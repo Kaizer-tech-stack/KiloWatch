@@ -1,7 +1,6 @@
 ﻿using KiloWatch.Data;
 using KiloWatch.Helpers;
 using KiloWatch.Models.ViewModels;
-using Microsoft.EntityFrameworkCore;
 
 namespace KiloWatch.Services;
 
@@ -11,22 +10,17 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
     private const decimal SpikeFactor = 1.25m;
     public DailyReportService(ApplicationDbContext db) : base(db) { }
 
-    public async Task<DailyReportViewModel> GetAsync(int? accountId, string? month)
+    public async Task<DailyReportViewModel> GetAsync(int userId, int? accountId, string? month)
     {
         var model = new DailyReportViewModel();
 
-        var account = await GetAccountAsync(accountId);
+        var account = await GetAccountAsync(userId, accountId);
         if (account == null) return model;
+        model.AccountId = account.MeralcoAccountId;
         model.AccountLabel = account.AccountLabel;
 
         // Months that have readings, newest first
-
-        var months = await Db.MeterReadings
-            .Where(r => r.MeralcoAccountId == account.MeralcoAccountId)
-            .Select(r => new { r.ReadingDate.Year, r.ReadingDate.Month })
-            .Distinct()
-            .ToListAsync();
-        var ordered = months.OrderByDescending(x => x.Year).ThenByDescending(x => x.Month).ToList();
+        var ordered = await GetMonthlyTotalsAsync(account.MeralcoAccountId);
         if (ordered.Count == 0) return model;
 
         model.AvailableMonths = ordered.Select(x => new MonthOption
@@ -49,17 +43,17 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
 
         model.SelectedMonth = PeriodHelper.ToValue(year, mon);
         model.MonthLabel = new DateTime(year, mon, 1).ToString("MMMM yyyy");
-        // Hourly meter snapshots are rolled up here so the existing page remains a daily report.
-        model.Rows = readings
-            .GroupBy(r => r.ReadingDate.Date)
+
+        // Hourly readings are rolled up into Manila days.
+        model.Rows = GroupByDay(readings)
             .Select(day => new DailyReportRow
             {
-                Date = day.Key,
-                DailyKwh = day.Sum(r => r.IntervalKwh),
-                CumulativeKwh = day.OrderBy(r => r.ReadingDate).Last().CumulativeKwh,
-                Cost = day.Sum(r => r.IntervalKwh) * account.RatePerKwh
+                Date = day.Date,
+                DailyKwh = day.Kwh,
+                CumulativeKwh = day.EndCumulativeKwh,
+                Cost = day.Kwh * account.RatePerKwh,
+                IsToday = day.Date == ManilaTime.TodayLocal
             })
-            .OrderBy(row => row.Date)
             .ToList();
 
         model.HasData = model.Rows.Count > 0;
@@ -67,7 +61,12 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
 
         model.TotalKwh = model.Rows.Sum(r => r.DailyKwh);
         model.TotalCost = model.Rows.Sum(r => r.Cost);
-        model.AverageDailyKwh = model.Rows.Average(r => r.DailyKwh);
+
+        // Today is still in progress, so it is left out of the average and the spike check
+        // (unless it is the only day there is).
+        var completeDays = model.Rows.Where(r => !r.IsToday).ToList();
+        if (completeDays.Count == 0) completeDays = model.Rows;
+        model.AverageDailyKwh = completeDays.Average(r => r.DailyKwh);
 
         model.HighUsageThreshold = model.AverageDailyKwh * SpikeFactor;
 

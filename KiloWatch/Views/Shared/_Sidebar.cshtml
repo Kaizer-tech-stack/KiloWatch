@@ -1,5 +1,9 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // Keep the selected electricity account when moving between pages.
+    var accountIdQuery = Context.Request.Query["accountId"].ToString();
+    string? selectedAccountId = int.TryParse(accountIdQuery, out var parsedAccountId) ? parsedAccountId.ToString() : null;
 }
 
 <aside class="kt-sidebar" id="ktSidebar">
@@ -7,7 +11,8 @@
     <!-- BRAND -->
     <a class="kt-brand"
        asp-controller="Dashboard"
-       asp-action="Index">
+       asp-action="Index"
+       asp-route-accountId="@selectedAccountId">
 
         <span class="kt-brand-icon">ϟ</span>
 
@@ -27,6 +32,7 @@
 
             <a asp-controller="Dashboard"
                asp-action="Index"
+               asp-route-accountId="@selectedAccountId"
                class="kt-nav-link @(currentController == "Dashboard" ? "active" : "")">
 
                 <span class="kt-nav-icon">▦</span>
@@ -44,6 +50,7 @@
 
             <a asp-controller="Usage"
                asp-action="Index"
+               asp-route-accountId="@selectedAccountId"
                class="kt-nav-link @(currentController == "Usage" ? "active" : "")">
 
                 <span class="kt-nav-icon">ϟ</span>
@@ -79,6 +86,7 @@
 
             <a asp-controller="Billing"
                asp-action="Index"
+               asp-route-accountId="@selectedAccountId"
                class="kt-nav-link @(currentController == "Billing" ? "active" : "")">
 
                 <span class="kt-nav-icon">₱</span>
@@ -88,6 +96,7 @@
 
             <a asp-controller="Budget"
                asp-action="Index"
+               asp-route-accountId="@selectedAccountId"
                class="kt-nav-link @(currentController == "Budget" ? "active" : "")">
 
                 <span class="kt-nav-icon">◉</span>

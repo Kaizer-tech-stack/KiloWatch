@@ -115,56 +115,17 @@
       function render() {
         if (!select || !detail) return;
 
-        // Always retrieve the latest account adapter
+        // The options come from the database (rendered by _DashboardContext.cshtml),
+        // and the server has already marked the account it is showing as selected.
         const api = window.KiloWatchDemoAccounts;
+        const option = select.selectedOptions[0];
 
-        const snapshot = api?.getSnapshot();
-
-        const accounts = snapshot?.accounts || [];
-
-        select.replaceChildren();
-
-        /* NO AVAILABLE ACCOUNTS */
-
-        if (!accounts.length) {
-          const option = new Option("No demo account selected", "");
-
-          select.add(option);
-
+        if (!option || !option.value) {
           select.disabled = true;
-
-          detail.textContent = api
-            ? "Add a fictional account to get started."
-            : "Account manager unavailable. Check the v4 script order.";
+          detail.textContent = "Add a demo meter to start the hourly simulation.";
         } else {
-          /* POPULATE ACCOUNT DROPDOWN */
-
-          for (const account of accounts) {
-            select.add(
-              new Option(
-                `${account.label} · ${account.maskedCAN}${
-                  account.id === snapshot.defaultId ? " (Default)" : ""
-                }`,
-                account.id,
-              ),
-            );
-          }
-
-          select.value = snapshot.activeId || "";
-
           select.disabled = false;
-
-          const selected = accounts.find(
-            (account) => account.id === snapshot.activeId,
-          );
-
-          /* ACTIVE ACCOUNT DETAILS */
-
-          detail.textContent = selected
-            ? `${selected.maskedCAN} · Unverified demo${
-                selected.id === snapshot.defaultId ? " · Default" : ""
-              }`
-            : "Choose an account reference.";
+          detail.textContent = `CAN ••••••${option.dataset.last4 || ""} · Simulated hourly readings`;
         }
 
         /* LINK ACCOUNT BUTTONS */
@@ -181,16 +142,16 @@
                ACCOUNT SWITCHER
             ============================================= */
 
+      // Reload the dashboard for the chosen account, so the server reports
+      // (bill, charts, alerts) and the sidebar links all use that account.
       select?.addEventListener("change", () => {
-        const selected = window.KiloWatchDemoAccounts?.select(select.value);
+        if (!select.value) return;
 
-        if (status) {
-          status.textContent = selected
-            ? "Account reference selected. Electricity readings remain shared sample data."
-            : "Unable to change the account reference.";
-        }
+        if (status) status.textContent = "Loading account…";
 
-        render();
+        const url = new URL(window.location.href);
+        url.searchParams.set("accountId", select.value);
+        window.location.assign(url.toString());
       });
 
       /* =============================================

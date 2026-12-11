@@ -2,6 +2,7 @@
 {
     public class BillingSummaryViewModel
     {
+        public int? AccountId { get; set; }
         public string AccountLabel { get; set; } = string.Empty;
         public bool HasData { get; set; }
         public string SelectedMonth { get; set; } = string.Empty;
@@ -19,6 +20,8 @@
         public decimal BudgetRemaining { get; set; }
         public decimal ProjectedCost { get; set; }
         public decimal ProjectedPercent { get; set; }
+        public decimal ElapsedDays { get; set; }
+        public int DaysInPeriod { get; set; }
     }
 
     public class BillingHistoryRow
