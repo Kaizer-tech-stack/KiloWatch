@@ -1,5 +1,5 @@
 /* =========================================================
-   KILOWATCH — PREMIUM ENERGY-TECH LANDING PAGE
+   KILOWATCH â€” PREMIUM ENERGY-TECH LANDING PAGE
    Complete redesigned stylesheet
 ========================================================= */
 
@@ -639,7 +639,7 @@ html {
 }
 
 /* =========================================================
-   ABOUT SECTION — DARK CINEMATIC GLASS BACKGROUND
+   ABOUT SECTION â€” DARK CINEMATIC GLASS BACKGROUND
 ========================================================= */
 
 .kw-introduction {
@@ -688,7 +688,7 @@ html {
   pointer-events: none;
 }
 /* =========================================================
-   LEFT — IMAGE / VISUAL
+   LEFT â€” IMAGE / VISUAL
 ========================================================= */
 
 .kw-about-visual {
@@ -935,7 +935,7 @@ html {
 }
 
 /* =========================================================
-   RIGHT — ABOUT CONTENT
+   RIGHT â€” ABOUT CONTENT
 ========================================================= */
 
 .kw-about-content {
@@ -1976,7 +1976,7 @@ html {
 }
 
 /* =========================================================
-   16. RESPONSIVE — TABLETS
+   16. RESPONSIVE â€” TABLETS
 ========================================================= */
 
 @media (max-width: 1100px) {
@@ -2014,7 +2014,7 @@ html {
 }
 
 /* =========================================================
-   17. RESPONSIVE — SMALL LAPTOPS
+   17. RESPONSIVE â€” SMALL LAPTOPS
 ========================================================= */
 
 @media (max-width: 900px) {
@@ -2050,7 +2050,7 @@ html {
 }
 
 /* =========================================================
-   18. RESPONSIVE — MOBILE
+   18. RESPONSIVE â€” MOBILE
 ========================================================= */
 
 @media (max-width: 768px) {
@@ -2228,7 +2228,7 @@ html {
 }
 
 /* =========================================================
-   19. RESPONSIVE — SMALL PHONES
+   19. RESPONSIVE â€” SMALL PHONES
 ========================================================= */
 
 @media (max-width: 480px) {
@@ -2273,7 +2273,7 @@ html {
     padding: 70px 0;
   }
 
-  /* ABOUT BACKGROUND — DARK GLASS EFFECT */
+  /* ABOUT BACKGROUND â€” DARK GLASS EFFECT */
   .kw-introduction::before {
     content: "";
     position: absolute;
@@ -2349,7 +2349,7 @@ html {
   }
 }
 /* =========================================================
-   KILOWATCH — ABOUT SECTION LAYOUT FIX
+   KILOWATCH â€” ABOUT SECTION LAYOUT FIX
    Fix oversized image + alignment
 ========================================================= */
 
@@ -2451,7 +2451,7 @@ html {
 }
 
 /* =========================================================
-   MOBILE — STACK THE CONTENT
+   MOBILE â€” STACK THE CONTENT
 ========================================================= */
 
 @media (max-width: 768px) {
@@ -2549,7 +2549,7 @@ html {
   color: #ffffff !important;
 }
 
-/* BENEFITS — FIX DARK TEXT */
+/* BENEFITS â€” FIX DARK TEXT */
 .kw-about-benefit {
   color: #ffffff !important;
 }
@@ -2576,7 +2576,7 @@ html {
   color: #26374b !important;
 }
 /* =========================================================
-   KILOWATCH — CINEMATIC FEATURES SHOWCASE
+   KILOWATCH â€” CINEMATIC FEATURES SHOWCASE
 ========================================================= */
 
 /* =========================================================
@@ -3215,7 +3215,7 @@ html {
 }
 
 /* =========================================================
-   11. RESPONSIVE — TABLET
+   11. RESPONSIVE â€” TABLET
 ========================================================= */
 
 @media (max-width: 1100px) {
@@ -3255,7 +3255,7 @@ html {
 }
 
 /* =========================================================
-   12. RESPONSIVE — MOBILE
+   12. RESPONSIVE â€” MOBILE
 ========================================================= */
 
 @media (max-width: 768px) {
