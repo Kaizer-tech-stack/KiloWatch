@@ -2197,3 +2197,72 @@
     padding: 0 4px;
   }
 }
+
+/* v5.1 â€” Compact/touch energy story: normal page flow, explicit time controls.
+   Desktop keeps the original scroll-driven scene. */
+.kw3-story.is-3d.kw5-manual-story {
+  height: auto;
+  padding: 60px 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-pin {
+  position: relative;
+  top: auto;
+  display: block;
+  height: auto;
+  padding-top: 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-story-grid {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(720px, calc(100% - 36px));
+  gap: 20px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-story-text {
+  min-width: 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-story-gl {
+  order: -1;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 440px;
+  min-height: 190px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-steps {
+  min-height: 0;
+  margin: 14px 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-step {
+  display: none;
+  position: static;
+  transform: none;
+  transition: none;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-step.is-on {
+  display: block;
+  opacity: 1;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-rail {
+  display: none;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-hint {
+  display: block;
+  margin-bottom: 8px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw5-time-controls {
+  max-width: none;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-chip {
+  max-width: 100%;
+  white-space: normal;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-chips button,
+.kw3-story.is-3d.kw5-manual-story .kw3-toggle {
+  min-height: 44px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-adv {
+  font-size: 0.85rem;
+  padding: 8px 12px;
+}

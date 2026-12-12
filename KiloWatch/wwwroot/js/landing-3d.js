@@ -1,5 +1,5 @@
 /* =========================================================
-   KILOWATCH â€” LANDING PAGE 3D ENHANCEMENTS
+   KILOWATCH LANDING PAGE 3D ENHANCEMENTS
    - Glass navbar behaviour (mobile menu, scroll progress)
    - 3D hero scene
    - "A day with KiloWatch" scroll story (day/night, appliance audit)
@@ -812,9 +812,9 @@
     storyControls = {
       choose: choose,
       sync: sync,
-      connect: function (jump) {
+      connect: function (jump, manual) {
         jump3d = jump;
-        help.innerHTML = liveHelp;
+        help.innerHTML = manual ? fallbackHelp : liveHelp;
       },
       disconnect: function () {
         jump3d = null;
@@ -827,7 +827,7 @@
   function initStory(T) {
     const section = $("#kw3Story");
     const host = $("#kw3StoryGL");
-    if (!section || !host || RM || window.innerHeight < 620) return; // short screens and reduced motion use manual fallback
+    if (!section || !host || RM) return; // reduced motion uses the existing text fallback
 
     const renderer = createRenderer(T, {
       antialias: !MOB,
@@ -837,6 +837,15 @@
 
     host.appendChild(renderer.domElement);
     section.classList.add("is-3d");
+    // Avoid viewport-height pinning on touch devices and compact screens.
+    const manualQuery = window.matchMedia(
+      "(max-width: 860px), (pointer: coarse), (max-height: 620px)",
+    );
+    let manual = manualQuery.matches;
+    let manualProgress = 0.1;
+    section.classList.toggle("kw5-manual-story", manual);
+    if (manual)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
 
     const steps = $$(".kw3-step", section);
     const rail = $$("#kw3Rail button");
@@ -978,11 +987,14 @@
 
     let baseDistance = 11;
 
+    let lastWidth = 0,
+      lastHeight = 0;
     function resize() {
       const w = host.clientWidth;
       const h = host.clientHeight;
-      if (!w || !h) return;
-
+      if (!w || !h || (w === lastWidth && h === lastHeight)) return;
+      lastWidth = w;
+      lastHeight = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -1079,11 +1091,22 @@
 
     /* ----- rail and time controls: direct jump to the same story progress ----- */
     let jumpRequested = false;
+    const pin = $(".kw3-pin", section);
+    // Match the actual sticky element's height, not the changing visual viewport.
+    function storySpan() {
+      return Math.max(1, section.offsetHeight - pin.offsetHeight);
+    }
     function jumpToProgress(progress) {
-      const top = section.getBoundingClientRect().top + window.pageYOffset;
-      const span = Math.max(1, section.offsetHeight - window.innerHeight);
       jumpRequested = true;
-      window.scrollTo({ top: top + progress * span, behavior: "instant" });
+      if (manual) {
+        manualProgress = clamp(progress, 0, 1);
+        return; // keep the visitor's scroll position unchanged
+      }
+      const top = section.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: top + progress * storySpan(),
+        behavior: "instant",
+      });
     }
     rail.forEach(function (button, i) {
       button.addEventListener("click", function () {
@@ -1091,18 +1114,38 @@
         else jumpToProgress(i * 0.2 + 0.1);
       });
     });
-    if (storyControls) storyControls.connect(jumpToProgress);
+    if (storyControls) storyControls.connect(jumpToProgress, manual);
 
     /* ----- render loop ----- */
-    let smooth = 0;
+    let smooth = manual ? manualProgress : 0;
     let t = 0;
     let lastStep = -1;
     let stopped = false;
+    let lastFrame = -Infinity;
+    function updateStoryMode() {
+      if (stopped || manual === manualQuery.matches) return;
+      manual = manualQuery.matches;
+      if (manual) {
+        manualProgress = (Math.max(0, lastStep) + 0.5) / 5;
+        smooth = manualProgress;
+      }
+      section.classList.toggle("kw5-manual-story", manual);
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, manual ? 1 : 2),
+      );
+      lastWidth = lastHeight = 0;
+      resize();
+      if (storyControls) storyControls.connect(jumpToProgress, manual);
+      jumpRequested = true;
+    }
+    if (manualQuery.addEventListener)
+      manualQuery.addEventListener("change", updateStoryMode);
+    else manualQuery.addListener(updateStoryMode);
 
     renderer.domElement.addEventListener("webglcontextlost", function (event) {
       event.preventDefault();
       stopped = true;
-      section.classList.remove("is-3d");
+      section.classList.remove("is-3d", "kw5-manual-story");
       if (storyControls) storyControls.disconnect();
     });
 
@@ -1114,18 +1157,17 @@
       const rect = section.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
-      const p = clamp(
-        -rect.top / Math.max(1, rect.height - window.innerHeight),
-        0,
-        1,
-      );
+      const now = performance.now();
+      if (manual && !jumpRequested && now - lastFrame < 1000 / 30) return;
+      lastFrame = now;
+      const p = manual ? manualProgress : clamp(-rect.top / storySpan(), 0, 1);
       if (jumpRequested) {
         smooth = p;
         jumpRequested = false;
       } else smooth += (p - smooth) * 0.08;
-      t += 0.02;
+      t += manual ? 0.04 : 0.02;
 
-      const hour = hourAt(smooth);
+      const hour = hourAt(manual ? p : smooth);
       const angle = (Math.PI * (hour - 6)) / 12;
       const s = Math.sin(angle);
       const day = clamp(s * 2 + 0.2, 0, 1);
