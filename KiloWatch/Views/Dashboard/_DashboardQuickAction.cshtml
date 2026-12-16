@@ -8,14 +8,14 @@
             <span class="kw-quick-copy"><strong>Appliance audit</strong><small>Manage appliances</small></span>
             <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
-        <a asp-controller="Billing" asp-action="Index" class="kw-quick-action" data-motion="calculator" data-tone="green">
+        <a asp-controller="Billing" asp-action="Index" asp-route-accountId="@Model.SelectedAccountId" class="kw-quick-action" data-motion="calculator" data-tone="green">
             <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg></span>
             <span class="kw-quick-copy"><strong>Estimate bill</strong><small>Open Billing &amp; Rates</small></span>
             <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
-        <a asp-controller="Usage" asp-action="Index" class="kw-quick-action" data-motion="wave" data-tone="blue">
+        <a asp-controller="Usage" asp-action="Daily" asp-route-accountId="@Model.SelectedAccountId" class="kw-quick-action" data-motion="wave" data-tone="blue">
             <span class="kw-quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="100" d="M2 12h5l4-9 4 18 4-9h3"/></svg></span>
-            <span class="kw-quick-copy"><strong>View usage</strong><small>Open Real-Time Usage</small></span>
+            <span class="kw-quick-copy"><strong>View usage</strong><small>Open Daily Consumption Report</small></span>
             <svg class="kw-quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
         <a asp-controller="Outage" asp-action="Index" class="kw-quick-action" data-motion="alert" data-tone="amber">

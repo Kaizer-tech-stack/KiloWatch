@@ -8,10 +8,13 @@
   const money = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 8,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
-  const number = (value) => Number(value || 0).toLocaleString(undefined, { maximumFractionDigits: 8 });
+  const number = (value) => Number(value || 0).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
   function updateBill(billing) {
     const card = root.querySelector("[data-live-bill-card]");

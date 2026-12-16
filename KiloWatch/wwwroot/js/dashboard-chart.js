@@ -13,9 +13,11 @@
   const axis = get("axis");
   const detail = get("detail");
   const sum = (values) => values.reduce((a, b) => a + b, 0);
-  // The simulator advances fractional usage every few seconds. Show enough
-  // precision for those small live changes to be visible in chart values.
-  const fmt = (value) => Number(value).toLocaleString(undefined, { maximumFractionDigits: 8 });
+  // Keep dashboard values consistent with the two-decimal meter and bill displays.
+  const fmt = (value) => Number(value).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
   function render() {
     const d = data[period];
     const showPrevious = compare.checked;

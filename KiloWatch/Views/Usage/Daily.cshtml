@@ -1,22 +1,20 @@
 ﻿@model KiloWatch.Models.ViewModels.DailyReportViewModel
 
 <style>
-    .usage-report {
-        color: #e2e8f0;
-    }
+    .usage-report { color: var(--color-text-primary); }
 
         .usage-report .kt-card-title {
-            color: #ffffff;
+            color: var(--color-text-primary);
         }
 
         .usage-report .dashboard-card-subtitle {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
         }
 
         .usage-report select {
-            background: #0f172a;
-            color: #e2e8f0;
-            border: 1px solid rgba(255,255,255,.25);
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border-strong);
             border-radius: 8px;
             padding: 6px 10px;
         }
@@ -30,30 +28,34 @@
 
         .usage-summary div span {
             display: block;
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-size: .85rem;
         }
 
         .usage-summary div strong {
             font-size: 1.3rem;
-            color: #ffffff;
+            color: var(--color-text-primary);
         }
 
     .usage-table {
         width: 100%;
         border-collapse: collapse;
         margin-top: 16px;
+        background: var(--color-surface);
+        color: var(--color-text-primary);
     }
 
         .usage-table th {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-weight: 600;
         }
+
+        .usage-table td { color: var(--color-text-primary); }
 
         .usage-table th, .usage-table td {
             padding: 8px 12px;
             text-align: right;
-            border-bottom: 1px solid rgba(255,255,255,.1);
+            border-bottom: 1px solid var(--color-border);
         }
 
             .usage-table th:first-child, .usage-table td:first-child {
@@ -62,11 +64,11 @@
 
         .usage-table tfoot td {
             font-weight: 700;
-            color: #ffffff;
+            color: var(--color-text-primary);
         }
-    .usage-table tr.high-usage td { background: rgba(239, 68, 68, .15); }
+    .usage-table tr.high-usage td { background: var(--color-danger-soft); }
     .usage-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: #ef4444; color: #ffffff; }
-    .usage-note { color: #94a3b8; font-size: .85rem; margin: 4px 0 12px; }
+    .usage-note { color: var(--color-text-secondary); font-size: .85rem; margin: 4px 0 12px; }
     .usage-badge-today { background: #2563eb; }
     .usage-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 </style>
