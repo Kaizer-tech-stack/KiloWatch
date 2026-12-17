@@ -1,0 +1,2268 @@
+/* =========================================================
+   KILOWATCH LANDING PAGE 3D ENHANCEMENTS
+   Loaded AFTER landing.css. New classes are prefixed "kw3-".
+   Overrides only: .kw-navbar (glass) and .kw-hero (3D layer).
+========================================================= */
+
+/* =========================================================
+   1. GLASS NAVBAR
+========================================================= */
+
+.kw-navbar {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  left: 14px;
+
+  width: auto;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.04)
+    ),
+    rgba(16, 34, 57, 0.5);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+
+  transition: background-color 0.3s ease;
+}
+
+/* Stronger tint once the page is scrolled, so text stays readable over light sections */
+.kw-navbar.is-scrolled,
+.kw-navbar.is-open {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.03)
+    ),
+    rgba(16, 34, 57, 0.8);
+}
+
+.kw-navbar .kw-nav-inner {
+  min-height: 68px;
+}
+
+.kw-navbar .kw-brand,
+.kw-navbar .kw-brand:hover {
+  color: #ffffff;
+}
+
+.kw-navbar .kw-nav-links a {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.kw-navbar .kw-nav-links a:hover {
+  color: #ffb77e;
+}
+
+.kw-navbar .kw-login-link {
+  color: #ffffff;
+}
+
+.kw-navbar .kw-login-link:hover {
+  color: #ffb77e;
+}
+
+/* Scroll progress line */
+
+.kw3-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 3px;
+
+  background: var(--kw-orange);
+  box-shadow: 0 0 10px rgba(239, 126, 43, 0.8);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  pointer-events: none;
+}
+
+/* Mobile menu button */
+
+.kw3-burger {
+  display: none;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.1);
+
+  cursor: pointer;
+}
+
+.kw3-burger span {
+  display: block;
+
+  width: 18px;
+  height: 2px;
+
+  border-radius: 2px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 -6px 0 #ffffff,
+    0 6px 0 #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .kw-navbar .kw-nav-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .kw3-burger {
+    display: grid;
+  }
+
+  .kw-navbar .kw-nav-links {
+    display: none;
+
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0;
+    padding: 4px 0 12px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .kw-navbar.is-open .kw-nav-links {
+    display: flex;
+  }
+
+  .kw-navbar .kw-nav-links a {
+    padding: 13px 4px;
+
+    font-size: 0.95rem;
+  }
+
+  .kw-navbar .kw-nav-links a::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .kw-navbar .kw-login-link {
+    display: none;
+  }
+}
+
+/* =========================================================
+   2. HERO: NAVY GRADIENT + 3D HOUSE
+   No photo. Desktop: text on the left, the 3D scene in its own
+   column on the right, so they never overlap. Tablets and phones:
+   text first, 3D scene underneath it.
+========================================================= */
+
+.kw-hero .kw-hero-overlay {
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 78% 45%,
+      rgba(239, 126, 43, 0.24),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 8% 100%,
+      rgba(70, 120, 200, 0.3),
+      transparent 70%
+    ),
+    linear-gradient(135deg, #102239 0%, #172b46 55%, #0c1a2c 100%);
+}
+
+.kw3-hero-gl {
+  position: absolute;
+  top: 84px; /* clears the floating navbar */
+  right: 0;
+  bottom: 92px; /* clears the "scroll to explore" bar */
+
+  z-index: 1;
+
+  display: none;
+
+  width: 46%;
+
+  pointer-events: none;
+}
+
+.kw3-hero-gl canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.kw-hero.kw3-gl-on .kw3-hero-gl {
+  display: block;
+}
+
+@media (min-width: 901px) {
+  .kw-hero.kw3-gl-on .kw-hero-copy {
+    max-width: min(760px, 54%);
+  }
+
+  .kw-hero.kw3-gl-on .kw-hero-copy h1 {
+    font-size: clamp(2.9rem, 5.2vw, 5.4rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .kw-hero {
+    height: auto;
+  }
+
+  .kw3-hero-gl {
+    top: auto;
+    bottom: 90px;
+
+    width: 100%;
+    height: 300px;
+  }
+
+  .kw-hero.kw3-gl-on .kw-hero-copy {
+    margin-bottom: 320px;
+  }
+}
+
+/* =========================================================
+   3. SHARED SECTION STYLES (dark sections)
+========================================================= */
+
+.kw3-story,
+.kw3-app,
+.kw3-calc {
+  color: #ffffff;
+  font-family: var(--kw-font);
+}
+
+.kw3-h2 {
+  margin: 14px 0;
+
+  color: #ffffff;
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.kw3-h2 span {
+  color: var(--kw-orange);
+}
+
+.kw3-lead {
+  max-width: 52ch;
+  margin: 0 0 18px;
+
+  color: rgba(255, 255, 255, 0.74);
+
+  line-height: 1.8;
+}
+
+.kw3-points {
+  display: grid;
+  gap: 10px;
+
+  margin: 0 0 18px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.kw3-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.kw3-points i {
+  margin-top: 3px;
+
+  color: var(--kw-orange);
+}
+
+.kw3-chip {
+  display: inline-block;
+
+  padding: 5px 12px;
+
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+
+  color: #ffffff;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.kw3-chip.is-warn {
+  color: #ffb77e;
+}
+
+.kw3-chip:empty {
+  display: none;
+}
+
+/* =========================================================
+   4. SCROLL STORY Ã¢â‚¬â€ A DAY WITH KILOWATCH
+   Default layout = static cards (no JS / no WebGL).
+   .is-3d = pinned 3D scene driven by scroll.
+========================================================= */
+
+.kw3-story {
+  padding: 110px 0 100px;
+
+  background:
+    radial-gradient(
+      ellipse 55% 14% at 92% 10%,
+      rgba(239, 126, 43, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 16% at 4% 55%,
+      rgba(70, 120, 200, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 14% at 94% 90%,
+      rgba(239, 126, 43, 0.16),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #102239 0%, #172b46 50%, #102239 100%);
+}
+
+.kw3-story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+
+  margin: 0 auto;
+}
+
+.kw3-hint {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  font-size: 0.95rem;
+}
+
+.kw3-skip {
+  color: var(--kw-orange);
+
+  font-weight: 700;
+}
+
+.kw3-skip:hover {
+  color: #ffb77e;
+}
+
+/* Static fallback: five cards */
+
+.kw3-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+
+  margin-top: 28px;
+}
+
+.kw3-step {
+  padding: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.kw3-step h3 {
+  margin: 0 0 10px;
+
+  color: #ffffff;
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.kw3-step p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.76);
+
+  line-height: 1.7;
+}
+
+/* 3D-only parts are hidden in the fallback */
+
+.kw3-story:not(.is-3d) .kw3-story-gl,
+.kw3-story:not(.is-3d) .kw3-rail,
+.kw3-story:not(.is-3d) .kw3-clock,
+.kw3-story:not(.is-3d) .kw3-hud,
+.kw3-story:not(.is-3d) .kw3-audit,
+.kw3-story:not(.is-3d) .kw3-hint {
+  display: none;
+}
+
+/* ---------- 3D mode ---------- */
+
+.kw3-story.is-3d {
+  height: 480vh;
+  padding: 0;
+}
+
+.kw3-story.is-3d .kw3-pin {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  align-items: center;
+
+  height: 100vh;
+  height: 100svh;
+  padding-top: 88px;
+}
+
+.kw3-story.is-3d .kw3-story-grid {
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+
+  width: min(1400px, calc(100% - 120px));
+}
+
+.kw3-story-gl {
+  position: relative;
+
+  height: min(68vh, 600px);
+  height: min(68svh, 600px);
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+
+  box-shadow: 0 30px 70px -20px rgba(239, 126, 43, 0.35);
+}
+
+.kw3-story-gl canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.kw3-clock {
+  margin: 6px 0 14px;
+
+  color: var(--kw-orange);
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kw3-story.is-3d .kw3-steps {
+  position: relative;
+
+  display: block;
+
+  min-height: 210px;
+  margin-top: 0;
+}
+
+.kw3-story.is-3d .kw3-step {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  padding: 0;
+
+  border: 0;
+  background: none;
+
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+
+  pointer-events: none;
+}
+
+.kw3-story.is-3d .kw3-step.is-on {
+  opacity: 1;
+  transform: none;
+
+  pointer-events: auto;
+}
+
+.kw3-story.is-3d .kw3-step h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.kw3-story.is-3d .kw3-step p {
+  max-width: 40ch;
+}
+
+.kw3-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+.kw3-hud.is-hidden {
+  display: none;
+}
+
+/* Appliance audit panel (shown during step 2) */
+
+.kw3-audit {
+  display: none;
+}
+
+.kw3-audit.is-on {
+  display: block;
+}
+
+.kw3-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-bottom: 10px;
+}
+
+.kw3-chips button,
+.kw3-toggle {
+  padding: 6px 12px;
+
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+
+  font-family: var(--kw-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.kw3-chips button.is-sel,
+.kw3-toggle {
+  border-color: var(--kw-orange);
+
+  background: var(--kw-orange);
+}
+
+.kw3-ainfo strong {
+  display: block;
+
+  font-size: 1.15rem;
+}
+
+.kw3-ainfo span {
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.92rem;
+}
+
+.kw3-toggle {
+  display: inline-block;
+
+  margin: 10px 0;
+}
+
+.kw3-total {
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.92rem;
+}
+
+.kw3-total strong {
+  color: #ffffff;
+}
+
+.kw3-audit-label {
+  margin-bottom: 8px;
+
+  color: #ffb77e;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Outage advisory card inside the scene */
+
+.kw3-adv {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+
+  z-index: 2;
+
+  padding: 12px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+
+  font-size: 0.95rem;
+
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  pointer-events: none;
+}
+
+.kw3-adv.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* Step dots */
+
+.kw3-rail {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+
+  z-index: 3;
+
+  display: grid;
+  gap: 14px;
+
+  transform: translateY(-50%);
+}
+
+.kw3-rail button {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.kw3-rail button.is-on {
+  border-color: var(--kw-orange);
+
+  background: var(--kw-orange);
+  box-shadow: 0 0 12px var(--kw-orange);
+
+  transform: scale(1.35);
+}
+
+@media (max-width: 860px) {
+  .kw3-story {
+    padding: 80px 0;
+  }
+
+  .kw3-story.is-3d .kw3-pin {
+    padding-top: 84px;
+  }
+
+  .kw3-story.is-3d .kw3-story-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    width: calc(100% - 36px);
+  }
+
+  .kw3-story.is-3d .kw3-story-gl {
+    order: -1;
+
+    height: min(34vh, 300px);
+    height: min(34svh, 300px);
+  }
+
+  .kw3-story.is-3d .kw-eyebrow,
+  .kw3-story.is-3d .kw3-h2 {
+    display: none;
+  }
+
+  .kw3-clock {
+    margin: 0 0 6px;
+
+    font-size: 2rem;
+  }
+
+  .kw3-story.is-3d .kw3-steps {
+    min-height: 120px;
+  }
+
+  .kw3-story.is-3d .kw3-step h3 {
+    margin-bottom: 6px;
+
+    font-size: 1.3rem;
+  }
+
+  .kw3-story.is-3d .kw3-step p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .kw3-chips {
+    flex-wrap: nowrap;
+
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+
+    overflow-x: auto;
+  }
+
+  .kw3-chips button {
+    flex-shrink: 0;
+  }
+
+  .kw3-toggle {
+    margin: 6px 0;
+  }
+
+  .kw3-audit-label {
+    display: none;
+  }
+
+  .kw3-rail {
+    right: 6px;
+  }
+}
+
+/* =========================================================
+   5. PHONE PREVIEW
+========================================================= */
+
+.kw3-app {
+  padding: 115px 0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 40% at 85% 50%,
+      rgba(239, 126, 43, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 5% 20%,
+      rgba(70, 120, 200, 0.28),
+      transparent 70%
+    ),
+    linear-gradient(135deg, #102239 0%, #172b46 60%, #102239 100%);
+}
+
+.kw3-app-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.kw3-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 18px 0 0;
+
+  color: #ffb77e;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.kw3-phone-stage {
+  display: grid;
+  place-items: center;
+
+  padding: 20px 0;
+
+  perspective: 1200px;
+}
+
+.kw3-phone-tilt {
+  transform-style: preserve-3d;
+
+  transition: transform 0.15s ease;
+}
+
+/* The phone and its orange protective case. Everything inside is sized in em */
+
+.kw3-phone {
+  position: relative;
+
+  width: 18em;
+  height: 38em;
+  padding: 0.8em;
+
+  font-size: clamp(11px, 3.6vw, 15px);
+
+  border-radius: 3.2em;
+
+  background: linear-gradient(145deg, #ffa860, #ef7e2b 45%, #b9540f);
+
+  box-shadow:
+    0 40px 80px -20px rgba(239, 126, 43, 0.5),
+    inset 0 0 0 0.12em rgba(255, 255, 255, 0.25);
+
+  transform-style: preserve-3d;
+
+  animation: kw3PhoneFloat 7s ease-in-out infinite;
+}
+
+@keyframes kw3PhoneFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(7deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotateY(-7deg);
+  }
+}
+
+.kw3-phone-btn {
+  position: absolute;
+
+  width: 0.3em;
+
+  border-radius: 0.2em;
+
+  background: #b9540f;
+}
+
+.kw3-phone-btn.is-left {
+  top: 7em;
+  left: -0.25em;
+
+  height: 3em;
+}
+
+.kw3-phone-btn.is-right {
+  top: 9em;
+  right: -0.25em;
+
+  height: 4.5em;
+}
+
+.kw3-bezel {
+  position: relative;
+
+  height: 100%;
+  padding: 0.45em;
+
+  overflow: hidden;
+
+  border-radius: 2.5em;
+
+  background: #05091a;
+}
+
+.kw3-notch {
+  position: absolute;
+  top: 0.9em;
+  left: 50%;
+
+  z-index: 3;
+
+  width: 5.2em;
+  height: 1.4em;
+  margin-left: -2.6em;
+
+  border-radius: 1em;
+
+  background: #000000;
+}
+
+.kw3-statusbar {
+  position: absolute;
+  top: 1em;
+  right: 1.8em;
+  left: 1.8em;
+
+  z-index: 4;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 0.72em;
+  font-weight: 700;
+}
+
+.kw3-screen {
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  padding: 3em 0.9em 0.5em;
+
+  overflow: hidden;
+
+  border-radius: 2.1em;
+
+  background: linear-gradient(180deg, #223d5d, #102239);
+  color: #ffffff;
+
+  text-align: left;
+}
+
+.kw3-screen-pane {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55em;
+
+  min-height: 0;
+}
+
+.kw3-screen-pane.is-on {
+  display: flex;
+
+  animation: kw3PaneIn 0.35s ease;
+}
+
+@keyframes kw3PaneIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.kw3-phead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kw3-sub {
+  display: block;
+
+  color: #b9c5d6;
+
+  font-size: 0.72em;
+  line-height: 1.4;
+}
+
+.kw3-name {
+  display: block;
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.05em;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.kw3-logo {
+  display: grid;
+  place-items: center;
+
+  width: 2.2em;
+  height: 2.2em;
+
+  border-radius: 0.7em;
+
+  background: var(--kw-orange);
+  color: #ffffff;
+}
+
+.kw3-pcard {
+  padding: 0.6em 0.8em;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.1em;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kw3-big {
+  display: block;
+
+  font-family: var(--kw-heading-font);
+  font-size: 1.45em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.kw3-pgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55em;
+}
+
+.kw3-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.18em;
+
+  height: 2.8em;
+  margin-top: 0.35em;
+}
+
+.kw3-bars.is-tall {
+  height: 5em;
+}
+
+.kw3-bars span {
+  flex: 1;
+
+  min-height: 0.15em;
+
+  border-radius: 0.2em 0.2em 0 0;
+
+  background: linear-gradient(#ffb77e, #ef7e2b);
+
+  transition: height 0.6s ease;
+}
+
+.kw3-meter {
+  height: 0.5em;
+  margin: 0.4em 0;
+
+  overflow: hidden;
+
+  border-radius: 1em;
+
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.kw3-meter i {
+  display: block;
+
+  width: 68%;
+  height: 100%;
+
+  background: linear-gradient(90deg, #ffb77e, #ef7e2b);
+}
+
+.kw3-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+}
+
+.kw3-alert > i {
+  margin-top: 0.15em;
+
+  color: #ffb77e;
+}
+
+.kw3-tabs {
+  display: flex;
+  justify-content: space-around;
+
+  margin-top: auto;
+  padding: 0.5em 0 0.2em;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kw3-tabs button {
+  display: grid;
+  gap: 0.2em;
+  justify-items: center;
+
+  padding: 0.2em 0.4em;
+
+  border: 0;
+
+  background: none;
+  color: #b9c5d6;
+
+  font-family: var(--kw-font);
+  font-size: 0.62em;
+
+  cursor: pointer;
+}
+
+.kw3-tabs button i {
+  font-size: 1.9em;
+  line-height: 1;
+}
+
+.kw3-tabs button.is-on {
+  color: #ffb77e;
+}
+
+.kw3-float {
+  position: absolute;
+
+  z-index: 5;
+
+  padding: 0.6em 0.9em;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1em;
+
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+
+  font-size: 0.85em;
+  font-weight: 700;
+
+  transform: translateZ(60px);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.kw3-float.is-one {
+  top: 7em;
+  left: -7.5em;
+}
+
+.kw3-float.is-two {
+  right: -6.5em;
+  bottom: 9em;
+}
+
+@media (max-width: 860px) {
+  .kw3-app {
+    padding: 70px 0;
+  }
+
+  .kw3-app-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .kw3-float {
+    display: none;
+  }
+}
+
+/* =========================================================
+   6. HOME ENERGY CALCULATOR
+========================================================= */
+
+.kw3-calc {
+  padding: 115px 0;
+
+  background:
+    radial-gradient(
+      ellipse 55% 35% at 12% 15%,
+      rgba(239, 126, 43, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 35% at 92% 85%,
+      rgba(70, 120, 200, 0.28),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #102239 0%, #172b46 55%, #102239 100%);
+}
+
+.kw3-calc-head {
+  max-width: 640px;
+  margin: 0 auto 40px;
+
+  text-align: center;
+}
+
+.kw3-calc-head .kw3-lead {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.kw3-calc-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.kw3-card {
+  padding: 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.kw3-field {
+  display: block;
+
+  margin: 18px 0 0;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 0.95rem;
+}
+
+.kw3-field:first-child {
+  margin-top: 0;
+}
+
+.kw3-field strong {
+  color: #ffffff;
+}
+
+.kw3-card input[type="range"] {
+  display: block;
+
+  width: 100%;
+  margin: 10px 0 0;
+
+  accent-color: var(--kw-orange);
+}
+
+.kw3-seg {
+  display: flex;
+  gap: 8px;
+
+  margin: 22px 0 16px;
+}
+
+.kw3-seg button {
+  flex: 1;
+
+  padding: 11px;
+
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-family: var(--kw-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.kw3-seg button.is-on {
+  border-color: var(--kw-orange);
+
+  background: var(--kw-orange);
+}
+
+.kw3-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.86);
+
+  font-size: 0.95rem;
+}
+
+.kw3-check input {
+  width: 20px;
+  height: 20px;
+
+  accent-color: var(--kw-orange);
+}
+
+.kw3-result-label {
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.95rem;
+}
+
+.kw3-result-big {
+  margin: 4px 0 18px;
+
+  font-family: var(--kw-heading-font);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.kw3-calc-row {
+  display: grid;
+  grid-template-columns: 8.5em 1fr 4.8em;
+  gap: 12px;
+  align-items: center;
+
+  margin: 12px 0;
+
+  font-size: 0.95rem;
+}
+
+.kw3-calc-row strong {
+  text-align: right;
+}
+
+.kw3-track {
+  height: 10px;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.kw3-track div {
+  height: 100%;
+
+  border-radius: 9px;
+
+  background: linear-gradient(90deg, #ffb77e, #ef7e2b);
+
+  transition: width 0.4s ease;
+}
+
+.kw3-saving {
+  margin: 20px 0;
+  padding: 14px 16px;
+
+  border: 1px solid rgba(239, 126, 43, 0.55);
+  border-radius: 14px;
+
+  background: rgba(239, 126, 43, 0.14);
+}
+
+.kw3-saving strong {
+  display: block;
+
+  font-size: 1.15rem;
+}
+
+.kw3-saving span {
+  color: rgba(255, 255, 255, 0.76);
+
+  font-size: 0.92rem;
+}
+
+.kw3-note {
+  margin: 18px 0 0;
+
+  color: rgba(255, 255, 255, 0.6);
+
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .kw3-calc {
+    padding: 70px 0;
+  }
+
+  .kw3-calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kw3-card {
+    padding: 22px;
+  }
+
+  .kw3-calc-row {
+    grid-template-columns: 6.8em 1fr 4.3em;
+    gap: 8px;
+  }
+}
+
+/* =========================================================
+   7. MOBILE PERFORMANCE + REDUCED MOTION
+========================================================= */
+
+@media (max-width: 860px) {
+  /* Skip the heaviest blur effects on small screens */
+  .kw3-adv {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    background: rgba(16, 34, 57, 0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw3-phone {
+    animation: none;
+  }
+
+  .kw3-screen-pane.is-on {
+    animation: none;
+  }
+
+  .kw3-step,
+  .kw3-adv,
+  .kw3-track div,
+  .kw3-bars span {
+    transition: none;
+  }
+}
+
+/* The "Get Started" button under Features used the undefined class kw-btn.
+   It now uses kw-button, so keep landing.css's full-width mobile behaviour. */
+@media (max-width: 768px) {
+  .kw-showcase-bottom-action .kw-button {
+    width: 100%;
+  }
+}
+
+/* Integration fixes: scoped to the public landing page only. */
+.landing-body .kw-navbar {
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+}
+.landing-body .kw-brand {
+  white-space: nowrap;
+}
+.landing-body .kw-brand-image-frame {
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.landing-body .kw-brand-image-frame > img.kw-brand-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+/* Let long hero content grow rather than be clipped by the old fixed height. */
+.landing-body .kw-hero {
+  height: auto;
+  min-height: max(720px, min(850px, 90vh));
+}
+.landing-body .kw-hero-content {
+  height: auto;
+  min-height: inherit;
+  gap: 28px;
+  padding-top: 120px;
+}
+.landing-body .kw-hero-bottom {
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .landing-body .kw-hero.kw3-gl-on .kw-hero-copy {
+    margin-bottom: 320px;
+  }
+  .landing-body .kw3-hero-gl {
+    bottom: 96px;
+  }
+}
+@media (max-width: 480px) {
+  .landing-body .kw-navbar {
+    left: 8px;
+    right: 8px;
+  }
+  .landing-body .kw-navbar .kw-nav-inner {
+    width: calc(100% - 20px);
+    gap: 8px;
+  }
+  .landing-body .kw-navbar .kw-nav-actions {
+    gap: 6px;
+  }
+  .landing-body .kw-navbar .kw-brand {
+    font-size: 1.05rem;
+    gap: 6px;
+  }
+  .landing-body .kw-navbar .kw-brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .landing-body .kw-navbar .kw-nav-actions .kw-button {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+  .landing-body .kw-navbar .kw-nav-actions .kw-button i {
+    display: none;
+  }
+  .landing-body .kw-navbar .kw3-burger {
+    width: 40px;
+    height: 44px;
+  }
+}
+@media (max-width: 340px) {
+  .landing-body .kw-navbar .kw-nav-actions .kw-button {
+    font-size: 0.72rem;
+    padding-inline: 6px;
+  }
+  .landing-body .kw-navbar .kw-brand {
+    font-size: 0.98rem;
+  }
+}
+
+/* v4: dedicated interactive feature previews and responsive navigation */
+.landing-body .kw-navbar .kw-nav-inner {
+  width: min(1400px, calc(100% - 36px));
+  gap: 16px;
+}
+.landing-body .kw-navbar .kw-nav-links {
+  gap: clamp(12px, 1.6vw, 25px);
+}
+.kw4-nav-features {
+  position: relative;
+  color: #fff;
+}
+.kw4-nav-features summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.kw4-nav-features summary::-webkit-details-marker {
+  display: none;
+}
+.kw4-nav-features summary span {
+  color: #ffb77e;
+  margin-left: 4px;
+}
+.kw4-nav-features[open] summary span {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+.kw4-nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid #526279;
+  border-radius: 14px;
+  background: #172b46;
+  box-shadow: 0 18px 45px #0006;
+}
+.landing-body .kw-navbar .kw4-nav-menu a {
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+}
+.landing-body .kw-navbar .kw4-nav-menu a:hover {
+  background: #ffffff10;
+}
+.kw4-nav-menu a::after {
+  display: none;
+}
+.landing-body .kw-navbar .kw4-mobile-login {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .landing-body .kw-navbar {
+    overflow: visible;
+    max-height: none;
+  }
+  .landing-body .kw-navbar .kw-nav-inner {
+    flex-wrap: nowrap;
+    padding-block: 0;
+    min-height: 68px;
+  }
+  .landing-body .kw-navbar .kw-nav-links {
+    display: flex;
+    flex: 1;
+    order: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    padding: 0;
+    border: 0;
+  }
+  .landing-body .kw-navbar .kw3-burger {
+    display: none;
+  }
+  .landing-body .kw-navbar .kw-nav-actions {
+    gap: 12px;
+  }
+  .landing-body .kw-navbar .kw-nav-links a,
+  .kw4-nav-features summary {
+    font-size: 0.83rem;
+  }
+  .landing-body .kw-navbar .kw-nav-links a {
+    padding: 10px 0;
+  }
+  .landing-body .kw-navbar .kw-nav-actions .kw-button {
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+  .landing-body .kw-navbar .kw3-progress {
+    border-radius: 0 0 18px 18px;
+  }
+}
+@media (max-width: 1023px) {
+  .landing-body .kw-navbar .kw-nav-links {
+    display: none;
+    gap: 0;
+  }
+  .landing-body .kw-navbar.is-open .kw-nav-links {
+    display: flex;
+  }
+  .landing-body .kw-navbar .kw3-burger {
+    display: grid;
+  }
+  .landing-body .kw-navbar .kw-nav-inner {
+    gap: 8px;
+  }
+  .kw4-nav-features summary {
+    padding: 13px 4px;
+    font-size: 0.95rem;
+  }
+  .kw4-nav-menu {
+    position: static;
+    transform: none;
+    min-width: 0;
+    box-shadow: none;
+    background: #ffffff08;
+    border: 0;
+    border-left: 2px solid #ef7e2b;
+    margin-left: 4px;
+    padding: 0 8px;
+  }
+  .landing-body .kw-navbar .kw-nav-links a {
+    padding: 10px 4px;
+  }
+  .landing-body .kw-navbar .kw4-mobile-login {
+    display: block;
+  }
+  .landing-body .kw-navbar .kw-nav-actions .kw-login-link {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .landing-body .kw-navbar .kw-nav-inner {
+    width: calc(100% - 20px);
+  }
+}
+.kw4-features {
+  padding: 92px 0 36px;
+  color: #eef4fb;
+  background:
+    radial-gradient(ellipse at 90% 10%, #ef7e2b13, transparent 35%),
+    linear-gradient(165deg, #102239, #152b48 50%, #0e1c30);
+}
+.kw4-features * {
+  min-width: 0;
+}
+.kw4-intro {
+  max-width: 720px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+.kw4-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ffb77e;
+  letter-spacing: 0.14em;
+  margin-bottom: 12px;
+}
+.kw4-features h2 {
+  font-family: var(--kw-heading-font, sans-serif);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.5vw, 3.3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  color: #fff;
+}
+.kw4-features h2 span {
+  color: #ff9e58;
+}
+.kw4-features p {
+  color: #c1cddd;
+  line-height: 1.65;
+}
+.kw4-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+.kw4-jumps a {
+  border: 1px solid #ffffff28;
+  border-radius: 999px;
+  color: #f0f5fb;
+  background: #ffffff08;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+.kw4-jumps a:hover {
+  border-color: #ef7e2b;
+  color: #ffb77e;
+}
+.kw4-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+  padding: 60px 0;
+  border-top: 1px solid #ffffff17;
+  scroll-margin-top: 10px !important;
+}
+.kw4-reverse .kw4-copy {
+  order: 2;
+}
+.kw4-copy p {
+  max-width: 47ch;
+}
+.kw4-link {
+  display: inline-block;
+  color: #ffb77e;
+  font-weight: 700;
+  margin-top: 12px;
+}
+.kw4-link:hover {
+  color: #fff;
+}
+.kw4-panel {
+  border: 1px solid #ffffff25;
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 28px);
+  background: linear-gradient(145deg, #253e5b, #16283e);
+  box-shadow:
+    0 22px 58px #080e1b50,
+    inset 0 1px 0 #ffffff12;
+}
+.kw4-panelhead {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-weight: 700;
+}
+.kw4-demo {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: #ffd1a9;
+  border: 1px solid #ffb77e50;
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+.kw4-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  margin-top: 13px;
+  color: #d9e3f1;
+}
+.kw4-field output {
+  color: #ffb77e;
+  font-weight: 700;
+}
+.kw4-panel select,
+.kw4-panel textarea {
+  border: 1px solid #72849c;
+  border-radius: 9px;
+  padding: 9px;
+  background: #11243b;
+  color: #fff;
+  font: inherit;
+  max-width: 100%;
+}
+.kw4-panel textarea,
+.kw4-panel form select {
+  width: 100%;
+}
+.kw4-panel textarea {
+  resize: vertical;
+}
+.kw4-panel input[type="range"] {
+  width: 100%;
+  margin: 10px 0;
+  accent-color: #ff9e58;
+}
+.kw4-panel input[type="checkbox"] {
+  accent-color: #ef7e2b;
+  width: 18px;
+  height: 18px;
+}
+.kw4-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0;
+}
+.kw4-metrics > div {
+  padding: 12px;
+  background: #0d1e33a8;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+}
+.kw4-metrics small {
+  color: #c1cddd;
+  display: block;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+}
+.kw4-metrics strong {
+  display: block;
+  font-size: clamp(1rem, 2.3vw, 1.5rem);
+  color: #fff;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.kw4-chart {
+  height: 150px;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 36px,
+    #ffffff14 37px,
+    #ffffff14 38px
+  );
+  border-bottom: 1px solid #ffffff40;
+}
+.kw4-bar {
+  display: block;
+  width: 100%;
+  height: var(--bar);
+  min-height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#ffc28d, #d9681b);
+  cursor: pointer;
+  transition:
+    height 0.3s ease,
+    opacity 0.2s ease;
+}
+.kw4-bar[aria-pressed="true"] {
+  background: #a4d6ff;
+  outline: 2px solid #fff;
+}
+.kw4-axis {
+  display: flex;
+  justify-content: space-between;
+  color: #bfccdd;
+  font-size: 0.68rem;
+  margin-top: 7px;
+}
+.kw4-readout {
+  font-size: 0.85rem;
+  margin: 12px 0 0;
+  min-height: 1.4em;
+}
+.kw4-note {
+  font-size: 0.75rem;
+  margin: 12px 0 0;
+  color: #b8c8da !important;
+}
+.kw4-appliance {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid #ffffff17;
+}
+.kw4-appliance label {
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.kw4-appliance small {
+  display: block;
+  color: #becddd;
+  font-weight: 400;
+}
+.kw4-appliance .kw4-hours {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.75rem;
+  color: #c9d4e2;
+}
+.kw4-hours input {
+  flex: 1;
+  min-width: 0;
+}
+.kw4-track {
+  height: 8px;
+  background: #ffffff20;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.kw4-track div {
+  height: 100%;
+  background: linear-gradient(90deg, #ef7e2b, #ffc48f);
+  transition: width 0.3s;
+  border-radius: 8px;
+}
+.kw4-track div.is-over {
+  background: #ff927c;
+}
+.kw4-solar-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.kw4-flow {
+  animation: kw4flow 1s linear infinite;
+}
+.kw4-flow.is-import {
+  animation-direction: reverse;
+  stroke: #96c9ff;
+}
+@keyframes kw4flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.kw4-advisory {
+  padding: 14px;
+  border: 1px solid #ffb77e55;
+  background: #ff9e5810;
+  border-radius: 12px;
+}
+.kw4-advisory p {
+  margin: 5px 0;
+  font-size: 0.85rem;
+}
+.kw4-action {
+  border: 1px solid #ffb77e80;
+  background: #ffffff08;
+  color: #fff;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.kw4-primary {
+  background: #ff9e58;
+  border-color: #ff9e58;
+  color: #142238;
+  font-weight: 800;
+  width: 100%;
+  margin-top: 15px;
+}
+.kw4-upload {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.85rem;
+  border: 1px dashed #8599b1;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+}
+.kw4-upload small {
+  display: block;
+  color: #bdcadb;
+  margin-top: 4px;
+}
+.kw4-panel input[type="file"] {
+  width: 100%;
+  font-size: 0.75rem;
+  color: #e1e9f4;
+}
+.kw4-panel input[type="file"]::file-selector-button {
+  padding: 7px;
+  border-radius: 6px;
+  border: 0;
+  margin-right: 5px;
+}
+#kw4PhotoPreview {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+.kw4-panel [hidden] {
+  display: none !important;
+}
+.kw4-features :focus-visible,
+.kw4-nav-features :focus-visible {
+  outline: 2px solid #ffb77e;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .kw4-features {
+    padding-top: 60px;
+  }
+  .kw4-feature {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 38px 0;
+    gap: 20px;
+  }
+  .kw4-reverse .kw4-copy {
+    order: 0;
+  }
+  .kw4-panel {
+    border-radius: 17px;
+  }
+  .kw4-chart {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw4-features *,
+  .kw4-nav-features * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* v5 â€” Direct time navigation for the energy story. */
+.kw5-time-controls[hidden] {
+  display: none !important;
+}
+.kw5-time-controls {
+  margin: 0 0 16px;
+  max-width: 460px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(8, 23, 42, 0.58);
+}
+.kw5-time-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: #e8f0fb;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+#kw5StageCount {
+  color: #b9c9dc;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kw5-time-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 7px;
+}
+.kw5-time-row select,
+.kw5-time-button {
+  min-height: 44px;
+  min-width: 0;
+  border: 1px solid #61748c;
+  border-radius: 9px;
+  background: #172b46;
+  color: #fff;
+  font: inherit;
+}
+.kw5-time-row select {
+  width: 100%;
+  padding: 0 8px;
+  font-size: 0.85rem;
+}
+.kw5-time-row select option {
+  background: #172b46;
+  color: #fff;
+}
+.kw5-time-button {
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.kw5-time-button:not(:disabled):hover {
+  background: #263f5e;
+  border-color: #ffab69;
+}
+.kw5-time-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.kw5-time-controls :focus-visible {
+  outline: 2px solid #ffb77e;
+  outline-offset: 3px;
+}
+.kw5-time-help {
+  color: #c3d1e2;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 9px 0 0;
+}
+.kw5-time-help a {
+  display: inline-block;
+  margin-left: 4px;
+  color: #ffc18d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kw5-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kw3-story:not(.is-3d).kw5-guided .kw3-clock,
+.kw3-story:not(.is-3d).kw5-guided .kw3-hint {
+  display: block;
+}
+.kw3-story:not(.is-3d).kw5-guided .kw3-step:not(.is-on) {
+  display: none;
+}
+.kw3-story:not(.is-3d).kw5-guided .kw3-steps {
+  grid-template-columns: 1fr;
+  max-width: 650px;
+  margin-top: 12px;
+}
+.kw3-story.is-3d .kw3-steps {
+  min-height: 115px;
+}
+.kw3-story.is-3d .kw3-clock {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: 10px;
+}
+@media (max-width: 860px) {
+  .kw3-story.is-3d .kw3-story-gl {
+    height: min(25svh, 230px);
+  }
+  .kw3-story.is-3d .kw3-steps {
+    min-height: 95px;
+  }
+  .kw3-story.is-3d .kw3-hint {
+    display: none;
+  }
+  .kw5-time-controls {
+    margin-bottom: 8px;
+    padding: 8px;
+  }
+  .kw3-story.is-3d .kw3-clock {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+  .kw5-time-help {
+    font-size: 0.74rem;
+  }
+}
+@media (max-width: 360px) {
+  .kw5-time-row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 4px;
+  }
+  .kw5-time-row select {
+    font-size: 0.76rem;
+    padding: 0 4px;
+  }
+}
+
+/* v5.1 â€” Compact/touch energy story: normal page flow, explicit time controls.
+   Desktop keeps the original scroll-driven scene. */
+.kw3-story.is-3d.kw5-manual-story {
+  height: auto;
+  padding: 60px 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-pin {
+  position: relative;
+  top: auto;
+  display: block;
+  height: auto;
+  padding-top: 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-story-grid {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(720px, calc(100% - 36px));
+  gap: 20px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-story-text {
+  min-width: 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-story-gl {
+  order: -1;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 440px;
+  min-height: 190px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-steps {
+  min-height: 0;
+  margin: 14px 0;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-step {
+  display: none;
+  position: static;
+  transform: none;
+  transition: none;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-step.is-on {
+  display: block;
+  opacity: 1;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-rail {
+  display: none;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-hint {
+  display: block;
+  margin-bottom: 8px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw5-time-controls {
+  max-width: none;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-chip {
+  max-width: 100%;
+  white-space: normal;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-chips button,
+.kw3-story.is-3d.kw5-manual-story .kw3-toggle {
+  min-height: 44px;
+}
+.kw3-story.is-3d.kw5-manual-story .kw3-adv {
+  font-size: 0.85rem;
+  padding: 8px 12px;
+}

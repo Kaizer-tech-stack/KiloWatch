@@ -9,9 +9,15 @@
     <!-- LEFT BRANDING PANEL -->
     <div class="auth-brand-panel">
 
+
         <a class="auth-brand" asp-controller="Home" asp-action="Index">
-            <span class="auth-brand-icon">ϟ</span>
-            <span>Kilo<span>Watch</span></span>
+            <span class="auth-brand-icon kw-brand-image-frame">
+                <img class="kw-brand-image"
+                    src="~/images/branding/kilowatch-logo.webp"
+                    asp-append-version="true"
+                    alt="KiloWatch logo" />
+            </span>
+            <span class="auth-brand-text">Kilo<span>Watch</span></span>
         </a>
 
         <div class="auth-brand-content">
@@ -52,10 +58,15 @@
 
         <div class="auth-form-container">
 
-            <div class="auth-mobile-brand">
-                <span class="auth-brand-icon">ϟ</span>
-                <strong>Kilo<span>Watch</span></strong>
-            </div>
+            <a class="auth-brand" asp-controller="Home" asp-action="Index" aria-label="KiloWatch homepage">
+                <span class="auth-brand-icon kw-brand-image-frame">
+                    <img class="kw-brand-image"
+                        src="~/images/branding/kilowatch-logo.webp"
+                        asp-append-version="true"
+                        alt="KiloWatch logo" />
+                </span>
+                <span class="auth-brand-text">Kilo<span>Watch</span></span>
+            </a>
 
             <div class="auth-heading">
                 <span class="auth-eyebrow">WELCOME BACK</span>

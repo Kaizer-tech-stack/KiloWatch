@@ -1,50 +1,192 @@
+/* KiloWatch brand presentation: original artwork, no sticker effect or tilt.
+   Load after landing.css / landing-3d.css, sidebar.css, or auth.css. */
+.landing-body .kw-brand-icon.kw-brand-image-frame,
+.landing-body .kw-showcase-brand-icon.kw-brand-image-frame,
+.landing-body .kw3-logo.kw-brand-image-frame,
 .kt-brand-icon.kw-brand-image-frame,
-.kw-brand-icon.kw-brand-image-frame,
-.auth-brand-icon.kw-brand-image-frame,
-.kw-showcase-brand-icon.kw-brand-image-frame {
+.auth-brand-icon.kw-brand-image-frame {
+  --kw-logo-size: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kw-logo-size);
+  height: var(--kw-logo-size);
+  flex: 0 0 var(--kw-logo-size);
+  aspect-ratio: 1;
   background: transparent;
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
-  border: none;
   padding: 0;
-  overflow: hidden;
-  flex-shrink: 0;
+  overflow: visible;
+  transform: none;
+  transition: none;
+  animation: none;
 }
-
-.kw-brand-image-frame > img.kw-brand-image {
+.landing-body .kw-brand:hover .kw-brand-icon.kw-brand-image-frame,
+.landing-body .kw-brand:focus-visible .kw-brand-icon.kw-brand-image-frame {
+  transform: none;
+  box-shadow: none;
+}
+/* The supplied white-background logo contains orange artwork. This filter
+   makes near-white pixels transparent without replacing the original asset.
+   The original orange outline stays part of the logo. */
+.landing-body .kw-brand-image-frame > img.kw-brand-image,
+.kt-brand-icon.kw-brand-image-frame > img.kw-brand-image,
+.auth-brand-icon.kw-brand-image-frame > img.kw-brand-image {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  border-radius: inherit;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+  transition: none;
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='remove-white' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 2.5 0 -2.5 0 -0.08'/%3E%3C/filter%3E%3C/svg%3E#remove-white");
 }
-
+.landing-body .kw-showcase-brand-icon.kw-brand-image-frame {
+  --kw-logo-size: 30px;
+}
+.landing-body .kw3-logo.kw-brand-image-frame {
+  --kw-logo-size: 2.2em;
+}
 .kt-brand-icon.kw-brand-image-frame {
-  width: 44px;
-  height: 44px;
-  border-radius: 9px;
+  --kw-logo-size: 44px;
+}
+.landing-body .kw-brand {
+  align-items: center;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .landing-body .kw-navbar .kw-brand-icon.kw-brand-image-frame {
+    --kw-logo-size: 32px;
+  }
+  .auth-mobile-brand .auth-brand-icon.kw-brand-image-frame {
+    --kw-logo-size: 36px;
+  }
 }
 
 /* ==========================================
-   KILOWATCH — ADAPTIVE DASHBOARD LOGO
+   KILOWATCH — AUTHENTICATION BRANDING
 ========================================== */
 
-.kt-brand-icon.kw-brand-image-frame {
-  background: var(--sidebar-bg, #ffffff);
-  border: none;
-  box-shadow: none;
-  padding: 0;
-
-  width: 44px;
-  height: 44px;
-
-  transition: background-color 0.25s ease;
+/* Desktop branding */
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-/* Make the white parts of the logo transparent */
-.kt-brand-icon.kw-brand-image-frame > .kw-brand-image {
+/* Mobile branding */
+.auth-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Official logo container */
+.auth-brand-icon.kw-brand-image-frame {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+
+  transform: none;
+  animation: none;
+}
+
+/* Official logo image */
+.auth-brand-icon.kw-brand-image-frame > img.kw-brand-image {
+  display: block;
+
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
 
-  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='remove-white' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 2.5 0 -2.5 0 -0.08'/%3E%3C/filter%3E%3C/svg%3E#remove-white");
+  object-fit: contain;
+  object-position: center;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Wordmark typography */
+.auth-brand-text {
+  font-family: var(--font-heading, sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* White Kilo text on navy background */
+.auth-brand-panel .auth-brand-text {
+  color: #ffffff;
+}
+
+/* Navy Kilo text on white background */
+.auth-form-panel .auth-brand-text {
+  color: #17263b;
+}
+
+/* Orange Watch text */
+.auth-brand-panel .auth-brand-text span,
+.auth-form-panel .auth-brand-text span {
+  color: #ef7e2b;
+}
+
+/* Prevent unwanted hover decorations */
+.auth-brand:hover,
+.auth-mobile-brand:hover {
+  text-decoration: none;
+}
+
+/* Keyboard accessibility */
+.auth-brand:focus-visible,
+.auth-mobile-brand:focus-visible {
+  outline: 2px solid #ef7e2b;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* Mobile responsive branding */
+@media (max-width: 650px) {
+  .auth-mobile-brand {
+    display: inline-flex;
+    margin-bottom: 36px;
+  }
+
+  .auth-mobile-brand .auth-brand-icon.kw-brand-image-frame {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .auth-mobile-brand .auth-brand-text {
+    font-size: 21px;
+  }
 }
