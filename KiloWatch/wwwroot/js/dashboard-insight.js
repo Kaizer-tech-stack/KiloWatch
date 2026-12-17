@@ -7,12 +7,12 @@
   let daily = data.consumption.daily;
   let billingData = data.billing;
   const sum = (values) => values.reduce((a, b) => a + b, 0);
-  const fmt = (value, digits = 3) =>
+  const fmt = (value, digits = 2) =>
     value.toLocaleString("en-PH", {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     });
-  const money = (value, digits = 0) => `₱${fmt(value, digits)}`;
+  const money = (value, digits = 2) => `₱${fmt(value, digits)}`;
   const set = (key, value) => {
     root.querySelector(`[data-insight="${key}"]`).textContent = value;
   };

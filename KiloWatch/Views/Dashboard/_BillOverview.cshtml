@@ -19,7 +19,7 @@
         <div class="kw-bill-total-copy">
             <span class="kw-bill-label">Estimated total bill</span>
             <strong class="kw-bill-value">₱@Model.TotalCost.ToString("N2")</strong>
-            <span class="kw-bill-formula">@Model.TotalKwh.ToString("N1") kWh × ₱@Model.RatePerKwh.ToString("N2")/kWh</span>
+            <span class="kw-bill-formula">@Model.TotalKwh.ToString("N2") kWh × ₱@Model.RatePerKwh.ToString("N2")/kWh</span>
         </div>
         <span class="kw-bill-icon"><i data-lucide="receipt" aria-hidden="true"></i></span>
     </div>
@@ -50,13 +50,13 @@
 
     <dl class="kw-bill-details">
         <div><dt>Billing period</dt><dd>@Model.PeriodStart.ToString("MMM dd") – @Model.PeriodEnd.ToString("MMM dd")</dd></div>
-        <div><dt>Energy consumption</dt><dd><dd>@Model.TotalKwh.ToString("N1") kWh</dd></dd></div>
+        <div><dt>Energy consumption</dt><dd><dd>@Model.TotalKwh.ToString("N2") kWh</dd></dd></div>
         <div><dt>Average rate</dt><dd><dd>₱@Model.RatePerKwh.ToString("N2") / kWh</dd></dd></div>
     </dl>
 
     <p class="kw-bill-note"><i data-lucide="info" aria-hidden="true"></i><span>Estimate from simulated readings. Actual utility charges may vary.</span></p>
 
-    <a class="kw-bill-link" asp-controller="Billing" asp-action="Index">
+    <a class="kw-bill-link" asp-controller="Billing" asp-action="Index" asp-route-accountId="@Model.AccountId">
         View Billing &amp; Rates <i data-lucide="arrow-right" aria-hidden="true"></i>
     </a>
 </article>
