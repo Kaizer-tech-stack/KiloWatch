@@ -27,6 +27,7 @@
 
     public class BillingHistoryRow
     {
+        public string MonthValue { get; set; } = string.Empty;
         public string PeriodLabel { get; set; } = string.Empty;
         public decimal TotalKwh { get; set; }
         public decimal TotalCost { get; set; }

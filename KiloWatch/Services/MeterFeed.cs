@@ -201,22 +201,15 @@ public sealed class MeterFeed : IMeterFeed
         var hourStart = previous.ReadingDate;
         var hourKwh = KwhForHour(account.MeralcoAccountId, hourStart);
         var readingDate = hourStart.AddHours(1);
-        // IntervalKwh belongs to the day immediately before the reading timestamp.
-        // Reset the demo meter when that interval enters a new Manila calendar month,
-        // while retaining all older rows so historical reports remain available.
-        var previousUsageMonth = ManilaTime.UsageDay(hourStart);
-        var currentUsageMonth = ManilaTime.UsageDay(readingDate);
-        var cumulativeBase = previousUsageMonth.Year != currentUsageMonth.Year
-            || previousUsageMonth.Month != currentUsageMonth.Month
-                ? 0m
-                : previous.CumulativeKwh;
         var next = new MeterReading
         {
             MeralcoAccountId = account.MeralcoAccountId,
             ReadingDate = readingDate,
             SyncedAt = now,
             IntervalKwh = hourKwh,
-            CumulativeKwh = cumulativeBase + hourKwh,
+            // A real meter never resets its lifetime reading at the billing boundary.
+            // Monthly totals are calculated separately by summing interval readings.
+            CumulativeKwh = previous.CumulativeKwh + hourKwh,
             EstimatedCost = hourKwh * account.RatePerKwh
         };
         _db.MeterReadings.Add(next);

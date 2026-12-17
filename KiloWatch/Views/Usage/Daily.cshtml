@@ -71,6 +71,12 @@
     .usage-note { color: var(--color-text-secondary); font-size: .85rem; margin: 4px 0 12px; }
     .usage-badge-today { background: #2563eb; }
     .usage-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .usage-report-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 20px; }
+    .usage-report-tabs a { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 9px; color: var(--color-text-secondary); font-weight: 700; text-decoration: none; }
+    .usage-report-tabs a[aria-current="page"] { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-dark); }
+    .usage-report-tabs .usage-appliance-link { margin-left: auto; }
+    .usage-history-link { color: var(--color-primary-dark); font-weight: 700; }
+    @@media (max-width: 650px) { .usage-report-tabs .usage-appliance-link { margin-left: 0; } }
 </style>
 
 @{
@@ -78,7 +84,7 @@
     // estimated cost keeps up with the meter feed. Older months don't change, so they don't refresh.
     var isNewestMonth = !Model.AvailableMonths.Any() || Model.SelectedMonth == Model.AvailableMonths[0].Value;
     var liveUrl = Model.AccountId.HasValue && isNewestMonth
-        ? Url.Action("Daily", "Usage", new { accountId = Model.AccountId })
+        ? Url.Action("Daily", "Usage", new { accountId = Model.AccountId, view = Model.SelectedView })
         : null;
 }
 
@@ -86,16 +92,17 @@
     <article class="kt-card usage-report">
         <div class="kt-card-header">
             <div>
-                <h2 class="kt-card-title">Daily Consumption Report</h2>
+                <h2 class="kt-card-title">Consumption Report</h2>
                 <p class="dashboard-card-subtitle">@Model.AccountLabel · @Model.MonthLabel</p>
             </div>
             <div class="usage-filters">
                 <partial name="_AccountSwitcher"
-                         model='new KiloWatch.Models.ViewModels.AccountSwitcherViewModel(Model.Accounts, Model.AccountId, "Usage", "Daily")' />
+                         model='new KiloWatch.Models.ViewModels.AccountSwitcherViewModel(Model.Accounts, Model.AccountId, "Usage", "Daily", Model.SelectedView)' />
                 @if (Model.AvailableMonths.Any())
                 {
                     <form method="get" asp-controller="Usage" asp-action="Daily">
                         <input type="hidden" name="accountId" value="@Model.AccountId" />
+                        <input type="hidden" name="view" value="@Model.SelectedView" />
                         <select name="month" onchange="this.form.submit()" aria-label="Month">
                             @foreach (var option in Model.AvailableMonths)
                             {
@@ -107,13 +114,54 @@
             </div>
         </div>
 
+        <nav class="usage-report-tabs" aria-label="Consumption report period">
+            <a asp-controller="Usage" asp-action="Daily" asp-route-accountId="@Model.AccountId" asp-route-month="@Model.SelectedMonth" asp-route-view="daily" aria-current="@(Model.SelectedView == "daily" ? "page" : null)">Daily</a>
+            <a asp-controller="Usage" asp-action="Daily" asp-route-accountId="@Model.AccountId" asp-route-month="@Model.SelectedMonth" asp-route-view="monthly" aria-current="@(Model.SelectedView == "monthly" ? "page" : null)">Monthly</a>
+            <a asp-controller="Usage" asp-action="Index" asp-route-accountId="@Model.AccountId" class="usage-appliance-link">Appliance estimates →</a>
+        </nav>
+
         @if (!Model.AccountId.HasValue)
         {
             <p>Add an electricity account on the Dashboard to see its daily usage.</p>
         }
+        else if (Model.SelectedView == "monthly")
+        {
+            <div data-live-part="monthly-summary">
+                @if (!Model.Billing.HasData)
+                {
+                    <p>No meter readings yet for this billing month.</p>
+                }
+                else
+                {
+                    <div class="usage-summary">
+                        <div><span>Monthly consumption</span><strong>@Model.Billing.TotalKwh.ToString("N2") kWh</strong></div>
+                        <div><span>Daily average</span><strong>@Model.Billing.AverageDailyKwh.ToString("N2") kWh</strong></div>
+                        <div><span>Estimated cost</span><strong>₱@Model.Billing.TotalCost.ToString("N2")</strong></div>
+                    </div>
+                }
+            </div>
+
+            @if (Model.Billing.History.Count > 0)
+            {
+                <h3>Monthly history</h3>
+                <table class="usage-table" data-live-part="monthly-history">
+                    <thead><tr><th>Billing month</th><th>Consumption</th><th>Estimated cost</th></tr></thead>
+                    <tbody>
+                        @foreach (var row in Model.Billing.History)
+                        {
+                            <tr>
+                                <td><a class="usage-history-link" asp-controller="Usage" asp-action="Daily" asp-route-accountId="@Model.AccountId" asp-route-month="@row.MonthValue" asp-route-view="monthly">@row.PeriodLabel</a></td>
+                                <td>@row.TotalKwh.ToString("N2") kWh</td>
+                                <td>₱@row.TotalCost.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        }
         else if (!Model.HasData)
         {
-            <p>No meter readings yet for this account.</p>
+            <p>No meter readings yet for this account. New readings will appear here as the meter feed runs.</p>
         }
         else
         {
@@ -183,7 +231,7 @@
 </section>
 
 @section Scripts {
-    @if (Model.HasData)
+    @if (Model.HasData && Model.SelectedView == "daily")
     {
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script>

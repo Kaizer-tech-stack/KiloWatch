@@ -4,6 +4,7 @@
     {
         public int? AccountId { get; set; }
         public string AccountLabel { get; set; } = string.Empty;
+        public string SelectedView { get; set; } = "daily";
         public List<AccountOption> Accounts { get; set; } = new();
         public bool HasData { get; set; }
         public string SelectedMonth { get; set; } = string.Empty;
@@ -28,7 +29,8 @@
 
     /// <summary>Model for the shared _AccountSwitcher partial (report pages).</summary>
     public record AccountSwitcherViewModel(
-        List<AccountOption> Accounts, int? SelectedAccountId, string Controller, string Action);
+        List<AccountOption> Accounts, int? SelectedAccountId, string Controller, string Action,
+        string? View = null);
 
     public class MonthOption
     {

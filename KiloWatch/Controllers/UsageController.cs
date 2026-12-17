@@ -10,10 +10,12 @@ namespace KiloWatch.Controllers;
 public class UsageController : Controller
 {
     private readonly IDailyReportService _dailyReport;
+    private readonly IBillingSummaryService _billing;
 
-    public UsageController(IDailyReportService dailyReport)
+    public UsageController(IDailyReportService dailyReport, IBillingSummaryService billing)
     {
         _dailyReport = dailyReport;
+        _billing = billing;
     }
 
     // Kaizer's existing page (appliance breakdown)
@@ -25,10 +27,20 @@ public class UsageController : Controller
     }
 
     // Daily consumption report
-    public async Task<IActionResult> Daily(int? accountId, string? month)
+    public async Task<IActionResult> Daily(int? accountId, string? month, string? view)
     {
-        ViewData["Title"] = "Daily Usage";
-        var model = await _dailyReport.GetAsync(User.GetUserId(), accountId, month);
+        ViewData["Title"] = "Consumption Report";
+        var userId = User.GetUserId();
+        var model = await _dailyReport.GetAsync(userId, accountId, month);
+        model.SelectedView = string.Equals(view, "monthly", StringComparison.OrdinalIgnoreCase)
+            ? "monthly"
+            : "daily";
+
+        if (model.AccountId.HasValue)
+        {
+            model.Billing = await _billing.GetAsync(userId, model.AccountId, model.SelectedMonth);
+        }
+
         return View(model);
     }
 }

@@ -37,6 +37,7 @@ public class BillingSummaryService : ReportServiceBase, IBillingSummaryService
 
         model.History = ordered.Select(x => new BillingHistoryRow
         {
+            MonthValue = PeriodHelper.ToValue(x.Year, x.Month),
             PeriodLabel = new DateTime(x.Year, x.Month, 1).ToString("MMMM yyyy"),
             TotalKwh = x.Kwh,
             TotalCost = x.Kwh * account.RatePerKwh
