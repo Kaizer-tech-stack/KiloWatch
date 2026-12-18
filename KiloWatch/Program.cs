@@ -31,6 +31,8 @@ builder.Services.AddScoped<IBillingSummaryService, BillingSummaryService>();
 builder.Services.AddScoped<IMonthComparisonService, MonthComparisonService>();
 builder.Services.AddScoped<IBudgetAlertService, BudgetAlertService>();
 builder.Services.AddScoped<IMeterFeed, MeterFeed>();
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Email"));
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddHostedService<MockMeterSimulationService>();
 
 var app = builder.Build();

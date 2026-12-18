@@ -15,6 +15,7 @@ namespace KiloWatch.Data
         public DbSet<MonthlySummary> MonthlySummaries => Set<MonthlySummary>();
         public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
         public DbSet<AnomalyReport> AnomalyReports => Set<AnomalyReport>();
+        public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -27,6 +28,16 @@ namespace KiloWatch.Data
             modelBuilder.Entity<MeralcoAccount>()
                 .HasIndex(a => a.AccountNumber)
                 .IsUnique();
+
+            modelBuilder.Entity<PasswordResetToken>()
+                .HasIndex(t => t.TokenHash)
+                .IsUnique();
+
+            modelBuilder.Entity<PasswordResetToken>()
+                .HasOne(t => t.User)
+                .WithMany()
+                .HasForeignKey(t => t.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

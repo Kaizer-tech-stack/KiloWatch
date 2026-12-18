@@ -214,6 +214,41 @@ namespace KiloWatch.Migrations
                     b.ToTable("MonthlySummaries");
                 });
 
+            modelBuilder.Entity("KiloWatch.Models.PasswordResetToken", b =>
+                {
+                    b.Property<int>("PasswordResetTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PasswordResetTokenId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PasswordResetTokenId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PasswordResetTokens");
+                });
+
             modelBuilder.Entity("KiloWatch.Models.User", b =>
                 {
                     b.Property<int>("UserId")
@@ -290,6 +325,17 @@ namespace KiloWatch.Migrations
                         .IsRequired();
 
                     b.Navigation("MeralcoAccount");
+                });
+
+            modelBuilder.Entity("KiloWatch.Models.PasswordResetToken", b =>
+                {
+                    b.HasOne("KiloWatch.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("KiloWatch.Models.MeralcoAccount", b =>
