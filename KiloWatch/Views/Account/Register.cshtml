@@ -128,13 +128,18 @@
                 </div>
 
                 <div class="auth-form-options">
-                    <label class="auth-checkbox">
-                        <input type="checkbox" name="AgreeToTerms"
-                               value="true" required />
-                        <span>
-                            I agree to the Terms and Conditions and Privacy Policy.
+                    <div class="auth-checkbox">
+                        <input type="checkbox" id="agreeToTerms" name="AgreeToTerms"
+                               value="true" required aria-labelledby="kw-registration-consent" />
+                        <span id="kw-registration-consent">
+                            <label for="agreeToTerms">I agree to the</label>
+                            <a asp-controller="Legal" asp-action="Terms" class="auth-text-link text-decoration-underline"
+                               target="_blank" rel="noopener noreferrer" aria-label="Terms and Conditions (opens in a new tab)">Terms and Conditions</a>
+                            and acknowledge the
+                            <a asp-controller="Legal" asp-action="Privacy" class="auth-text-link text-decoration-underline"
+                               target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>.
                         </span>
-                    </label>
+                    </div>
                 </div>
 
                 <button type="submit" class="auth-submit-button">
