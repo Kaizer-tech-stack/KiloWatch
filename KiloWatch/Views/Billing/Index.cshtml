@@ -21,11 +21,14 @@
 }
 
 <style>
-    .billing-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .billing-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+    .billing-tools form { margin: 0; }
     .billing-tools select, .billing-tool-btn {
-        background: #0f172a; color: #e2e8f0; text-decoration: none; cursor: pointer;
-        border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 12px; font-size: .9rem;
+        background: var(--color-surface); color: var(--color-text-primary); text-decoration: none; cursor: pointer;
+        border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 7px 12px; font-size: .9rem;
     }
+    .billing-tools select:focus-visible, .billing-tool-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .billing-tool-btn:hover { background: var(--color-surface-hover); color: var(--color-text-primary); }
     @@media print {
         .no-print, aside, nav, header, .billing-calculator-card { display: none !important; }
         body { background: #ffffff !important; }

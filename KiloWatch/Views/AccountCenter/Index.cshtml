@@ -1,135 +1,54 @@
 @model string
+@using KiloWatch.Models.ViewModels
 @{
+    var profile = (AccountProfileViewModel)ViewBag.Profile;
     var sections = new (string Key, string Icon, string Label)[]
     {
-        ("profile", "user-round", "My Profile"),
-        ("household", "house", "Household Settings"),
-        ("electricity", "zap", "Electricity Accounts"),
-        ("settings", "settings", "Account Settings"),
-        ("security", "shield-check", "Privacy & Security"),
-        ("notifications", "bell", "Notifications"),
-        ("support", "circle-help", "Help & Support")
+        ("profile", "user-round", "My Profile"), ("electricity", "zap", "Electricity Accounts"),
+        ("settings", "settings", "Account Settings"), ("security", "shield-check", "Privacy & Security"),
+        ("notifications", "bell", "Notifications"), ("support", "circle-help", "Support")
     };
-    var signedIn = User.Identity?.IsAuthenticated == true;
-    var displayName = signedIn && !string.IsNullOrWhiteSpace(User.Identity?.Name)
-        ? User.Identity!.Name! : "My Account";
-    var initial = signedIn ? displayName.Trim()[0].ToString().ToUpperInvariant() : "U";
+    var initial = profile.FullName.Trim().FirstOrDefault().ToString().ToUpperInvariant();
 }
-<section class="kwac" data-kwac data-section="@Model">
-    <div class="kwac-intro">
-        <div>
-            <span class="kwac-kicker"><i data-lucide="settings-2" aria-hidden="true"></i> ACCOUNT CENTER</span>
-            <h2>Your account, your way.</h2>
-            <p>Manage your household, energy preferences and account settings.</p>
-        </div>
-        <a class="kwac-secondary" asp-controller="Dashboard" asp-action="Index"><i data-lucide="arrow-left" aria-hidden="true"></i> Dashboard</a>
-    </div>
+<section class="kwac" data-kwac data-section="@Model" data-save-profile-url="@Url.Action("SaveProfile")" data-password-url="@Url.Action("ChangePassword")" data-delete-url="@Url.Action("DeleteAccount")">
+    <div class="kwac-intro"><div><span class="kwac-kicker"><i data-lucide="settings-2"></i> ACCOUNT CENTER</span><h2>Your account, your way.</h2><p>Manage your profile and account settings.</p></div><a class="kwac-secondary" asp-controller="Dashboard" asp-action="Index"><i data-lucide="arrow-left"></i> Dashboard</a></div>
     <div class="kwac-grid">
         <aside class="kwac-side">
-            <div class="kwac-identity">
-                <span class="kwac-avatar" aria-hidden="true">@initial</span>
-                <div><strong>@displayName</strong><small>@(signedIn ? "Signed in" : "Guest workspace")</small></div>
-            </div>
+            <div class="kwac-identity"><span class="kwac-avatar" data-kwac-sidebar-avatar><span data-kwac-sidebar-initial>@initial</span></span><div><strong data-kwac-sidebar-name>@profile.FullName</strong><small>Signed in</small></div></div>
             <nav class="kwac-nav" aria-label="Account Center navigation">
-                @foreach (var navItem in sections)
-                    {
-                        <a asp-controller="AccountCenter"
-                        asp-action="Index"
-                        asp-route-section="@(navItem.Key)"
-                        data-kwac-nav="@(navItem.Key)"
-                        aria-current="@(Model == navItem.Key ? "page" : null)">
-                            <i data-lucide="@(navItem.Icon)" aria-hidden="true"></i>
-                            <span>@(navItem.Label)</span>
-                            <span class="kwac-nav-chevron" aria-hidden="true">›</span>
-                        </a>
-                    }
+                @foreach (var item in sections)
+                {
+                    <a asp-controller="AccountCenter" asp-action="Index" asp-route-section="@item.Key" data-kwac-nav="@item.Key" aria-current="@(Model == item.Key ? "page" : null)"><i data-lucide="@item.Icon"></i><span>@item.Label</span><span class="kwac-nav-chevron">›</span></a>
+                }
             </nav>
-            <div class="kwac-side-foot"><i data-lucide="lock-keyhole" aria-hidden="true"></i> Account changes require secure server integration.</div>
+            <div class="kwac-side-foot"><i data-lucide="lock-keyhole"></i> Your account information is saved to your KiloWatch account.</div>
         </aside>
         <div class="kwac-content">
             <section class="kwac-panel" data-kwac-panel="profile" hidden="@(Model != "profile")" aria-labelledby="kwac-profile-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-profile-title">My Profile</h3><p>Preview how your personal information will appear.</p></div><span class="kwac-chip">Preview</span></div>
-                <div class="kwac-photo-row">
-                    <span class="kwac-photo" data-kwac-photo><span>@initial</span><img alt="Selected avatar preview" hidden /></span>
-                    <div><strong>Profile picture</strong><p>Preview a sample image (JPG, PNG or WebP, up to 2 MB).</p>
-                        <label class="kwac-secondary kwac-upload" for="kwac-photo-file">Choose image</label>
-                        <input type="file" id="kwac-photo-file" accept="image/jpeg,image/png,image/webp" data-kwac-photo-file />
-                        <button type="button" class="kwac-text-btn" data-kwac-photo-remove>Remove</button>
+                <div class="kwac-panel-head"><div><h3 id="kwac-profile-title">My Profile</h3><p>Update your account information.</p></div></div>
+                <form data-kwac-profile-form>
+                    @Html.AntiForgeryToken()
+                    <div class="kwac-fields">
+                        <label>Full name<input name="FullName" data-kwac-field required maxlength="120" value="@profile.FullName" autocomplete="name" /></label>
+                        <label>Email address<input name="Email" data-kwac-field type="email" required maxlength="150" value="@profile.Email" autocomplete="email" /></label>
                     </div>
-                </div>
-                <div class="kwac-fields">
-                    <label>Full name<input data-kwac-field type="text" maxlength="100" placeholder="Sample User" autocomplete="off" /></label>
-                    <label>Email address<input data-kwac-field type="email" maxlength="254" placeholder="sample@example.com" autocomplete="off" /></label>
-                    <label>Display name<input data-kwac-field type="text" maxlength="60" placeholder="Homeowner" autocomplete="off" /></label>
-                    <label>Preferred contact<select data-kwac-field><option>Email</option><option>In-app notification</option></select></label>
-                </div>
-                <p class="kwac-note"><i data-lucide="info" aria-hidden="true"></i> Use sample information. Profile changes are not uploaded or saved to the account.</p>
-                <div class="kwac-actions"><button type="button" class="kwac-secondary" data-kwac-reset>Reset</button><button type="button" class="kwac-primary" data-kwac-preview>Preview changes</button></div>
-                <p class="kwac-status" role="status" data-kwac-status></p>
+                    <p class="kwac-note"><i data-lucide="info"></i> Profile changes are saved to your account.</p>
+                    <div class="kwac-actions"><button type="reset" class="kwac-secondary" data-kwac-reset>Reset</button><button type="submit" class="kwac-primary">Save profile</button></div>
+                    <p class="kwac-status" role="status" data-kwac-status></p>
+                </form>
             </section>
-
-            <section class="kwac-panel" data-kwac-panel="household" hidden="@(Model != "household")" aria-labelledby="kwac-household-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-household-title">Household Settings</h3><p>Build a sample energy profile for your residence.</p></div><span class="kwac-chip">Preview</span></div>
-                <div class="kwac-fields">
-                    <label>Household label<input data-kwac-field type="text" maxlength="60" placeholder="Main household" autocomplete="off" /></label>
-                    <label>Home type<select data-kwac-field><option value="">Select home type</option><option>House</option><option>Apartment</option><option>Condominium</option><option>Other</option></select></label>
-                    <label>Household size<select data-kwac-field><option value="">Select size</option><option>1 person</option><option>2–3 people</option><option>4–5 people</option><option>6 or more</option></select></label>
-                    <label>Energy goal<select data-kwac-field><option>Understand electricity usage</option><option>Manage monthly expenses</option><option>Reduce wasted energy</option><option>Explore solar energy</option></select></label>
-                </div>
-                <p class="kwac-note"><i data-lucide="info" aria-hidden="true"></i> Household preferences are temporary. No real address is required.</p>
-                <div class="kwac-actions"><button type="button" class="kwac-secondary" data-kwac-reset>Reset</button><button type="button" class="kwac-primary" data-kwac-preview>Preview changes</button></div>
-                <p class="kwac-status" role="status" data-kwac-status></p>
-            </section>
-
-            <section class="kwac-panel" data-kwac-panel="electricity" hidden="@(Model != "electricity")" aria-labelledby="kwac-electricity-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-electricity-title">Electricity Accounts</h3><p>Use your existing household meter manager.</p></div><span class="kwac-chip">Demo meters</span></div>
-                <div class="kwac-feature"><span class="kwac-feature-icon"><i data-lucide="zap" aria-hidden="true"></i></span><div><h4>Manage electricity accounts</h4><p>Link sample meter references, select an account and manage your existing demo meters from the dashboard.</p><a asp-controller="Dashboard" asp-action="Index" asp-fragment="kw-context-title" class="kwac-primary">Open electricity account manager <span aria-hidden="true">↗</span></a></div></div>
-                <p class="kwac-note"><i data-lucide="info" aria-hidden="true"></i> This branch uses sample accounts and readings, without Meralco verification or a live utility connection.</p>
-            </section>
-
-            <section class="kwac-panel" data-kwac-panel="settings" hidden="@(Model != "settings")" aria-labelledby="kwac-settings-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-settings-title">Account Settings</h3><p>Personalize your KiloWatch workspace.</p></div></div>
-                <h4>Appearance</h4><p class="kwac-sub">The theme applies to the entire dashboard and is remembered in this browser.</p>
-                <div class="kwac-themes" role="group" aria-label="Appearance">
-                    <button type="button" class="kwac-theme-option" data-kwac-theme="light" aria-pressed="false"><span class="kwac-theme-sample kwac-sample-light"><span></span><b></b></span><strong><i data-lucide="sun" aria-hidden="true"></i> Light</strong></button>
-                    <button type="button" class="kwac-theme-option" data-kwac-theme="dark" aria-pressed="false"><span class="kwac-theme-sample kwac-sample-dark"><span></span><b></b></span><strong><i data-lucide="moon" aria-hidden="true"></i> Dark</strong></button>
-                    <button type="button" class="kwac-theme-option" data-kwac-theme="system" aria-pressed="false"><span class="kwac-theme-sample kwac-sample-system"><span></span><b></b></span><strong><i data-lucide="monitor" aria-hidden="true"></i> System</strong></button>
-                </div>
-                <p class="kwac-status" role="status" data-kwac-status></p>
-                <div class="kwac-line"><div><strong>Language</strong><p>Current interface language</p></div><span>English</span></div>
-                <div class="kwac-line"><div><strong>Currency</strong><p>Electricity estimates and billing display</p></div><span>PHP (₱)</span></div>
-            </section>
-
+            <section class="kwac-panel" data-kwac-panel="electricity" hidden="@(Model != "electricity")"><div class="kwac-panel-head"><div><h3>Electricity Accounts</h3><p>Manage your linked demo meters.</p></div><span class="kwac-chip">Demo meters</span></div><div class="kwac-feature"><span class="kwac-feature-icon"><i data-lucide="zap"></i></span><div><h4>Manage electricity accounts</h4><p>Link sample meter references, select an account and manage your demo meters.</p><a asp-controller="Dashboard" asp-action="Index" asp-fragment="kw-context-title" class="kwac-primary">Open electricity account manager ↗</a></div></div></section>
+            <section class="kwac-panel" data-kwac-panel="settings" hidden="@(Model != "settings")"><div class="kwac-panel-head"><div><h3>Account Settings</h3><p>Personalize your KiloWatch workspace.</p></div></div><h4>Appearance</h4><p class="kwac-sub">The theme applies to the entire dashboard and is remembered in this browser.</p><div class="kwac-themes" role="group" aria-label="Appearance"><button type="button" class="kwac-theme-option" data-kwac-theme="light" aria-pressed="false"><span class="kwac-theme-sample kwac-sample-light"><span></span><b></b></span><strong>☀ Light</strong></button><button type="button" class="kwac-theme-option" data-kwac-theme="dark" aria-pressed="false"><span class="kwac-theme-sample kwac-sample-dark"><span></span><b></b></span><strong>☾ Dark</strong></button><button type="button" class="kwac-theme-option" data-kwac-theme="system" aria-pressed="false"><span class="kwac-theme-sample kwac-sample-system"><span></span><b></b></span><strong>System</strong></button></div><p class="kwac-status" role="status" data-kwac-status></p><div class="kwac-line"><div><strong>Language</strong><p>Current interface language</p></div><span>English</span></div><div class="kwac-line"><div><strong>Currency</strong><p>Electricity estimates and billing display</p></div><span>PHP (₱)</span></div></section>
             <section class="kwac-panel" data-kwac-panel="security" hidden="@(Model != "security")" aria-labelledby="kwac-security-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-security-title">Privacy &amp; Security</h3><p>Understand how to keep your account protected.</p></div></div>
-                <div class="kwac-feature"><span class="kwac-feature-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span><div><h4>Account protection</h4><p>Never share your password or enter a real utility account number in this branch's demo meter setup.</p></div></div>
-                <div class="kwac-line"><div><strong>Change password</strong><p>Password changes must be verified by the authentication server.</p></div><span class="kwac-chip">Backend required</span></div>
-                <div class="kwac-line"><div><strong>Account data and privacy</strong><p>Data export and deletion require authenticated server operations.</p></div><span class="kwac-chip">Backend required</span></div>
-                <p class="kwac-note"><i data-lucide="lock-keyhole" aria-hidden="true"></i> No passwords or sensitive account details are collected on this screen.</p>
+                <div class="kwac-panel-head"><div><h3 id="kwac-security-title">Privacy &amp; Security</h3><p>Manage your password and account data.</p></div></div>
+                <div class="kwac-feature"><span class="kwac-feature-icon"><i data-lucide="shield-check"></i></span><div><h4>Account protection</h4><p>Your password is stored as a hash and never displayed.</p></div></div>
+                <form class="kwac-security-form" data-kwac-password-form>@Html.AntiForgeryToken()<h4>Change password</h4><div class="kwac-fields"><label>Current password<input type="password" name="currentPassword" required autocomplete="current-password" /></label><label>New password<input type="password" name="newPassword" minlength="8" maxlength="128" required autocomplete="new-password" /></label><label>Confirm new password<input type="password" name="confirmPassword" minlength="8" maxlength="128" required autocomplete="new-password" /></label></div><div class="kwac-actions"><button class="kwac-primary" type="submit">Change password</button></div><p class="kwac-status" role="status" data-kwac-status></p></form>
+                <div class="kwac-line"><div><strong>Account data and privacy</strong><p>Download a copy of your account data or permanently delete your account.</p></div><a class="kwac-secondary" asp-action="ExportData">Download my data</a></div>
+                <form class="kwac-delete-form" data-kwac-delete-form>@Html.AntiForgeryToken()<label>Confirm password to delete account<input type="password" name="password" required autocomplete="current-password" /></label><button class="kwac-danger" type="submit">Delete my account</button><p class="kwac-status" role="status" data-kwac-status></p></form>
             </section>
-
-            <section class="kwac-panel" data-kwac-panel="notifications" hidden="@(Model != "notifications")" aria-labelledby="kwac-notifications-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-notifications-title">Notifications</h3><p>Preview which energy updates you'd like to receive.</p></div><span class="kwac-chip">Preview</span></div>
-                <label class="kwac-line kwac-toggle-row"><span><strong>Consumption alerts</strong><small>Unusual usage and high-consumption days</small></span><input type="checkbox" data-kwac-field checked /></label>
-                <label class="kwac-line kwac-toggle-row"><span><strong>Budget alerts</strong><small>Approaching your energy or spending limit</small></span><input type="checkbox" data-kwac-field checked /></label>
-                <label class="kwac-line kwac-toggle-row"><span><strong>Billing updates</strong><small>New estimates and billing period reminders</small></span><input type="checkbox" data-kwac-field checked /></label>
-                <label class="kwac-line kwac-toggle-row"><span><strong>Maintenance and service updates</strong><small>Service notices and anomaly report updates</small></span><input type="checkbox" data-kwac-field /></label>
-                <p class="kwac-note"><i data-lucide="info" aria-hidden="true"></i> These temporary preferences do not enable, disable or send real notifications.</p>
-                <div class="kwac-actions"><button type="button" class="kwac-secondary" data-kwac-reset>Reset</button><button type="button" class="kwac-primary" data-kwac-preview>Preview changes</button></div>
-                <p class="kwac-status" role="status" data-kwac-status></p>
-            </section>
-
-            <section class="kwac-panel" data-kwac-panel="support" hidden="@(Model != "support")" aria-labelledby="kwac-support-title">
-                <div class="kwac-panel-head"><div><h3 id="kwac-support-title">Help &amp; Support</h3><p>Find answers about your current KiloWatch workspace.</p></div></div>
-                <details class="kwac-faq"><summary>How do I link an electricity account?</summary><p>Open the electricity account manager in your dashboard, then follow the sample meter setup. Use fictional account details only.</p></details>
-                <details class="kwac-faq"><summary>Why is my consumption showing sample data?</summary><p>This branch uses demo readings. Actual electricity consumption requires a verified utility data integration.</p></details>
-                <details class="kwac-faq"><summary>How do I report an unusual energy issue?</summary><p>Use Report Anomaly in the sidebar to describe what you observed and attach an existing image. In this branch, reports stay local and are not sent to the utility provider.</p><a asp-controller="Outage" asp-action="Index">Open Report Anomaly</a></details>
-                <details class="kwac-faq"><summary>How can I switch between light and dark mode?</summary><p>Use Appearance on the top navbar or select a theme in Account Settings.</p></details>
-            </section>
+            <section class="kwac-panel" data-kwac-panel="notifications" hidden="@(Model != "notifications")"><div class="kwac-panel-head"><div><h3>Notifications</h3><p>Choose which updates to receive.</p></div></div><label class="kwac-line kwac-toggle-row"><span><strong>Consumption alerts</strong><small>Unusual usage and high-consumption days</small></span><input type="checkbox" data-kwac-pref="consumption" checked /></label><label class="kwac-line kwac-toggle-row"><span><strong>Budget alerts</strong><small>Approaching your energy or spending limit</small></span><input type="checkbox" data-kwac-pref="budget" checked /></label><label class="kwac-line kwac-toggle-row"><span><strong>Billing updates</strong><small>New estimates and billing period reminders</small></span><input type="checkbox" data-kwac-pref="billing" checked /></label><p class="kwac-status" role="status" data-kwac-status></p></section>
+            <section class="kwac-panel" data-kwac-panel="support" hidden="@(Model != "support")"><div class="kwac-panel-head"><div><h3>Help &amp; Support</h3><p>Find answers about KiloWatch.</p></div></div><details class="kwac-faq"><summary>How do I link an electricity account?</summary><p>Open the electricity account manager in your dashboard and follow the sample meter setup.</p></details><details class="kwac-faq"><summary>Why is my consumption showing sample data?</summary><p>This prototype uses simulated meter readings.</p></details><details class="kwac-faq"><summary>How can I switch between light and dark mode?</summary><p>Use Appearance on the top navbar or select a theme in Account Settings.</p></details></section>
         </div>
     </div>
-    <noscript><p class="kwac-note">Enable JavaScript for theme controls and temporary previews. Navigation still uses normal page links.</p></noscript>
 </section>
-@section Scripts {
-    <script src="~/js/account-center.js" asp-append-version="true"></script>
-}
+@section Scripts { <script src="~/js/account-center.js" asp-append-version="true"></script> }

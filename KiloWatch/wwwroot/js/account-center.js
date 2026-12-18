@@ -5,180 +5,69 @@
     if (!root) return;
     const panels = [...root.querySelectorAll("[data-kwac-panel]")];
     const nav = [...root.querySelectorAll("[data-kwac-nav]")];
-    const keys = new Set(panels.map((panel) => panel.dataset.kwacPanel));
-    const status = (panel, message) => {
-      const el = panel.querySelector("[data-kwac-status]");
-      if (el) el.textContent = message;
+    const keys = new Set(panels.map((p) => p.dataset.kwacPanel));
+    const setStatus = (form, message, error = false) => {
+      const el = form?.querySelector("[data-kwac-status]");
+      if (el) { el.textContent = message; el.classList.toggle("is-error", error); }
     };
-    const activate = (section, moveFocus = false) => {
-      if (!keys.has(section)) section = "profile";
-      root.dataset.section = section;
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.kwacPanel !== section;
-      });
-      nav.forEach((link) => {
-        if (link.dataset.kwacNav === section) {
-          link.setAttribute("aria-current", "page");
-          // Reveal the active item in the horizontal mobile navigation.
-          const rail = link.parentElement;
-          if (rail.scrollWidth > rail.clientWidth) {
-            rail.scrollLeft = Math.max(
-              0,
-              link.offsetLeft - rail.offsetLeft - 10,
-            );
-          }
-        } else link.removeAttribute("aria-current");
-      });
-      if (moveFocus) {
-        const heading = panels
-          .find((panel) => panel.dataset.kwacPanel === section)
-          ?.querySelector("h3");
-        if (heading) {
-          heading.tabIndex = -1;
-          heading.focus({ preventScroll: true });
-        }
-      }
+    const activate = (key) => {
+      if (!keys.has(key)) key = "profile";
+      root.dataset.section = key;
+      panels.forEach((p) => p.hidden = p.dataset.kwacPanel !== key);
+      nav.forEach((a) => a.toggleAttribute("aria-current", a.dataset.kwacNav === key));
     };
-    nav.forEach((link) =>
-      link.addEventListener("click", (event) => {
-        if (
-          event.ctrlKey ||
-          event.metaKey ||
-          event.shiftKey ||
-          event.altKey ||
-          event.button !== 0
-        )
-          return;
-        event.preventDefault();
-        const section = link.dataset.kwacNav;
-        if (root.dataset.section !== section) {
-          try {
-            history.pushState({}, "", link.href);
-          } catch {
-            /* Local file previews may block history. */
-          }
-          activate(section, true);
-        }
-      }),
-    );
-    window.addEventListener("popstate", () => {
-      activate(new URL(location.href).searchParams.get("section") || "profile");
-    });
+    nav.forEach((a) => a.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault(); history.pushState({}, "", a.href); activate(a.dataset.kwacNav);
+    }));
+    window.addEventListener("popstate", () => activate(new URL(location.href).searchParams.get("section") || "profile"));
     activate(root.dataset.section || "profile");
 
-    // Drafts remain in page memory only. No network calls, storage or real profile updates.
-    const defaults = new Map();
-    for (const field of root.querySelectorAll("[data-kwac-field]")) {
-      defaults.set(
-        field,
-        field.type === "checkbox" ? field.checked : field.value,
-      );
-      field.addEventListener("input", () =>
-        status(field.closest("[data-kwac-panel]"), ""),
-      );
-    }
-    for (const button of root.querySelectorAll("[data-kwac-preview]")) {
-      button.addEventListener("click", () => {
-        const panel = button.closest("[data-kwac-panel]");
-        const fields = [...panel.querySelectorAll("[data-kwac-field]")];
-        if (!fields.every((field) => field.reportValidity())) return;
-        status(
-          panel,
-          "Preview updated. These changes are temporary and have not been saved to your account.",
-        );
-      });
-    }
-    for (const button of root.querySelectorAll("[data-kwac-reset]")) {
-      button.addEventListener("click", () => {
-        const panel = button.closest("[data-kwac-panel]");
-        panel.querySelectorAll("[data-kwac-field]").forEach((field) => {
-          if (field.type === "checkbox") field.checked = defaults.get(field);
-          else field.value = defaults.get(field);
-        });
-        if (panel.dataset.kwacPanel === "profile") clearPhoto();
-        status(panel, "Preview reset.");
-      });
-    }
+    const profileForm = root.querySelector("[data-kwac-profile-form]");
+    const sidebarInitial = root.querySelector("[data-kwac-sidebar-initial]");
+    profileForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!profileForm.reportValidity()) return;
+      try {
+        const response = await fetch(root.dataset.saveProfileUrl, { method: "POST", body: new FormData(profileForm) });
+        if (!response.ok) throw new Error(await response.text());
+        const profile = await response.json();
+        const shownName = profile.fullName;
+        root.querySelector("[data-kwac-sidebar-name]").textContent = shownName;
+        if (sidebarInitial) sidebarInitial.textContent = shownName.trim()[0]?.toUpperCase() || "U";
+        setStatus(profileForm, "Profile saved to your account.");
+      } catch (err) { setStatus(profileForm, err.message || "Could not save profile.", true); }
+    });
 
-    // Local image preview only; image is never transmitted or persisted.
-    const photoInput = root.querySelector("[data-kwac-photo-file]");
-    const photo = root.querySelector("[data-kwac-photo] img");
-    let photoUrl;
-    function clearPhoto() {
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
-      photoUrl = undefined;
-      if (photo) {
-        photo.removeAttribute("src");
-        photo.hidden = true;
-      }
-      if (photoInput) photoInput.value = "";
-    }
-    if (photoInput && photo) {
-      const profile = photoInput.closest("[data-kwac-panel]");
-      photoInput.addEventListener("change", () => {
-        const file = photoInput.files?.[0];
-        if (!file) return;
-        if (
-          !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-          file.size > 2 * 1024 * 1024
-        ) {
-          clearPhoto();
-          status(profile, "Choose a JPG, PNG or WebP image of 2 MB or less.");
-          return;
-        }
-        if (photoUrl) URL.revokeObjectURL(photoUrl);
-        photoUrl = URL.createObjectURL(file);
-        photo.src = photoUrl;
-        photo.hidden = false;
-        status(profile, "Image preview only — nothing has been uploaded.");
-      });
-      photo.addEventListener("error", () => {
-        if (!photoUrl) return;
-        clearPhoto();
-        status(profile, "That file could not be displayed as an image.");
-      });
-      root
-        .querySelector("[data-kwac-photo-remove]")
-        ?.addEventListener("click", () => {
-          clearPhoto();
-          status(profile, "Image preview removed.");
-        });
-      window.addEventListener("pagehide", clearPhoto);
-    }
+    const postForm = async (form, url, success) => {
+      if (!form.reportValidity()) return;
+      try {
+        const response = await fetch(url, { method: "POST", body: new FormData(form) });
+        const body = await response.text();
+        if (!response.ok) throw new Error(body || "Request failed.");
+        const result = body ? JSON.parse(body) : {};
+        if (result.redirectUrl) { location.assign(result.redirectUrl); return; }
+        form.reset(); setStatus(form, result.message || success);
+      } catch (err) { setStatus(form, err.message || "Request failed.", true); }
+    };
+    root.querySelector("[data-kwac-password-form]")?.addEventListener("submit", (e) => {
+      e.preventDefault(); postForm(e.currentTarget, root.dataset.passwordUrl, "Password changed successfully.");
+    });
+    root.querySelector("[data-kwac-delete-form]")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (confirm("Delete your account and its linked meter data? This cannot be undone.")) postForm(e.currentTarget, root.dataset.deleteUrl, "Account deleted.");
+    });
 
-    // Use KiloWatch's existing theme selector instead of creating a second storage key.
     const select = document.getElementById("themeSelect");
     const themeButtons = [...root.querySelectorAll("[data-kwac-theme]")];
-    function syncTheme() {
-      const chosen = document.documentElement.dataset.theme || "system";
-      themeButtons.forEach((button) =>
-        button.setAttribute(
-          "aria-pressed",
-          String(button.dataset.kwacTheme === chosen),
-        ),
-      );
-    }
-    themeButtons.forEach((button) =>
-      button.addEventListener("click", () => {
-        const theme = button.dataset.kwacTheme;
-        if (!select || !["light", "dark", "system"].includes(theme)) return;
-        select.value = theme;
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-        syncTheme();
-        status(
-          button.closest("[data-kwac-panel]"),
-          "Appearance updated for this browser.",
-        );
-      }),
-    );
+    const syncTheme = () => themeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kwacTheme === (document.documentElement.dataset.theme || "system"))));
+    themeButtons.forEach((button) => button.addEventListener("click", () => {
+      if (!select) return;
+      select.value = button.dataset.kwacTheme; select.dispatchEvent(new Event("change", { bubbles: true })); syncTheme();
+    }));
     select?.addEventListener("change", syncTheme);
-    new MutationObserver(syncTheme).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
+    new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     syncTheme();
   };
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", init);
-  else init();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

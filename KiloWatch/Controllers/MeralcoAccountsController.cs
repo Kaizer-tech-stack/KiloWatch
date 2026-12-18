@@ -12,6 +12,8 @@ namespace KiloWatch.Controllers
     [Authorize]
     public class MeralcoAccountsController : Controller
     {
+        private const int MinimumSampleRateCentavos = 1000;
+        private const int MaximumSampleRateCentavos = 2000;
         private readonly ApplicationDbContext _context;
         private readonly IMeterFeed _meterFeed;
         private readonly ILogger<MeralcoAccountsController> _logger;
@@ -79,7 +81,11 @@ namespace KiloWatch.Controllers
                     : label.Trim(),
                 ServiceArea = "Metro Manila",
                 RegisteredName = accountName.Trim(),
-                RatePerKwh = 20.55m
+                // Choose once when the sample account is created. The saved rate is then
+                // used consistently by readings, reports, dashboard estimates, and bills.
+                RatePerKwh = Random.Shared.Next(
+                    MinimumSampleRateCentavos,
+                    MaximumSampleRateCentavos + 1) / 100m
             };
 
             await _context.MeralcoAccounts.AddAsync(newAccount);
