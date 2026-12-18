@@ -25,6 +25,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 
 builder.Services.AddScoped<IDailyReportService, DailyReportService>();
+builder.Services.AddScoped<IConsumptionExportService, ConsumptionExportService>();
 builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<IBillingSummaryService, BillingSummaryService>();
 builder.Services.AddScoped<IMonthComparisonService, MonthComparisonService>();

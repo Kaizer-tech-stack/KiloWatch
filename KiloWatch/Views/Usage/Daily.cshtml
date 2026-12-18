@@ -76,7 +76,12 @@
     .usage-report-tabs a[aria-current="page"] { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-dark); }
     .usage-report-tabs .usage-appliance-link { margin-left: auto; }
     .usage-history-link { color: var(--color-primary-dark); font-weight: 700; }
+    .usage-export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 20px; }
+    .usage-export-actions form { display: flex; align-items: center; gap: 8px; margin: 0; }
+    .usage-export-button { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 9px; background: var(--color-surface); color: var(--color-text-primary); font: inherit; font-size: .85rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .usage-export-button:hover { border-color: var(--color-primary); color: var(--color-primary-dark); text-decoration: none; }
     @@media (max-width: 650px) { .usage-report-tabs .usage-appliance-link { margin-left: 0; } }
+    @@media (max-width: 520px) { .usage-export-actions form { flex-wrap: wrap; } }
 </style>
 
 @{
@@ -86,6 +91,11 @@
     var liveUrl = Model.AccountId.HasValue && isNewestMonth
         ? Url.Action("Daily", "Usage", new { accountId = Model.AccountId, view = Model.SelectedView })
         : null;
+    var reportYears = Model.AvailableMonths
+        .Select(option => option.Value.Substring(0, 4))
+        .Distinct()
+        .OrderByDescending(value => value)
+        .ToList();
 }
 
 <section class="dashboard" data-report-live data-live-url="@liveUrl" data-live-month="@Model.SelectedMonth">
@@ -119,6 +129,29 @@
             <a asp-controller="Usage" asp-action="Daily" asp-route-accountId="@Model.AccountId" asp-route-month="@Model.SelectedMonth" asp-route-view="monthly" aria-current="@(Model.SelectedView == "monthly" ? "page" : null)">Monthly</a>
             <a asp-controller="Usage" asp-action="Index" asp-route-accountId="@Model.AccountId" class="usage-appliance-link">Appliance estimates →</a>
         </nav>
+
+        @if (Model.AccountId.HasValue && Model.AvailableMonths.Count > 0)
+        {
+            <div class="usage-export-actions" aria-label="Print or save a consumption report">
+                <a class="usage-export-button" target="_blank" rel="noopener"
+                   asp-controller="Usage" asp-action="Export" asp-route-accountId="@Model.AccountId"
+                   asp-route-scope="monthly" asp-route-month="@Model.SelectedMonth">
+                    Print monthly report
+                </a>
+                <form method="get" target="_blank" asp-controller="Usage" asp-action="Export">
+                    <input type="hidden" name="accountId" value="@Model.AccountId" />
+                    <input type="hidden" name="scope" value="yearly" />
+                    <label class="visually-hidden" for="consumptionReportYear">Report year</label>
+                    <select id="consumptionReportYear" name="year" aria-label="Report year">
+                        @foreach (var reportYear in reportYears)
+                        {
+                            <option value="@reportYear" selected="@(reportYear == Model.SelectedMonth.Substring(0, 4))">@reportYear</option>
+                        }
+                    </select>
+                    <button class="usage-export-button" type="submit">Print yearly report</button>
+                </form>
+            </div>
+        }
 
         @if (!Model.AccountId.HasValue)
         {

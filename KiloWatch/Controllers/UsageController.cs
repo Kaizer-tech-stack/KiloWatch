@@ -11,11 +11,14 @@ public class UsageController : Controller
 {
     private readonly IDailyReportService _dailyReport;
     private readonly IBillingSummaryService _billing;
+    private readonly IConsumptionExportService _consumptionExport;
 
-    public UsageController(IDailyReportService dailyReport, IBillingSummaryService billing)
+    public UsageController(IDailyReportService dailyReport, IBillingSummaryService billing,
+        IConsumptionExportService consumptionExport)
     {
         _dailyReport = dailyReport;
         _billing = billing;
+        _consumptionExport = consumptionExport;
     }
 
     // Kaizer's existing page (appliance breakdown)
@@ -42,5 +45,24 @@ public class UsageController : Controller
         }
 
         return View(model);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Export(int? accountId, string? scope, string? month, int? year)
+    {
+        var normalizedScope = scope?.Trim().ToLowerInvariant();
+        if (normalizedScope is not ("monthly" or "yearly")) return BadRequest();
+
+        if (normalizedScope == "monthly" && !PeriodHelper.TryParse(month, out _, out _))
+            return BadRequest("Choose a valid billing month.");
+
+        if (normalizedScope == "yearly" && (!year.HasValue || year.Value < 2000 || year.Value > 2100))
+            return BadRequest("Choose a valid report year.");
+
+        var report = await _consumptionExport.GetAsync(
+            User.GetUserId(), accountId, normalizedScope, month, year);
+        if (report == null) return NotFound();
+
+        return View("Export", report);
     }
 }

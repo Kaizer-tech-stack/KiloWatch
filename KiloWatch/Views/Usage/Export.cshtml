@@ -1,0 +1,126 @@
+@model KiloWatch.Models.ViewModels.ConsumptionPrintViewModel
+@{
+    Layout = null;
+    var scopeLabel = Model.Scope == "monthly" ? "Monthly report" : "Yearly report";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@scopeLabel · @Model.PeriodLabel · KiloWatch</title>
+    <style>
+        :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #172438; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 28px; background: #eef2f7; }
+        .paper { max-width: 920px; margin: 0 auto; padding: 44px 52px; background: #fff; box-shadow: 0 8px 32px rgba(23,36,56,.12); }
+        .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 920px; margin: 0 auto 16px; }
+        .actions a, .actions button { padding: 10px 15px; border: 1px solid #d6deea; border-radius: 8px; background: #fff; color: #172438; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .actions button { border-color: #e47716; background: #f28c28; color: #fff; }
+        .brand { color: #172438; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .brand span { color: #e47716; }
+        h1 { margin: 24px 0 6px; font-size: 30px; }
+        .subtitle { margin: 0; color: #58677a; }
+        .meta { display: flex; justify-content: space-between; gap: 24px; margin: 28px 0 22px; padding: 16px; border: 1px solid #dfe5ec; border-radius: 9px; }
+        .meta span, .summary span { display: block; margin-bottom: 6px; color: #58677a; font-size: 12px; }
+        .meta strong, .summary strong { font-size: 15px; }
+        .summary { display: flex; gap: 30px; margin: 0 0 28px; }
+        .summary > div { flex: 1; padding: 15px; border-radius: 9px; background: #f4f6f9; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 11px 10px; border-bottom: 1px solid #dfe5ec; text-align: right; }
+        th { color: #58677a; font-size: 12px; font-weight: 700; }
+        th:first-child, td:first-child { text-align: left; }
+        tfoot td { border-top: 2px solid #aeb9c8; font-weight: 800; }
+        .empty { padding: 24px; border: 1px solid #dfe5ec; border-radius: 9px; color: #58677a; text-align: center; }
+        .note { margin-top: 26px; padding-top: 14px; border-top: 1px solid #dfe5ec; color: #58677a; font-size: 11px; line-height: 1.5; }
+        @@page { size: A4 portrait; margin: 14mm; }
+        @@media print {
+            body { padding: 0; background: #fff; }
+            .paper { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+            .actions { display: none !important; }
+            .summary > div { background: #f4f6f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            thead { display: table-header-group; }
+            tr { break-inside: avoid; }
+        }
+        @@media (max-width: 620px) {
+            body { padding: 12px; }
+            .paper { padding: 24px 18px; }
+            .meta { flex-direction: column; gap: 14px; }
+            .summary { flex-direction: column; gap: 10px; }
+            th, td { padding: 9px 5px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="actions" aria-label="Print report actions">
+        <a asp-controller="Usage" asp-action="Daily" asp-route-accountId="@Model.AccountId"
+           asp-route-view="@(Model.Scope == "monthly" ? "monthly" : "daily")">Back to Consumption Report</a>
+        <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+
+    <main class="paper">
+        <div class="brand">Kilo<span>Watch</span></div>
+        <h1>Consumption Report</h1>
+        <p class="subtitle">@scopeLabel · @Model.PeriodLabel</p>
+
+        <section class="meta" aria-label="Report details">
+            <div><span>Electricity account</span><strong>@Model.AccountLabel</strong></div>
+            <div><span>Report period</span><strong>@Model.PeriodLabel</strong></div>
+            <div><span>Rate used</span><strong>₱@Model.RatePerKwh.ToString("N2") / kWh</strong></div>
+        </section>
+
+        @if (!Model.HasData)
+        {
+            <p class="empty">No meter readings were recorded for this period.</p>
+        }
+        else
+        {
+            <section class="summary" aria-label="Consumption totals">
+                <div><span>Total consumption</span><strong>@Model.TotalKwh.ToString("N2") kWh</strong></div>
+                <div><span>Estimated cost</span><strong>₱@Model.TotalCost.ToString("N2")</strong></div>
+            </section>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>@Model.UsageUnitLabel</th>
+                        <th>Consumption</th>
+                        @if (Model.Scope == "monthly")
+                        {
+                            <th>Cumulative meter reading</th>
+                        }
+                        <th>Estimated cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            <td>@row.PeriodLabel</td>
+                            <td>@row.Kwh.ToString("N2") kWh</td>
+                            @if (Model.Scope == "monthly")
+                            {
+                                <td>@(row.CumulativeKwh.HasValue ? $"{row.CumulativeKwh.Value:N2} kWh" : "—")</td>
+                            }
+                            <td>₱@row.Cost.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Total</td>
+                        <td>@Model.TotalKwh.ToString("N2") kWh</td>
+                        @if (Model.Scope == "monthly")
+                        {
+                            <td></td>
+                        }
+                        <td>₱@Model.TotalCost.ToString("N2")</td>
+                    </tr>
+                </tfoot>
+            </table>
+        }
+
+        <p class="note">This report is based on KiloWatch simulated meter readings. Estimated costs use the account rate shown above and may differ from an actual utility bill.</p>
+    </main>
+</body>
+</html>
