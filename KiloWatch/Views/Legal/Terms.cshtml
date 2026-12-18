@@ -1,0 +1,52 @@
+@{
+    Layout = "_LegalLayout";
+    ViewData["Title"] = "Terms and Conditions";
+}
+<header class="kw-legal-hero">
+    <span class="kw-legal-eyebrow">KiloWatch / Legal</span>
+    <h1>Terms and Conditions</h1>
+    <p>How to use KiloWatch responsibly, what its energy tools are designed to do, and the limits of the demonstration service.</p>
+    <div class="kw-legal-version">Draft for project testing <span aria-hidden="true">·</span> December 18, 2026</div>
+</header>
+<div class="kw-legal-draft"><strong>Development draft</strong><p>These terms describe the recovery frontend demonstration. They require review and approval by the project owner before use as binding production terms.</p></div>
+<div class="kw-legal-grid">
+    <aside class="kw-legal-contents">
+        <nav aria-label="On this page">
+            <h2>On this page</h2>
+            <a href="#about">About the service</a><a href="#account">Account responsibilities</a>
+            <a href="#energy">Energy data and estimates</a><a href="#responsible">Responsible use</a>
+            <a href="#reports">Reports and attachments</a><a href="#availability">Service availability</a>
+            <a href="#changes">Updates and questions</a>
+        </nav>
+        <a class="kw-legal-related" asp-controller="Legal" asp-action="Privacy">Read the Privacy Policy <span aria-hidden="true">↗</span></a>
+    </aside>
+    <article class="kw-legal-article">
+        <section id="about"><h2>About the service</h2>
+            <p>KiloWatch is a household energy management project designed to help users understand electricity consumption, estimate bills, review appliance usage, explore solar and net metering, and document energy concerns.</p>
+            <p>The recovery frontend is a demonstration. It is not an electricity distributor, payment service, or substitute for the official services of a utility provider.</p>
+        </section>
+        <section id="account"><h2>Account responsibilities</h2>
+            <p>Use your own account when an authenticated service is available. Keep your sign-in information confidential and avoid accessing another person's account or household information without authorization.</p>
+            <p>While testing this demonstration, use fictional registration and meter details. Do not submit real account numbers, passwords, or other sensitive personal information.</p>
+        </section>
+        <section id="energy"><h2>Energy data and estimates</h2>
+            <p>The demonstration displays sample readings and estimates. Electricity costs, solar credits, appliance usage, and budget projections may depend on settings and assumptions. They are not official bills or verified meter readings.</p>
+            <p>For actual charges, service status, or meter concerns, consult your electricity provider using its official channels.</p>
+        </section>
+        <section id="responsible"><h2>Responsible use</h2>
+            <p>Use the application for its intended energy monitoring and educational purposes. Do not try to bypass access controls, intentionally disrupt the service, submit misleading reports, or upload content that you do not have permission to share.</p>
+        </section>
+        <section id="reports"><h2>Reports and attachments</h2>
+            <p>The Report Anomaly demonstration lets you document what you observed locally. Reports in this branch are not sent to your electricity provider. Do not include personal identifiers or unrelated people in sample images.</p>
+            <p>If there is an electrical hazard, stay away from it and contact the appropriate electricity provider or emergency service directly.</p>
+        </section>
+        <section id="availability"><h2>Service availability</h2>
+            <p>Features may change, be temporarily unavailable, or remain incomplete while KiloWatch is under development. A working frontend does not mean every feature has been connected to a production backend.</p>
+        </section>
+        <section id="changes"><h2>Updates and questions</h2>
+            <p>The project owner should review these terms whenever features or operating practices change. For the demonstration, raise questions with the KiloWatch project team through your existing project communication channel.</p>
+            <p>See the <a asp-controller="Legal" asp-action="Privacy">Privacy Policy</a> for the current draft explanation of information handling.</p>
+        </section>
+        <div class="kw-legal-end"><a class="kw-legal-primary" asp-controller="Account" asp-action="Register">Back to sign up <span aria-hidden="true">→</span></a><p>If you opened this page from registration, return to that browser tab to keep your entered details.</p></div>
+    </article>
+</div>

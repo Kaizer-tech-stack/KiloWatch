@@ -1,0 +1,53 @@
+@{
+    Layout = "_LegalLayout";
+    ViewData["Title"] = "Privacy Policy";
+}
+<header class="kw-legal-hero">
+    <span class="kw-legal-eyebrow">KiloWatch / Legal</span>
+    <h1>Privacy Policy</h1>
+    <p>An overview of the information the current demonstration asks for, how its browser features work, and what remains to be confirmed before launch.</p>
+    <div class="kw-legal-version">Draft for project testing <span aria-hidden="true">·</span> December 18, 2026</div>
+</header>
+<div class="kw-legal-draft"><strong>Development draft</strong><p>This notice is not a verified production privacy policy. The project owner must confirm the actual backend, data controller, recipients, retention periods, and privacy contact before collecting real information.</p></div>
+<div class="kw-legal-grid">
+    <aside class="kw-legal-contents">
+        <nav aria-label="On this page">
+            <h2>On this page</h2>
+            <a href="#information">Information requested</a><a href="#purposes">Intended uses</a>
+            <a href="#browser">Browser storage</a><a href="#sharing">Sharing and services</a>
+            <a href="#retention">Retention and security</a><a href="#rights">Privacy choices</a>
+            <a href="#contact">Questions and updates</a>
+        </nav>
+        <a class="kw-legal-related" asp-controller="Legal" asp-action="Terms">Read the Terms and Conditions <span aria-hidden="true">↗</span></a>
+    </aside>
+    <article class="kw-legal-article">
+        <section id="information"><h2>Information requested</h2>
+            <p>The registration screen asks for a name, email address, password and confirmation. The demo electricity-account manager, appliance audit, household settings and anomaly reporting tools may also ask for sample references, preferences, descriptions or images.</p>
+            <p>Do not enter actual Meralco account numbers, real credentials, private addresses, or identifying images in the recovery demonstration. Use fictional details while evaluating its features.</p>
+        </section>
+        <section id="purposes"><h2>Intended uses</h2>
+            <p>These fields are intended to support account access, household energy displays, estimates, preferences, and anomaly documentation. The recovery frontend does not establish which production database or processing arrangements will ultimately be used.</p>
+        </section>
+        <section id="browser"><h2>Browser storage</h2>
+            <p>The demonstration uses browser storage for selected interface settings such as theme and sidebar preference. Its sample meter references use session storage in this branch. Some modules may maintain local demonstration records.</p>
+            <p>Clearing site data may remove these browser-side preferences or sample records. Clearing browser data does not necessarily remove information that a deployed backend has already received.</p>
+        </section>
+        <section id="sharing"><h2>Sharing and external services</h2>
+            <p>The current demonstration does not verify sample meter references with Meralco or send local anomaly reports to a utility provider. Some existing authentication and dashboard assets are loaded from external font or icon providers.</p>
+            <p>Actual hosting providers, data recipients, external processors, and any utility integration must be documented by the team for a production release.</p>
+        </section>
+        <section id="retention"><h2>Retention and security</h2>
+            <p>Do not assume all submitted information is deleted when you close your browser. Production storage periods, server-side logs, security measures, and deletion procedures must be confirmed with the team.</p>
+            <p>The show-password control changes only the field's visual masking; it is not a password storage or security service. Keep credentials private and use the application only in a trusted environment.</p>
+        </section>
+        <section id="rights"><h2>Privacy choices</h2>
+            <p>You can choose not to enter information in this demonstration, return to the previous page, or remove its browser-side site data. Requests concerning real personal information must be handled through the verified project owner's privacy contact once that contact has been established.</p>
+            <p>For general information about personal data rights in the Philippines, see the <a href="https://privacy.gov.ph/the-right-to-be-informed/" target="_blank" rel="noopener noreferrer">National Privacy Commission's guidance</a>.</p>
+        </section>
+        <section id="contact"><h2>Questions and updates</h2>
+            <p>For testing questions, contact the project team through your existing project communication channel. A verified privacy contact and final notice must be supplied before this policy is published for real users.</p>
+            <p>Read the <a asp-controller="Legal" asp-action="Terms">Terms and Conditions</a> to understand the intended scope of the demonstration.</p>
+        </section>
+        <div class="kw-legal-end"><a class="kw-legal-primary" asp-controller="Account" asp-action="Register">Back to sign up <span aria-hidden="true">→</span></a><p>If you opened this page from registration, return to that browser tab to keep your entered details.</p></div>
+    </article>
+</div>

@@ -1,4 +1,4 @@
-﻿
+
 
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
@@ -81,6 +81,7 @@
       asp-append-version="true" />
 
     <link rel="stylesheet" href="~/css/topbar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/global-search.css" asp-append-version="true" />
 
     <link rel="stylesheet" href="~/css/notification.css" asp-append-version="true"/>
 
@@ -104,6 +105,8 @@
 <link rel="stylesheet"
       href="~/css/kilowatch-branding.css"
       asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/account-center.css" asp-append-version="true" />
 
 </head>
 
@@ -163,6 +166,10 @@
         <!-- SEARCH -->
         <button type="button"
                 class="kt-topbar-search"
+                data-kwgs-open
+                aria-haspopup="dialog"
+                aria-controls="kwgs-dialog"
+                aria-expanded="false"
                 aria-label="Search KiloWatch">
 
             <svg viewBox="0 0 24 24"
@@ -191,121 +198,7 @@
         @await Html.PartialAsync(partialViewName:"_NotificationCenter")
 
         <!-- USER PROFILE -->
-<div class="kt-profile-wrapper" id="profileWrapper">
-
-    <button type="button"
-            class="kt-profile-button"
-            id="profileToggle"
-            aria-label="User profile"
-            aria-expanded="false"
-            aria-controls="profileDropdown">
-
-        <div class="kt-avatar">
-                @(!string.IsNullOrWhiteSpace(User.Identity?.Name)
-            ? User.Identity.Name.Trim()[0].ToString().ToUpper()
-            : "U")
-
-        </div>
-
-        <div class="kt-user-info">
-
-            <strong>@(User.Identity?.Name ?? "My Account")</strong>
-            <small>Household User</small>
-
-        </div>
-
-        <span class="kt-profile-chevron">⌄</span>
-
-    </button>
-
-    <!-- PROFILE DROPDOWN -->
-    <div class="kt-profile-dropdown" id="profileDropdown">
-
-        <!-- ACCOUNT INFORMATION -->
-        <div class="kt-profile-dropdown-header">
-
-            <div class="kt-profile-dropdown-avatar">
-                    @(!string.IsNullOrWhiteSpace(User.Identity?.Name)
-                ? User.Identity.Name.Trim()[0].ToString().ToUpper()
-                : "U")
-            </div>
-
-            <div class="kt-profile-dropdown-user">
-                <strong>@(User.Identity?.Name ?? "My Account")</strong>
-                <span>Household User</span>
-
-                <span class="kt-profile-status">
-                    <span class="kt-profile-status-dot"></span>
-                    Active account
-                </span>
-
-            </div>
-
-        </div>
-
-        <!-- PROFILE OPTIONS -->
-        <div class="kt-profile-menu">
-
-            <a href="#" class="kt-profile-menu-item">
-                <span class="kt-profile-menu-icon">
-                    <i data-lucide="user-round"></i>
-                </span>
-                <span>Profile & Personal Information</span>
-            </a>
-
-            <a href="#" class="kt-profile-menu-item">
-                <span class="kt-profile-menu-icon">
-                    <i data-lucide="house"></i>
-                </span>
-                <span>Household Settings</span>
-            </a>
-
-            <a href="#" class="kt-profile-menu-item">
-                <span class="kt-profile-menu-icon">
-                    <i data-lucide="settings"></i>
-                </span>
-                <span>Account Settings</span>
-            </a>
-
-            <a href="#" class="kt-profile-menu-item">
-                <span class="kt-profile-menu-icon">
-                    <i data-lucide="shield-check"></i>
-                </span>
-                <span>Privacy & Security</span>
-            </a>
-
-        </div>
-
-        <!-- SUPPORT -->
-        <div class="kt-profile-menu kt-profile-support">
-
-            <a href="#" class="kt-profile-menu-item">
-
-                <span class="kt-profile-menu-icon">
-                    <i data-lucide="circle-help"></i>
-                </span>
-
-                <span>Help & Support</span>
-
-            </a>
-
-        </div>
-
-        <!-- SIGN OUT -->
-        <div class="kt-profile-menu kt-profile-logout">
-            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                <button type="submit" class="kt-profile-menu-item w-100 border-0 bg-transparent text-start">
-                    <span class="kt-profile-menu-icon">
-                        <i data-lucide="log-out"></i>
-                    </span>
-                    <span>Sign Out</span>
-                </button>
-            </form>
-        </div>
-
-    </div>
-
-</div>
+@await Html.PartialAsync("_AccountMenu")
 
     </div>
 
@@ -337,6 +230,9 @@
 
         <!-- KiloWatch JavaScript -->
         <script src="~/js/site.js" asp-append-version="true"></script>
+
+        @await Html.PartialAsync("_GlobalSearch")
+        <script src="~/js/global-search.js" asp-append-version="true"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
 

@@ -1,0 +1,41 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - KiloWatch</title>
+    <link rel="icon" href="~/images/branding/kilowatch-favicon.ico" type="image/x-icon" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/legal.css" asp-append-version="true" />
+</head>
+<body class="kw-legal-body">
+    <a class="kw-legal-skip" href="#legal-content">Skip to content</a>
+    <header class="kw-legal-header">
+        <div class="kw-legal-header-inner">
+            <a class="kw-legal-brand" asp-controller="Home" asp-action="Index" aria-label="KiloWatch homepage">
+                <img src="~/images/branding/kilowatch-logo.webp" asp-append-version="true" alt="" width="38" height="38" />
+                <span>Kilo<span>Watch</span></span>
+            </a>
+            <nav class="kw-legal-top-nav" aria-label="Legal documents">
+                <a asp-controller="Legal" asp-action="Terms" aria-current="@(currentPage == "Terms" ? "page" : null)">Terms</a>
+                <a asp-controller="Legal" asp-action="Privacy" aria-current="@(currentPage == "Privacy" ? "page" : null)">Privacy</a>
+            </nav>
+            <a class="kw-legal-back" asp-controller="Account" asp-action="Register"><span aria-hidden="true">←</span> Sign up</a>
+        </div>
+    </header>
+    <main id="legal-content" class="kw-legal-main">
+        @RenderBody()
+    </main>
+    <footer class="kw-legal-footer">
+        <div><strong>Kilo<span>Watch</span></strong><p>Smarter Energy. Better Living.</p></div>
+        <nav aria-label="Account navigation">
+            <a asp-controller="Account" asp-action="Login">Sign in</a>
+            <a asp-controller="Account" asp-action="Register">Create an account</a>
+            <a asp-controller="Home" asp-action="Index">Homepage</a>
+        </nav>
+        <small>© 2026 KiloWatch.</small>
+    </footer>
+</body>
+</html>
