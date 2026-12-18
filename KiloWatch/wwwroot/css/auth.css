@@ -1,5 +1,5 @@
 /* 
-   KILOWATCH — AUTHENTICATION
+   KILOWATCH  AUTHENTICATION
 */
 
 .auth-layout {
@@ -246,31 +246,40 @@
    PASSWORD VISIBILITY CONTROL
  */
 
+/* Progressive enhancement: injected only when the visibility script runs. */
 .auth-password-wrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
-.auth-password-wrapper input {
-  padding-right: 48px;
+.auth-password-wrapper > input {
+  padding-right: 56px;
 }
 
 .auth-password-toggle {
   position: absolute;
   top: 50%;
-  right: 13px;
+  right: 4px;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--color-slate);
-  font-size: 15px;
   cursor: pointer;
   transform: translateY(-50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.auth-password-toggle svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
 }
 
 .auth-password-toggle:hover {
@@ -280,7 +289,12 @@
 
 .auth-password-toggle:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+
+/* Avoid duplicate browser-native reveal controls on supporting browsers. */
+.auth-password-wrapper > input::-ms-reveal {
+  display: none;
 }
 
 /* PASSWORD HELPER TEXT */

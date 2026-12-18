@@ -451,7 +451,7 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
   profileMenuItems.forEach(function (item) {
-    item.addEventListener("click", function () {
+    item.addEventListener("click", function (event) {
       // Close menu after clicking
       closeProfile();
 

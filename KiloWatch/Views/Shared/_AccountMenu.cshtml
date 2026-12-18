@@ -1,0 +1,66 @@
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var displayName = signedIn && !string.IsNullOrWhiteSpace(User.Identity?.Name)
+        ? User.Identity!.Name! : "My Account";
+    var initial = signedIn ? displayName.Trim()[0].ToString().ToUpperInvariant() : "U";
+    var entries = new (string Section, string Icon, string Title, string Description)[]
+    {
+        ("profile", "user-round", "My Profile", "Personal information"),
+        ("household", "house", "Household Settings", "Home and energy preferences"),
+        ("electricity", "zap", "Electricity Accounts", "Manage meter references"),
+        ("settings", "settings", "Account Settings", "Appearance and preferences"),
+        ("security", "shield-check", "Privacy & Security", "Protect your account"),
+        ("notifications", "bell", "Notifications", "Energy alert preferences"),
+        ("support", "circle-help", "Help & Support", "Find answers")
+    };
+}
+<div class="kt-profile-wrapper" id="profileWrapper">
+    <button type="button" class="kt-profile-button" id="profileToggle" aria-label="My account"
+            aria-expanded="false" aria-controls="profileDropdown">
+        <span class="kt-avatar">@initial</span>
+        <span class="kt-user-info">
+            <strong>@displayName</strong>
+            <small>@(signedIn ? "Household user" : "Guest workspace")</small>
+        </span>
+        <span class="kt-profile-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="kt-profile-dropdown kwac-dropdown" id="profileDropdown">
+        <div class="kt-profile-dropdown-header">
+            <span class="kt-profile-dropdown-avatar">@initial</span>
+            <div class="kt-profile-dropdown-user">
+                <strong>@displayName</strong>
+                <span>@(signedIn ? "Signed in" : "Guest workspace")</span>
+                <a asp-controller="AccountCenter" asp-action="Index" class="kwac-menu-overview">Account Center <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="kt-profile-menu">
+            @foreach (var entry in entries)
+            {
+                <a asp-controller="AccountCenter" asp-action="Index" asp-route-section="@entry.Section"
+                   class="kt-profile-menu-item">
+                    <span class="kt-profile-menu-icon" aria-hidden="true"><i data-lucide="@entry.Icon"></i></span>
+                    <span class="kwac-menu-copy"><strong>@entry.Title</strong><small>@entry.Description</small></span>
+                    <span class="kwac-menu-arrow" aria-hidden="true">›</span>
+                </a>
+            }
+        </div>
+        <div class="kt-profile-menu kt-profile-logout">
+            @if (signedIn)
+            {
+                <form asp-controller="AccountCenter" asp-action="Logout" method="post" class="kwac-logout-form">
+                    <button type="submit" class="kt-profile-menu-item">
+                        <span class="kt-profile-menu-icon" aria-hidden="true"><i data-lucide="log-out"></i></span>
+                        <span>Sign Out</span>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="kt-profile-menu-item kwac-sign-in">
+                    <span class="kt-profile-menu-icon" aria-hidden="true"><i data-lucide="log-in"></i></span>
+                    <span>Sign In</span>
+                </a>
+            }
+        </div>
+    </div>
+</div>
