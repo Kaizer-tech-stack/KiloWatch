@@ -426,13 +426,14 @@
 }
 
 .solar-flow-icon {
-  display: grid;
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-  place-items: center;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
   border-radius: 9px;
-  font-size: 21px;
+  line-height: 1;
 }
 
 .flow-sun {
@@ -445,9 +446,13 @@
   color: #4678ce;
 }
 
-.solar-flow-node strong,
-.solar-flow-node span {
+.solar-flow-node > div {
+  min-width: 0;
+}
+.solar-flow-node > div > strong,
+.solar-flow-node > div > span {
   display: block;
+  overflow-wrap: anywhere;
 }
 
 .solar-flow-node strong {
@@ -485,7 +490,7 @@
 
 .solar-flow-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1787,5 +1792,499 @@
 
   .solar-performance-card {
     padding: 18px;
+  }
+}
+
+/* ENERGY FLOW â€” icon alignment and isolated interactive prototype */
+.solar-flow-panel {
+  min-width: 0;
+}
+.solar-flow-panel .kw-flow-svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  max-width: 100%;
+}
+.solar-flow-panel .kw-flow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.solar-flow-panel .kw-flow-arrow .kw-flow-svg {
+  width: 20px;
+  height: 20px;
+}
+.solar-flow-panel .flow-import-icon {
+  color: var(--kw-module-blue, #4678ce);
+}
+.solar-flow-panel .flow-export-icon {
+  color: var(--kw-module-purple, #8064d6);
+}
+
+.kw-solar-sim {
+  --kw-sim-green: var(--kw-module-green, var(--color-success, #16845b));
+  --kw-sim-blue: var(--kw-module-blue, #4678ce);
+  --kw-sim-purple: var(--kw-module-purple, #8064d6);
+  --kw-sim-text: var(--color-text-primary, var(--color-navy));
+  --kw-sim-muted: var(--color-text-secondary, var(--color-slate));
+  /* Modal top layer: opening never changes the dashboard's grid dimensions. */
+  position: fixed;
+  inset: 0;
+  width: min(760px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface, #fff);
+  color: var(--kw-sim-text);
+  box-shadow: var(--shadow-modal, 0 24px 80px rgba(0, 0, 0, 0.28));
+  overflow: hidden;
+}
+.kw-solar-sim:not([open]) {
+  display: none;
+}
+.kw-solar-sim[open] {
+  display: flex;
+  flex-direction: column;
+}
+.kw-solar-sim::backdrop {
+  background: rgba(8, 15, 28, 0.62);
+}
+.kw-solar-sim-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-primary, var(--color-navy));
+  background: var(--color-surface-soft, #f8fafc);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.kw-solar-sim-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.kw-solar-sim-toggle:hover {
+  background: var(--color-surface-hover);
+}
+.kw-solar-sim-toggle-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+}
+.kw-solar-sim-toggle-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.kw-solar-sim-toggle-copy strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.kw-solar-sim-toggle-copy small {
+  color: var(--kw-sim-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.kw-solar-sim-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  color: var(--color-text-secondary, var(--color-slate));
+}
+.kw-solar-sim-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+.kw-solar-sim-heading {
+  flex: 1;
+  min-width: 0;
+}
+.kw-solar-sim-heading h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--kw-sim-text);
+}
+.kw-solar-sim-heading > span {
+  display: block;
+  color: var(--kw-sim-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.kw-solar-sim-close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--kw-sim-muted);
+  background: var(--color-surface-soft);
+  cursor: pointer;
+}
+.kw-solar-sim-close:hover {
+  color: var(--kw-sim-text);
+  border-color: var(--color-primary);
+}
+.kw-solar-sim-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+  background: var(--color-surface-soft, #f8fafc);
+}
+.kw-solar-sim-label {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 8px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.kw-solar-sim-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.kw-solar-sim-inputs,
+.kw-solar-sim-results {
+  min-width: 0;
+}
+.kw-solar-sim-workspace h4 {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--kw-sim-text);
+  margin: 0 0 10px;
+}
+.kw-solar-sim-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.kw-solar-sim-done {
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #172438;
+  padding: 9px 20px;
+  min-height: 38px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.kw-solar-sim-done:hover {
+  background: var(--color-primary-hover);
+}
+
+.kw-solar-sim-note {
+  margin: 8px 0 12px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--kw-sim-muted);
+}
+.kw-solar-sim-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.kw-solar-sim-presets button,
+.kw-solar-sim-reset {
+  border: 1px solid var(--color-border-strong, var(--color-border));
+  border-radius: 7px;
+  color: var(--kw-sim-text);
+  background: var(--color-surface);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 34px;
+}
+.kw-solar-sim-presets button[aria-pressed="true"] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--kw-module-accent, var(--color-primary-dark));
+}
+.kw-solar-sim-presets button:hover,
+.kw-solar-sim-reset:hover {
+  border-color: var(--color-primary);
+}
+.kw-solar-sim-toggle:focus-visible,
+.kw-solar-sim button:focus-visible,
+.kw-solar-sim input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.kw-solar-sim-controls {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+.kw-solar-sim-control {
+  min-width: 0;
+  padding: 11px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+}
+.kw-solar-sim-control label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 4px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.kw-solar-sim-control label > span {
+  flex: 1;
+  min-width: 70px;
+}
+.kw-solar-sim-control label .kw-flow-svg {
+  width: 17px;
+  height: 17px;
+  flex-basis: 17px;
+  color: var(--kw-sim-green);
+}
+.kw-solar-demand label .kw-flow-svg {
+  color: var(--kw-sim-blue);
+}
+.kw-solar-sim-control output {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.kw-solar-sim-control input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--kw-sim-green);
+  cursor: pointer;
+}
+.kw-solar-demand input[type="range"] {
+  accent-color: var(--kw-sim-blue);
+}
+.kw-solar-sim-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--kw-sim-muted);
+  font-size: 9px;
+}
+.kw-solar-sim-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 7px;
+}
+.kw-solar-sim-route {
+  --kw-route: var(--kw-sim-green);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  padding: 10px;
+  min-width: 0;
+}
+.kw-solar-sim-route[data-active="true"] {
+  border-color: var(--kw-route);
+}
+.kw-solar-sim-route-import {
+  --kw-route: var(--kw-sim-blue);
+}
+.kw-solar-sim-route-export {
+  --kw-route: var(--kw-sim-purple);
+}
+.kw-solar-sim-route-icon {
+  display: grid;
+  place-items: center;
+  color: var(--kw-route);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--color-surface-soft);
+}
+.kw-solar-sim-route-icon .kw-flow-svg {
+  width: 18px;
+  height: 18px;
+}
+.kw-solar-sim-route-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.kw-solar-sim-route-copy strong {
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.kw-solar-sim-route-copy small {
+  font-size: 9px;
+  color: var(--kw-sim-muted);
+}
+.kw-solar-sim-route > strong {
+  color: var(--kw-route);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kw-solar-sim-routes .kw-solar-sim-route {
+  grid-template-columns: 28px minmax(0, 1fr);
+}
+.kw-solar-sim-routes .kw-solar-sim-route > strong {
+  grid-column: 2;
+}
+.kw-solar-sim-coverage {
+  margin-top: 13px;
+  padding: 10px 0 2px;
+}
+.kw-solar-sim-coverage > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.kw-solar-sim-bar {
+  height: 8px;
+  border-radius: 5px;
+  background: var(--kw-sim-blue);
+  overflow: hidden;
+  margin: 8px 0;
+}
+.kw-solar-sim-bar[data-empty="true"] {
+  background: var(--color-border);
+}
+.kw-solar-sim-bar > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--kw-sim-green);
+  border-radius: 5px;
+  transition: width 0.22s ease;
+}
+.kw-solar-sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  font-size: 10px;
+  color: var(--kw-sim-muted);
+}
+.kw-solar-sim-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.kw-solar-sim-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--kw-sim-green);
+}
+.kw-solar-sim-legend span + span i {
+  background: var(--kw-sim-blue);
+}
+.kw-solar-sim-insight {
+  margin: 12px 0;
+  border-left: 3px solid var(--kw-sim-green);
+  padding: 9px 10px;
+  background: var(--color-surface);
+  color: var(--kw-sim-muted);
+  border-radius: 0 7px 7px 0;
+  line-height: 1.55;
+  font-size: 11px;
+}
+.kw-solar-sim-reset {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  .kw-solar-sim {
+    width: calc(100% - 20px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 12px;
+  }
+  .kw-solar-sim-header {
+    padding: 12px;
+    gap: 8px;
+  }
+  .kw-solar-sim-heading h3 {
+    font-size: 15px;
+  }
+  .kw-solar-sim-body {
+    padding: 12px;
+  }
+  .kw-solar-sim-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .kw-solar-sim-footer {
+    padding: 10px 12px;
+  }
+  .kw-solar-sim-footer button {
+    flex: 1;
+  }
+}
+@media (max-width: 400px) {
+  .kw-solar-sim-body {
+    padding: 10px;
+  }
+  .kw-solar-sim-routes {
+    grid-template-columns: 1fr;
+  }
+  .kw-solar-sim-routes .kw-solar-sim-route {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+  .kw-solar-sim-routes .kw-solar-sim-route > strong {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-solar-sim-bar > span {
+    transition: none;
   }
 }

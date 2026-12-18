@@ -210,7 +210,7 @@
             <div class="solar-flow-diagram">
 
                 <div class="solar-flow-node">
-                    <span class="solar-flow-icon flow-sun">☀</span>
+                    <span class="solar-flow-icon flow-sun"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><path d="M12 1v1m-5.5.5.7.7m9.6 0 .7-.7M5 5H3m18 0h-2M5 11h14l3 9H2l3-9Zm4 0-1 9m7-9 1 9M3.5 15.5h17"/></svg></span>
                     <div>
                         <strong>Solar Panels</strong>
                         <span>18.5 kWh generated</span>
@@ -218,12 +218,12 @@
                 </div>
 
                 <div class="solar-flow-connector">
-                    <span>↓</span>
+                    <span class="kw-flow-arrow"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span>
                     <small>Solar energy</small>
                 </div>
 
                 <div class="solar-flow-node flow-household">
-                    <span class="solar-flow-icon flow-home">⌂</span>
+                    <span class="solar-flow-icon flow-home"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Zm6 11v-7h6v7"/></svg></span>
                     <div>
                         <strong>Household</strong>
                         <span>14.2 kWh consumed</span>
@@ -235,13 +235,13 @@
                 <div class="solar-flow-grid">
 
                     <div class="solar-flow-mini">
-                        <span class="flow-import-icon">↓</span>
+                        <span class="flow-import-icon kw-flow-arrow"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span>
                         <strong>5.0 kWh</strong>
                         <small>Grid Import</small>
                     </div>
 
                     <div class="solar-flow-mini">
-                        <span class="flow-export-icon">↑</span>
+                        <span class="flow-export-icon kw-flow-arrow"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span>
                         <strong>9.3 kWh</strong>
                         <small>Grid Export</small>
                     </div>
@@ -258,6 +258,101 @@
                     the grid. Excess eligible energy may be exported.
                 </p>
             </div>
+
+            <!-- Local what-if model. Never reads or modifies telemetry or reports. -->
+            <button type="button" class="kw-solar-sim-toggle" data-kw-solar-open
+                    aria-haspopup="dialog" aria-controls="kwSolarSimulator" aria-expanded="false">
+                    <span class="kw-solar-sim-toggle-icon"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>
+                    <span class="kw-solar-sim-toggle-copy">
+                        <strong>Try the Energy Flow Simulator</strong>
+                        <small>Explore a fictional solar scenario</small>
+                    </span>
+                    <span class="kw-solar-sim-chevron"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </button>
+            <noscript><p class="kw-solar-sim-note">Enable JavaScript to open the simulator.</p></noscript>
+
+            <dialog id="kwSolarSimulator" class="kw-solar-sim" data-kw-solar-simulator
+                    aria-labelledby="kwSolarSimTitle" aria-describedby="kwSolarSimDescription">
+                <header class="kw-solar-sim-header">
+                    <span class="kw-solar-sim-toggle-icon" aria-hidden="true"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>
+                    <div class="kw-solar-sim-heading">
+                        <h3 id="kwSolarSimTitle">Energy Flow Simulator</h3>
+                        <span>Explore a fictional solar scenario</span>
+                    </div>
+                    <button type="button" class="kw-solar-sim-close" data-kw-solar-close aria-label="Close Energy Flow Simulator" autofocus>
+                        <svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </header>
+
+                <div class="kw-solar-sim-body">
+                    <span class="kw-solar-sim-label">Sample only</span>
+                    <p class="kw-solar-sim-note" id="kwSolarSimDescription">
+                        Adjust fictional energy totals for one interval, assuming generation and demand
+                        occur together. No battery or losses are modeled. Monitoring, account readings,
+                        and billing are never changed.
+                    </p>
+
+                    <div class="kw-solar-sim-presets" aria-label="Sample scenarios">
+                        <button type="button" data-kw-solar-preset="sunny" aria-pressed="true">Sunny</button>
+                        <button type="button" data-kw-solar-preset="cloudy" aria-pressed="false">Cloudy</button>
+                        <button type="button" data-kw-solar-preset="balanced" aria-pressed="false">Balanced</button>
+                        <button type="button" data-kw-solar-preset="night" aria-pressed="false">Night</button>
+                    </div>
+
+                    <div class="kw-solar-sim-workspace">
+                    <section class="kw-solar-sim-inputs" aria-labelledby="kwSolarSimInputs">
+                        <h4 id="kwSolarSimInputs">Scenario settings</h4>
+                        <div class="kw-solar-sim-controls">
+                        <div class="kw-solar-sim-control kw-solar-generation">
+                            <label for="kwSolarSimGeneration"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><path d="M12 1v1m-5.5.5.7.7m9.6 0 .7-.7M5 5H3m18 0h-2M5 11h14l3 9H2l3-9Zm4 0-1 9m7-9 1 9M3.5 15.5h17"/></svg><span>Solar generation</span>
+                                <output for="kwSolarSimGeneration" data-kw-solar-value="generation">18.5 kWh</output>
+                            </label>
+                            <input id="kwSolarSimGeneration" type="range" min="0" max="30" step="0.1" value="18.5" data-kw-solar-input="generation" aria-valuetext="18.5 kWh" />
+                            <div class="kw-solar-sim-scale"><span>0 kWh</span><span>30 kWh</span></div>
+                        </div>
+                        <div class="kw-solar-sim-control kw-solar-demand">
+                            <label for="kwSolarSimDemand"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Zm6 11v-7h6v7"/></svg><span>Household consumption</span>
+                                <output for="kwSolarSimDemand" data-kw-solar-value="demand">14.2 kWh</output>
+                            </label>
+                            <input id="kwSolarSimDemand" type="range" min="0" max="30" step="0.1" value="14.2" data-kw-solar-input="demand" aria-valuetext="14.2 kWh" />
+                            <div class="kw-solar-sim-scale"><span>0 kWh</span><span>30 kWh</span></div>
+                        </div>
+                        </div>
+                    </section>
+                    <section class="kw-solar-sim-results" aria-labelledby="kwSolarSimResults">
+                        <h4 id="kwSolarSimResults">Simulated energy flow</h4>
+                    <div class="kw-solar-sim-route kw-solar-sim-route-direct" data-kw-solar-route="direct" data-active="true">
+                        <span class="kw-solar-sim-route-icon"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span>
+                        <span class="kw-solar-sim-route-copy"><strong>Solar → Home</strong><small>Solar used directly</small></span>
+                        <strong data-kw-solar-value="direct">14.2 kWh</strong>
+                    </div>
+                    <div class="kw-solar-sim-routes">
+                        <div class="kw-solar-sim-route kw-solar-sim-route-import" data-kw-solar-route="import" data-active="false">
+                            <span class="kw-solar-sim-route-icon"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span>
+                            <span class="kw-solar-sim-route-copy"><strong>Grid → Home</strong><small>Import</small></span>
+                            <strong data-kw-solar-value="import">0.0 kWh</strong>
+                        </div>
+                        <div class="kw-solar-sim-route kw-solar-sim-route-export" data-kw-solar-route="export" data-active="true">
+                            <span class="kw-solar-sim-route-icon"><svg class="kw-flow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span>
+                            <span class="kw-solar-sim-route-copy"><strong>Solar → Grid</strong><small>Export</small></span>
+                            <strong data-kw-solar-value="export">4.3 kWh</strong>
+                        </div>
+                    </div>
+
+                    <div class="kw-solar-sim-coverage">
+                        <div><span>Household solar coverage</span><strong data-kw-solar-value="coverage">100%</strong></div>
+                        <div class="kw-solar-sim-bar" aria-hidden="true"><span data-kw-solar-coverage-bar></span></div>
+                        <div class="kw-solar-sim-legend"><span><i></i> Solar</span><span><i></i> Grid</span></div>
+                    </div>
+                    <p class="kw-solar-sim-insight" role="status" data-kw-solar-insight>Solar fully covers the fictional demand. Excess generation can be exported.</p>
+                    </section>
+                    </div>
+                </div>
+                <footer class="kw-solar-sim-footer">
+                    <button type="button" class="kw-solar-sim-reset" data-kw-solar-reset>Reset scenario</button>
+                    <button type="button" class="kw-solar-sim-done" data-kw-solar-close>Done</button>
+                </footer>
+            </dialog>
         </section>
 
     </div>
@@ -732,6 +827,7 @@
 
 
 @section Scripts {
+    <script src="~/js/solar-flow-simulator.js" asp-append-version="true" defer></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
