@@ -24,8 +24,8 @@ public sealed class MockMeterSimulationService : BackgroundService
         }
         else
         {
-            var minutes = configuration.GetValue<int?>("MeterSimulation:IntervalMinutes") ?? 60;
-            _interval = TimeSpan.FromMinutes(Math.Clamp(minutes, 1, 1440));
+            var minutes = configuration.GetValue<int?>("MeterSimulation:IntervalMinutes") ?? 120;
+            _interval = TimeSpan.FromMinutes(Math.Clamp(minutes, 1, 3456));
         }
     }
 

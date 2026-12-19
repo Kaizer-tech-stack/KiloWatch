@@ -29,7 +29,7 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
         model.AvailableMonths = ordered.Select(x => new MonthOption
         {
             Value = PeriodHelper.ToValue(x.Year, x.Month),
-            Text = new DateTime(x.Year, x.Month, 1).ToString("MMMM yyyy")
+            Text = new DateTime(x.Year, x.Month, 1).ToString("MMMM dddd yyyy")
         }).ToList();
 
         // Use the chosen month if it has data, otherwise the newest month
@@ -45,7 +45,7 @@ public class DailyReportService : ReportServiceBase, IDailyReportService
         var readings = await GetMonthReadingsAsync(account.MeralcoAccountId, year, mon);
 
         model.SelectedMonth = PeriodHelper.ToValue(year, mon);
-        model.MonthLabel = new DateTime(year, mon, 1).ToString("MMMM yyyy");
+        model.MonthLabel = new DateTime(year, mon, 1).ToString("MMMM dddd yyyy");
 
         // Hourly readings are rolled up into Manila days.
         model.Rows = GroupByDay(readings)

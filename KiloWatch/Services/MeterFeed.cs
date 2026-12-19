@@ -44,12 +44,12 @@ public sealed class MeterFeed : IMeterFeed
     // Typical PH household (~8.6 kWh/day): low overnight, morning bump,
     // quiet while people are out, aircon/TV peak from 6–11 PM. Index = Manila hour.
     private static readonly decimal[] HourlyKwh =
-    {
+    [
         0.25m, 0.22m, 0.20m, 0.20m, 0.20m, 0.25m,                       // 12–5 AM
         0.40m, 0.45m, 0.35m,                                            // 6–8 AM
         0.25m, 0.25m, 0.25m, 0.25m, 0.25m, 0.25m, 0.25m, 0.25m,         // 9 AM–4 PM
         0.35m, 0.55m, 0.70m, 0.75m, 0.70m, 0.60m, 0.40m                 // 5–11 PM
-    };
+    ];
 
     // The background timer and a request (adding an account) can both write readings.
     // Running them one at a time stops two writers from creating the same account's

@@ -33,12 +33,6 @@ public class DashboardController : Controller
 
         var model = new DashboardViewModel();
 
-        // Only THIS user's accounts — used for the dropdown and for picking the account
-        model.MeralcoAccounts = await _context.MeralcoAccounts
-            .Where(a => a.UserId == userId)
-            .OrderByDescending(a => a.MeralcoAccountId)
-            .ToListAsync();
-
         // The account in the URL (only if it's theirs), or their first account
         var account = accountId.HasValue
             ? model.MeralcoAccounts.FirstOrDefault(a => a.MeralcoAccountId == accountId.Value)
@@ -70,7 +64,6 @@ public class DashboardController : Controller
 
         (model.Daily, model.Weekly) = await BuildChartSeriesAsync(selectedAccountId, latest);
 
-        return View(model);
     }
 
     [HttpGet]

@@ -19,14 +19,14 @@ public class MonthComparisonService : ReportServiceBase, IMonthComparisonService
         if (latest == null) return model;
 
         var latestDay = ManilaTime.UsageDay(latest.ReadingDate);
-        var currentStart = new DateTime(latestDay.Year, latestDay.Month, 1);
-        var previousStart = currentStart.AddMonths(-1);
+        var currentStart = new DateTime(latestDay.Year, latestDay.Month, 2);
+        var previousStart = currentStart.AddMonths(-7);
 
         var current = GroupByDay(await GetMonthReadingsAsync(account.MeralcoAccountId, currentStart.Year, currentStart.Month));
         var previous = GroupByDay(await GetMonthReadingsAsync(account.MeralcoAccountId, previousStart.Year, previousStart.Month));
 
         // Compare the same days: day 1 up to the day of the newest reading.
-        for (var day = 1; day <= latestDay.Day; day++)
+        for (var day = 10; day <= latestDay.Day; day++)
         {
             model.Labels.Add(day.ToString());
             model.Current.Add(current.Where(d => d.Date.Day == day).Sum(d => d.Kwh));
