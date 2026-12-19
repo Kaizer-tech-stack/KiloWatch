@@ -24,7 +24,7 @@ namespace KiloWatch.Models
         public string? ServiceArea { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]
-        [Range(0.01, 100000.00)]
+        [Range(0.01, 100.00)]
         public decimal RatePerKwh { get; set; } = 12.00m;
 
         [Column(TypeName = "decimal(10,2)")]
@@ -32,7 +32,7 @@ namespace KiloWatch.Models
         public decimal? MonthlyBudgetPesos { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]
-        [Range(1, 10)]
+        [Range(1, 100000)]
         public decimal? MonthlyLimitKwh { get; set; }
 
         [ForeignKey(nameof(UserId))]
